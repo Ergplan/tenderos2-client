@@ -22,3 +22,16 @@
 		format console
 	}
 }
+
+# The preview of an agent change waiting for approval (docs/AGENT.md): served only while one is
+# built (deploy/agent/deployer.sh); otherwise this answers 502.
+preview.{$SITE_ADDRESS} {
+	encode zstd gzip
+	reverse_proxy preview-web:3000 {
+		flush_interval -1
+	}
+	header {
+		X-Robots-Tag noindex
+		-Server
+	}
+}

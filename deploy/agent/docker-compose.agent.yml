@@ -1,0 +1,33 @@
+# Overlay for the agent box (docs/AGENT.md). Added to COMPOSE_FILE by deploy/agent/install.sh.
+# The agent container sees only the live checkout's git history (read-only) and its own work
+# directory: not .env, not the database, not Docker.
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    environment:
+      # the client's own Anthropic API key, for the agent only
+      ANTHROPIC_API_KEY: ${AGENT_ANTHROPIC_API_KEY:-}
+      AGENT_TOKEN: ${AGENT_TOKEN:?run deploy/agent/install.sh}
+      AGENT_MODEL: ${AGENT_MODEL:-}
+      AGENT_MAX_BUDGET_USD: ${AGENT_MAX_BUDGET_USD:-25}
+    volumes:
+      - ./.git:/source/.git:ro
+      - ${AGENT_WORK_DIR:-/opt/tenderos-agent}:/work
+    networks: [agent]
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 8g
+    restart: unless-stopped
+
+  web:
+    environment:
+      AGENT_URL: http://agent:8700
+      AGENT_TOKEN: ${AGENT_TOKEN:?run deploy/agent/install.sh}
+    networks: [default, agent]
+
+networks:
+  agent:

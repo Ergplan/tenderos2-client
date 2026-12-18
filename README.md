@@ -23,6 +23,10 @@ It installs Docker, clones this repository to `/opt/tenderos`, writes `.env` wit
 builds and starts the database, the engine and the web app, creates the administrator, and opens
 the site over HTTPS. Update later with `sudo bash /opt/tenderos/deploy/update.sh`.
 
+## The agent box
+
+Administrators can change the application from inside it, in English: `docs/AGENT.md`.
+
 ## Documentation
 
 `docs/PRODUCT.md` (what the application does), `docs/ARCHITECTURE.md`, `docs/dev/DEV-MANUAL.md`,

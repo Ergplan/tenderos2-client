@@ -208,7 +208,7 @@ access) and assert on their numbers; `make check-web` runs every one except `che
 `check_bess_engine`, `check_bid_model` (terms, HiGHS request, seeds, pooling stations),
 `check_cfd_model`, `check_cuf_file`, `check_dispatch_sheets` (LibreOffice), `check_dsm`,
 `check_evidence`, `check_generation`, `check_live_model` (LibreOffice), `check_market`,
-`check_dmrc_bid`, `check_dmrc_content`, `check_dmrc_forms`,
+`check_agent`, `check_dmrc_bid`, `check_dmrc_content`, `check_dmrc_forms`,
 `check_mcp` (the MCP server with a stand-in engine), `check_nhpc_terms`, `check_peak_prices`,
 `check_plant`, `check_rtc_engine`, `check_scan_agents`, `check_seci`, `check_seci_agent`,
 `check_seci_letters`, `check_team`, `check_team_messages`, `check_theme`, `check_trace`,

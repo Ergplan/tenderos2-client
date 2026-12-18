@@ -1,0 +1,12 @@
+[Unit]
+Description=TenderOS agent deployer (preview, apply, undo)
+After=docker.service
+Requires=docker.service
+
+[Service]
+ExecStart=/bin/bash /opt/tenderos/deploy/agent/deployer.sh loop
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,46 @@
+# The preview of one agent change: its own database (a copy of the live one, taken when the preview
+# is built), engine and web app, built from the change's working copy. Run by deploy/agent/deployer.sh
+# as compose project "tenderos-preview"; the live stack's Caddy serves it at preview.<site>.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tenderos
+      POSTGRES_USER: tenderos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tenderos -d tenderos"]
+      interval: 3s
+      retries: 40
+
+  engine:
+    build:
+      context: ${PREVIEW_TREE:?}
+      dockerfile: deploy/engine.Dockerfile
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DOCLING_URL: ""
+
+  web:
+    build: ${PREVIEW_TREE:?}/web
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://tenderos:${POSTGRES_PASSWORD}@db:5432/tenderos
+      SESSION_SECRET: ${SESSION_SECRET:?}
+      ENGINE_URL: http://engine:8000
+      COOKIE_SECURE: "true"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # the preview says which request it shows, and has no agent box of its own
+      TENDEROS_PREVIEW: ${PREVIEW_ID:?}
+    networks:
+      default:
+      live:
+        aliases: [preview-web]
+
+networks:
+  live:
+    name: ${LIVE_NETWORK:-tenderos_default}
+    external: true

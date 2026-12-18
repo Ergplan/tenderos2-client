@@ -32,6 +32,7 @@ import TeamSetup from "./team/TeamSetup";
 import FeedbackMode from "./feedback/FeedbackMode";
 import ChangeRequests from "./feedback/ChangeRequests";
 import useChangeRequests from "./feedback/useChangeRequests";
+import AgentBox from "./agent/AgentBox";
 
 const TABS = [
   ["tenderBid", Gavel, "Tender to Bid"],
@@ -238,6 +239,7 @@ export default function App({ user = null, initialScenario = null }) {
           onOpen={(n) => { setInboxOpen(false); if (allowed.has(n.tab)) { setActiveTab(n.tab); setFocus({ tab: n.tab, key: n.thread_key, step: n.step, place: n.place }); } else setNotice(`You have no access to ${n.place || n.tab}.`); }} />
       )}
       {notice && <div className="alert page-alert team-notice" role="status" onClick={() => setNotice("")}>{notice}</div>}
+      <AgentBox page={tabLabel} />
     </div>
   );
 }

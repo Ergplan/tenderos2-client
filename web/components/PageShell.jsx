@@ -3,6 +3,7 @@ import Brand from "@/src/Brand";
 import SignOutButton from "./SignOutButton";
 import ThemeToggle from "@/src/ThemeToggle";
 import ActivityPing from "./ActivityPing";
+import AgentBox from "@/src/agent/AgentBox";
 
 /** Frame for the non-dashboard pages (library, compare, users, account). */
 /** keyAdmin: the user may manage API keys (an administrator, or the tender's super admin on a demo). */
@@ -40,6 +41,7 @@ export default function PageShell({ user, active, title, eyebrow, actions, child
         </div>
         {children}
       </main>
+      {user && <AgentBox page={title} />}
       <footer className="page-foot"><img src="/brand/tenderos-mark.png" alt="" width={18} height={18} /> TenderOS</footer>
     </div>
   );
