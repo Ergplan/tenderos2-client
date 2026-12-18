@@ -52,7 +52,7 @@ async function diagnose() {
     const d = await agentCall("diagnostics", { timeoutMs: 40000 });
     if (d.status === 401) add("The shared token", false, "the agent does not accept the web app's token: the two containers were started with different AGENT_TOKEN values; on the server, cd /opt/tenderos && sudo docker compose up -d --force-recreate web agent");
     else if (d.status !== 200) add("The agent's own checks", false, d.data.error || `status ${d.status}`);
-    else { add("The shared token", true, "accepted"); checks.push(...(d.data.checks || [])); return { checks, deployLog: d.data.deployLog || [], agentStarted: d.data.started }; }
+    else { add("The shared token", true, "accepted"); checks.push(...(d.data.checks || [])); return { checks, deployLog: d.data.deployLog || [], serviceLog: d.data.serviceLog || [], agentStarted: d.data.started }; }
   } catch (err) { add("The agent's own checks", false, err.message); }
   return { checks, deployLog: [] };
 }

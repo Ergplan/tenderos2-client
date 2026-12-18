@@ -4,6 +4,9 @@
 FROM node:22-bookworm-slim
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git python3 python3-pip ca-certificates >/dev/null && rm -rf /var/lib/apt/lists/*
 RUN npm install -g --no-audit --no-fund @anthropic-ai/claude-code
+# the live checkout's history is mounted read-only and belongs to another user: git must be told
+# it may read it (git takes this from the system configuration only, not from a command's -c)
+RUN git config --system --add safe.directory '*'
 COPY engine/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt pytest
 WORKDIR /opt/deps/web

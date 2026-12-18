@@ -53,6 +53,20 @@ const ACTIVE = new Set(["working", "checking", "preview_building", "applying", "
 const busy = () => listRuns().find((r) => ACTIVE.has(r.status)) || null;
 const procs = new Map(); // run id -> child process
 
+// the service's own log (WORK/service.log): what the box's Diagnostics shows when something here
+// goes wrong. A fault in one request must not take the service down with it.
+const SERVICE_LOG = path.join(WORK, "service.log");
+function note(line) {
+  const text = `${new Date().toISOString().slice(0, 19).replace("T", " ")} ${String(line).replace(/\s+$/, "")}`;
+  console.log(text);
+  try {
+    fs.appendFileSync(SERVICE_LOG, `${text}\n`);
+    if (fs.statSync(SERVICE_LOG).size > 400000) fs.writeFileSync(SERVICE_LOG, fs.readFileSync(SERVICE_LOG, "utf8").split("\n").slice(-800).join("\n"));
+  } catch { /* the log is a convenience */ }
+}
+process.on("uncaughtException", (err) => note(`FAULT (uncaught): ${err.stack || err.message}`));
+process.on("unhandledRejection", (err) => note(`FAULT (rejection): ${err?.stack || err}`));
+
 /** The instruction as Claude Code receives it: the request, where it was typed, and the house rules. */
 export function promptFor(run, text) {
   return [
@@ -184,6 +198,7 @@ function startClaude(id, text, resume = null) {
   if (resume) args.push("--resume", resume);
   linkDeps(id);
   log(id, resume ? `follow-up: ${text}` : `request: ${text}`);
+  note(`request ${id}: starting Claude Code${resume ? " (follow-up)" : ""}`);
   const child = spawn(CLAUDE, args, { cwd: tree, env: { ...process.env, AGENT_TOKEN: "" }, stdio: ["ignore", "pipe", "pipe"] });
   procs.set(id, child);
   const timer = setTimeout(() => { log(id, `stopped: no result in ${RUN_MINUTES} minutes`); child.kill("SIGTERM"); }, RUN_MINUTES * 60000);
@@ -209,6 +224,7 @@ function startClaude(id, text, resume = null) {
   child.on("close", (code) => {
     clearTimeout(timer);
     procs.delete(id);
+    note(`request ${id}: Claude Code ended (exit ${code})${result ? "" : `, no result${stderr.trim() ? `: ${stderr.trim().split("\n").slice(-3).join(" ")}` : ""}`}`);
     if (!result) result = { error: `Claude Code stopped without a result (exit ${code})${stderr.trim() ? `: ${stderr.trim().split("\n").slice(-3).join(" ")}` : ""}` };
     finish(id, result);
   });
@@ -303,7 +319,9 @@ function diagnostics() {
   add("Jobs waiting for the deployer", true, String(waiting));
   let deployLog = [];
   try { deployLog = fs.readFileSync(path.join(WORK, "deployer.log"), "utf8").split("\n").filter(Boolean).slice(-40); } catch { /* none yet */ }
-  return { checks: out, deployLog, busy: busy()?.id || null, started: STARTED };
+  let serviceLog = [];
+  try { serviceLog = fs.readFileSync(SERVICE_LOG, "utf8").split("\n").filter(Boolean).slice(-40); } catch { /* none yet */ }
+  return { checks: out, deployLog, serviceLog, busy: busy()?.id || null, started: STARTED };
 }
 const STARTED = new Date().toISOString();
 
@@ -363,7 +381,8 @@ export const server = http.createServer(async (req, res) => {
     }
     return send(res, 405, { error: "Method not allowed." });
   } catch (err) {
-    send(res, err.status || 500, { error: err.message });
+    if (!err.status) note(`${req.method} ${req.url} failed: ${err.stack || err.message}`);
+    try { send(res, err.status || 500, { error: String(err.message || err).split("\n").filter(Boolean).slice(-3).join(" ").slice(0, 600) }); } catch { /* the answer was already on its way */ }
   }
 });
 
@@ -371,5 +390,5 @@ export const server = http.createServer(async (req, res) => {
 for (const r of listRuns()) if (r.status === "working" || r.status === "checking") { r.status = "failed"; r.error = "The agent service restarted while this request was being worked on. Send a follow-up to continue, or discard."; saveRun(r); }
 if (process.env.AGENT_NO_LISTEN !== "1") {
   setInterval(collect, 3000).unref();
-  server.listen(PORT, () => console.log(`agent service on ${PORT}; work in ${WORK}; source ${SOURCE} (${BRANCH})`));
+  server.listen(PORT, () => note(`agent service started on ${PORT}; work in ${WORK}; source ${SOURCE} (${BRANCH})`));
 }

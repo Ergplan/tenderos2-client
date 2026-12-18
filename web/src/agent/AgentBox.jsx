@@ -172,6 +172,8 @@ export default function AgentBox({ page = "" }) {
                 {diag.checks.map((c, i) => <li key={i} className={c.ok ? "ok" : "bad"}><b>{c.ok ? "✓" : "✕"} {c.name}</b><span>{c.detail}</span></li>)}
               </ul>
             )}
+            {diag?.agentStarted && <small>The agent service has been up since {new Date(diag.agentStarted).toLocaleString("en-IN")}</small>}
+            {diag?.serviceLog?.length > 0 && <><small>The agent service's last lines</small><pre className="agent-log" data-testid="agent-diag-service">{diag.serviceLog.join("\n")}</pre></>}
             {diag?.deployLog?.length > 0 && <><small>The deployer's last lines</small><pre className="agent-log" data-testid="agent-diag-log">{diag.deployLog.join("\n")}</pre></>}
             {diag && !diag.loading && <button type="button" className="secondary" onClick={diagnose} data-testid="agent-diag-run">Check again</button>}
           </details>
