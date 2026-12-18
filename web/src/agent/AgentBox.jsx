@@ -44,6 +44,7 @@ export default function AgentBox({ page = "" }) {
   const [open, setOpen] = useState(false);
   const [runs, setRuns] = useState([]);
   const [ready, setReady] = useState(true);
+  const [auth, setAuth] = useState(null); // "subscription" | "api" | "none"
   const [current, setCurrent] = useState(null); // { run, log }
   const [text, setText] = useState("");
   const [error, setError] = useState("");
@@ -57,6 +58,7 @@ export default function AgentBox({ page = "" }) {
     const list = await api("runs");
     setRuns(list.runs || []);
     setReady(list.ready !== false);
+    setAuth(list.auth || null);
     const pick = id || list.busy || current?.run?.id || list.runs?.[0]?.id;
     if (pick) setCurrent(await api(`runs/${pick}`));
   }, [current?.run?.id]);
@@ -117,7 +119,7 @@ export default function AgentBox({ page = "" }) {
             <button type="button" className="agent-x" onClick={() => setOpen(false)} aria-label="Close"><X size={15} /></button>
           </header>
 
-          {!ready && <div className="alert" data-testid="agent-nokey">The agent has no Anthropic API key yet: the installation's administrator adds it on the server (AGENT_ANTHROPIC_API_KEY).</div>}
+          {!ready && <div className="alert" data-testid="agent-nokey">The agent cannot sign in to Claude yet: the installation's administrator adds a Claude subscription token (AGENT_CLAUDE_OAUTH_TOKEN) or an Anthropic API key (AGENT_ANTHROPIC_API_KEY) on the server.</div>}
           {error && <div className="alert" data-testid="agent-error" onClick={() => setError("")}>{error}</div>}
 
           {run && (
@@ -125,7 +127,7 @@ export default function AgentBox({ page = "" }) {
               <div className="agent-run-head">
                 <span className={`agent-chip s-${run.status}`} data-testid="agent-status">{STATUS[run.status]?.[0] || run.status}</span>
                 <small>{STATUS[run.status]?.[1]}</small>
-                {typeof run.costUsd === "number" && <small className="agent-cost" data-testid="agent-cost" title="What Claude Code reports this request has cost on the Anthropic API so far, follow-ups included">${run.costUsd.toFixed(2)} on the API</small>}
+                {typeof run.costUsd === "number" && <small className="agent-cost" data-testid="agent-cost" title={auth === "subscription" ? "What this request would have cost at API prices, as Claude Code reports it; on a subscription it counts against the plan's usage limits and is not billed" : "What Claude Code reports this request has cost on the Anthropic API so far, follow-ups included"}>${run.costUsd.toFixed(2)} {auth === "subscription" ? "at API prices (subscription: not billed)" : "on the API"}</small>}
               </div>
               <p className="agent-ask"><b>{run.user || "You"}:</b> {run.text}</p>
               {run.page && <small className="agent-where">on {run.page}</small>}

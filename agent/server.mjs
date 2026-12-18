@@ -22,7 +22,13 @@ const SOURCE = process.env.AGENT_SOURCE || "/source/.git"; // the live checkout'
 const BRANCH = process.env.AGENT_BRANCH || "main";
 const DEPS = process.env.AGENT_DEPS || "/opt/deps/web/node_modules";
 const CLAUDE = process.env.CLAUDE_BIN || "claude";
-const MODEL = process.env.AGENT_MODEL || "";
+// how Claude Code signs in: the owner's Claude subscription (a token from `claude setup-token`),
+// else an Anthropic API key. Claude Code itself takes the API key when both are set, so only one is passed on.
+const OAUTH = process.env.CLAUDE_CODE_OAUTH_TOKEN || "";
+const API_KEY = OAUTH ? "" : process.env.ANTHROPIC_API_KEY || "";
+export const AUTH = OAUTH ? "subscription" : API_KEY ? "api" : "none";
+// on the API every token is paid for, so the smaller model unless told otherwise; a subscription uses Claude Code's own default
+const MODEL = process.env.AGENT_MODEL || (AUTH === "api" ? "sonnet" : "");
 const BUDGET = process.env.AGENT_MAX_BUDGET_USD || "";
 const RUN_MINUTES = Number(process.env.AGENT_RUN_MINUTES || 90);
 const CHECK_MINUTES = Number(process.env.AGENT_CHECK_MINUTES || 40);
@@ -199,7 +205,7 @@ function startClaude(id, text, resume = null) {
   linkDeps(id);
   log(id, resume ? `follow-up: ${text}` : `request: ${text}`);
   note(`request ${id}: starting Claude Code${resume ? " (follow-up)" : ""}`);
-  const child = spawn(CLAUDE, args, { cwd: tree, env: { ...process.env, AGENT_TOKEN: "" }, stdio: ["ignore", "pipe", "pipe"] });
+  const child = spawn(CLAUDE, args, { cwd: tree, env: { ...process.env, AGENT_TOKEN: "", ANTHROPIC_API_KEY: API_KEY, CLAUDE_CODE_OAUTH_TOKEN: OAUTH }, stdio: ["ignore", "pipe", "pipe"] });
   procs.set(id, child);
   const timer = setTimeout(() => { log(id, `stopped: no result in ${RUN_MINUTES} minutes`); child.kill("SIGTERM"); }, RUN_MINUTES * 60000);
   let buf = "";
@@ -305,8 +311,11 @@ function act(run, action) {
 function diagnostics() {
   const out = [];
   const add = (name, ok, detail) => out.push({ name, ok, detail: String(detail || "").slice(0, 400) });
-  const key = process.env.ANTHROPIC_API_KEY || "";
-  add("Anthropic API key", Boolean(key), key ? `set (${key.length} characters, starts ${key.slice(0, 7)}…)` : "not set: AGENT_ANTHROPIC_API_KEY in the server's .env, then restart the agent");
+  add("Claude Code signs in with", AUTH !== "none",
+    AUTH === "subscription" ? `a Claude subscription token (${OAUTH.length} characters)${process.env.ANTHROPIC_API_KEY ? "; the API key that is also set is not used" : ""}`
+      : AUTH === "api" ? `an Anthropic API key (${API_KEY.length} characters, starts ${API_KEY.slice(0, 7)}…): each request is paid for by its tokens`
+        : "nothing yet: AGENT_CLAUDE_OAUTH_TOKEN (a Claude subscription) or AGENT_ANTHROPIC_API_KEY in the server's .env, then restart the agent");
+  add("Model", true, MODEL || "Claude Code's default");
   try { add("Claude Code", true, execFileSync(CLAUDE, ["--version"], { encoding: "utf8", timeout: 20000, stdio: ["ignore", "pipe", "pipe"] }).trim()); } catch (err) { add("Claude Code", false, `does not start: ${err.message.split("\n")[0]}`); }
   try { add("The application's code", true, `${BRANCH} at ${git(WORK, "--git-dir", SOURCE, "rev-parse", "--short", BRANCH)}: ${git(WORK, "--git-dir", SOURCE, "log", "-1", "--format=%s", BRANCH).slice(0, 80)}`); } catch (err) { add("The application's code", false, `cannot read ${SOURCE}: ${err.message.split("\n").slice(-2).join(" ")}`); }
   try { const probe = path.join(WORK, ".probe"); fs.writeFileSync(probe, "x"); fs.rmSync(probe); add("Work directory", true, `${WORK} is writable; ${listRuns().length} request(s) kept`); } catch (err) { add("Work directory", false, `${WORK}: ${err.message}`); }
@@ -340,7 +349,7 @@ export const server = http.createServer(async (req, res) => {
     if (!m) return send(res, 404, { error: "Not found." });
     const [, id, verb] = m;
     if (!id && req.method === "GET") {
-      return send(res, 200, { runs: listRuns().slice(0, 30).map(({ messages, ...r }) => r), busy: busy()?.id || null, ready: Boolean(process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_CODE_OAUTH_TOKEN || process.env.CLAUDE_BIN) });
+      return send(res, 200, { runs: listRuns().slice(0, 30).map(({ messages, ...r }) => r), busy: busy()?.id || null, ready: AUTH !== "none" || Boolean(process.env.CLAUDE_BIN), auth: AUTH });
     }
     if (!id && req.method === "POST") {
       const b = await body(req);

@@ -16,6 +16,7 @@ chown -R 1000:1000 "$WORK"
 
 grep -q '^AGENT_TOKEN=' .env || echo "AGENT_TOKEN=$(openssl rand -hex 24)" >> .env
 grep -q '^AGENT_ANTHROPIC_API_KEY=' .env || echo "AGENT_ANTHROPIC_API_KEY=" >> .env
+grep -q '^AGENT_CLAUDE_OAUTH_TOKEN=' .env || echo "AGENT_CLAUDE_OAUTH_TOKEN=" >> .env
 grep -q '^AGENT_WORK_DIR=' .env || echo "AGENT_WORK_DIR=$WORK" >> .env
 if ! grep -q 'deploy/agent/docker-compose.agent.yml' .env; then
   sed -i 's#^COMPOSE_FILE=\(.*\)$#COMPOSE_FILE=\1:deploy/agent/docker-compose.agent.yml#' .env

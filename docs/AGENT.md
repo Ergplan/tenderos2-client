@@ -61,14 +61,25 @@ sudo bash /opt/tenderos/deploy/update.sh
 sudo bash /opt/tenderos/deploy/agent/install.sh
 ```
 
-Then put the client's own Anthropic API key in `/opt/tenderos/.env` as `AGENT_ANTHROPIC_API_KEY=...`
-and run `cd /opt/tenderos && sudo docker compose up -d agent`. The key is used by the agent only.
+Then give Claude Code a way to sign in, in `/opt/tenderos/.env`, and run
+`cd /opt/tenderos && sudo docker compose up -d agent`. One of:
+
+- `AGENT_CLAUDE_OAUTH_TOKEN=...`: a Claude subscription. On a computer where Claude Code is signed in
+  to the subscription, `claude setup-token` prints a token valid for a year. Requests then count
+  against the plan's usage limits and are not billed one by one; when a limit is reached the agent
+  stops until it resets. The subscription must be the installation owner's own, and the person who
+  uses the box its holder: Anthropic does not allow a product to put its users through someone
+  else's subscription login.
+- `AGENT_ANTHROPIC_API_KEY=...`: an Anthropic API key of the owner's own Console account. Each
+  request is paid for by its tokens.
+
+When both are set the subscription is used. Either is passed to the agent only.
 
 Settings, in `/opt/tenderos/.env` (then `sudo docker compose up -d agent`):
 
 | Setting | Default | |
 | --- | --- | --- |
-| `AGENT_MODEL` | `sonnet` | The model Claude Code runs on: an alias (`sonnet`, `opus`, `haiku`) or a model id. The larger the model, the more a request costs |
+| `AGENT_MODEL` | `sonnet` on an API key; Claude Code's own default on a subscription | The model Claude Code runs on: an alias (`sonnet`, `opus`, `haiku`) or a model id. The larger the model, the more a request costs or uses |
 | `AGENT_MAX_BUDGET_USD` | `5` | The most one run may spend; Claude Code stops there. A follow-up is a new run |
 | `AGENT_WORK_DIR` | `/opt/tenderos-agent` | |
 

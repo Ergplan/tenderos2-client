@@ -166,7 +166,8 @@ try {
   // ---- diagnostics: what the box shows of the service, without the key itself
   const d = await call("/diagnostics");
   const by = Object.fromEntries(d.checks.map((c) => [c.name, c]));
-  assert.equal(by["Anthropic API key"].ok, false, "no key in this run");
+  assert.equal(by["Claude Code signs in with"].ok, false, "neither a subscription token nor a key in this run");
+  assert.equal(by.Model.detail, "Claude Code's default");
   assert.equal(by["The application's code"].ok, true);
   assert.match(by["The application's code"].detail, /^main at [0-9a-f]{7,}: live/);
   assert.equal(by["Work directory"].ok, true);
