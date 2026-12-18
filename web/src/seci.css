@@ -1,0 +1,239 @@
+/* SECI RTC tender tab: documents, the amendment trail, bid conditions, bid forms and the bid agent */
+.seci-docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.seci-doc { display: grid; gap: 6px; align-content: start; padding: 14px; background: var(--surface); }
+.seci-doc header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.seci-doc strong { font-size: 13.5px; color: var(--ink); }
+.seci-doc small { color: var(--muted); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.seci-doc p { margin: 0; color: var(--ink-2, var(--ink)); font-size: 12.5px; line-height: 1.45; }
+.seci-doc a { color: var(--signal); font-size: 12px; text-decoration: none; }
+.seci-doc.missing { background: color-mix(in srgb, var(--warn) 6%, var(--surface)); }
+
+.seci-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--line-2, var(--line)); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.seci-badge.amended { color: var(--signal); border-color: color-mix(in srgb, var(--signal) 45%, transparent); }
+.seci-badge.removed { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.seci-badge.ambiguous, .seci-badge.missing { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.seci-badge.unchanged { color: var(--muted); }
+
+.seci-changes { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.seci-change { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr); gap: 14px; padding: 12px 14px; background: var(--surface); font-size: 12.5px; }
+.seci-change-head { display: grid; gap: 4px; align-content: start; }
+.seci-change-head strong { color: var(--ink); font-size: 12.5px; }
+.seci-change-head small { color: var(--muted); font-family: var(--font-mono); font-size: 10.5px; }
+.seci-quote { display: grid; gap: 4px; align-content: start; color: var(--ink); line-height: 1.45; }
+.seci-quote > .seci-label { color: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.seci-quote q { font-style: italic; }
+.seci-quote.before q { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--bad) 60%, transparent); }
+.seci-effect { grid-column: 2 / -1; color: var(--signal); }
+.seci-link { color: var(--signal); font-family: var(--font-mono); font-size: 10.5px; text-decoration: none; white-space: nowrap; }
+
+.seci-conds { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.seci-cond { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 2fr) auto; gap: 14px; align-items: start; padding: 12px 14px; background: var(--surface); font-size: 12.5px; }
+.seci-cond > strong { color: var(--ink); }
+.seci-cond-body { display: grid; gap: 6px; }
+.seci-cond-body > b { color: var(--ink); font-weight: 600; }
+.seci-cond-body em { color: var(--muted); }
+.seci-flag { color: var(--warn); }
+.seci-group-title { margin: 18px 0 8px; color: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.seci-choice { display: grid; gap: 8px; }
+.seci-choice button { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; }
+.seci-choice button small { color: var(--muted); font-size: 11.5px; }
+.seci-choice button.active { border-color: var(--signal); box-shadow: inset 3px 0 0 var(--signal); }
+
+.seci-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.seci-forms label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.seci-forms input, .seci-forms select, .seci-forms textarea { padding: 8px 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; }
+.seci-checks { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 12px; }
+.seci-checks > div { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr) auto; gap: 12px; align-items: center; padding: 10px 14px; background: var(--surface); font-size: 12.5px; }
+
+/* the bid agent's button and panel, at the bottom right of the tab */
+.voice-fab { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--signal); background: var(--bg); color: var(--signal); font-weight: 600; box-shadow: 0 10px 30px var(--shadow); }
+.voice-panel { position: fixed; right: 22px; bottom: 22px; z-index: 41; display: grid; gap: 10px; width: min(420px, calc(100vw - 32px)); max-height: min(78vh, 720px); padding: 14px; border: 1px solid var(--line-2, var(--line)); background: var(--bg); box-shadow: 0 18px 50px var(--shadow); }
+.voice-panel header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.voice-panel header strong { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+.voice-log { display: grid; gap: 6px; overflow-y: auto; max-height: 220px; padding: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; }
+.voice-log p { margin: 0; color: var(--muted); }
+.voice-log p.you { color: var(--ink); }
+.voice-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.voice-controls button { display: inline-flex; align-items: center; gap: 6px; }
+.voice-mic { border-color: var(--signal) !important; color: var(--signal) !important; }
+.voice-mic.listening { background: var(--signal) !important; color: var(--on-signal) !important; animation: voice-pulse 1.2s ease-in-out infinite; }
+@keyframes voice-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 25%, transparent); } }
+.voice-note { margin: 0; color: var(--warn); font-size: 11.5px; }
+.voice-target { outline: 2px solid var(--signal); outline-offset: 4px; transition: outline-color 300ms ease; }
+
+@media (max-width: 760px) {
+  .seci-change, .seci-cond, .seci-checks > div { grid-template-columns: 1fr; }
+  .seci-effect { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .voice-mic.listening { animation: none; } }
+
+/* the bid agent (GPT-Live) */
+.agent-panel { z-index: 42; }
+/* the optimizer theatre (FDRE-X: the agent can start it) stays beside the agent's panel, which stays on top */
+.agent-docked ~ .agent-panel, .agent-docked .agent-panel { z-index: 62; }
+.agent-phase { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.agent-log p.you { color: var(--ink); }
+.agent-log p.you::before { content: "You: "; color: var(--signal); }
+.agent-log p.agent { color: var(--ink); }
+.agent-log p.agent::before { content: "Agent: "; color: var(--muted); }
+.agent-log p.tool { color: var(--signal); font-family: var(--font-mono); font-size: 11px; }
+.agent-log p.tool::before { content: "→ "; }
+
+/* the RfS: its original wording beside an amended rule, the bid process, points to raise */
+.seci-rfs-orig { color: var(--muted); }
+.seci-rfs-orig summary { cursor: pointer; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.seci-rfs-orig p { margin: 6px 0; }
+.seci-process { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; counter-reset: step; background: var(--line); border: 1px solid var(--line); }
+.seci-process li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(140px, 0.7fr) minmax(0, 2fr); gap: 12px; padding: 10px 14px; background: var(--surface); font-size: 12.5px; }
+.seci-process li::before { content: counter(step, decimal-leading-zero); color: var(--signal); font-family: var(--font-mono); font-size: 11px; }
+.seci-process li > :last-child { grid-column: 2 / -1; }
+.seci-queries { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; }
+.seci-queries li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; color: var(--ink); }
+.seci-queries svg { margin-top: 3px; color: var(--warn); }
+@media (max-width: 760px) { .seci-process li { grid-template-columns: 24px 1fr; } .seci-process li > :last-child { grid-column: 2; } }
+
+/* bid forms: the formats down the side, one format with its blanks beside the RfS page */
+.seci-forms-layout { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.seci-forms-nav { display: grid; gap: 2px; position: sticky; top: 12px; max-height: calc(100vh - 40px); overflow-y: auto; }
+.seci-forms-nav .seci-group-title { margin: 14px 0 6px; }
+.seci-forms-nav button { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; padding: 8px 10px; border: 1px solid transparent; background: none; color: var(--muted); text-align: left; font-size: 12.5px; cursor: pointer; }
+.seci-forms-nav button b { color: var(--ink); font-family: var(--font-mono); font-size: 11px; margin-right: 4px; }
+.seci-forms-nav button:hover { border-color: var(--line); color: var(--ink); }
+.seci-forms-nav button.active { border-color: var(--signal); background: var(--surface); color: var(--ink); }
+.seci-forms-nav button.na { opacity: 0.55; }
+.seci-forms-nav em { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; white-space: nowrap; display: inline-flex; gap: 3px; align-items: center; }
+.seci-forms-nav em.ok { color: var(--good); }
+.seci-forms-nav em.warn { color: var(--warn); }
+.seci-forms-nav em.muted { color: var(--faint); }
+.seci-format { display: grid; gap: 14px; }
+.seci-format-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.seci-format-head small { color: var(--signal); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.seci-format-head h3 { margin: 2px 0 4px; font-size: 18px; }
+.seci-format-head p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.seci-format-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); }
+.seci-format-meta > div { padding: 8px 10px; background: var(--surface); }
+.seci-format-meta dt { color: var(--faint); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.seci-format-meta dd { margin: 2px 0 0; font-size: 12px; color: var(--ink); }
+.seci-format-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.seci-blanks { display: grid; gap: 8px; }
+.seci-blanks .seci-group-title { margin: 4px 0 2px; }
+.seci-blank { display: grid; gap: 5px; padding: 10px 12px; border: 1px solid var(--line); background: var(--surface); font-size: 12.5px; }
+.seci-blank.empty { border-left: 3px solid var(--warn); }
+.seci-blank-head { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); }
+.seci-blank-head em { color: var(--faint); font-style: normal; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.seci-blank input, .seci-blank select, .seci-blank textarea { padding: 7px 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; }
+.seci-blank-model { padding: 7px 9px; border: 1px dashed var(--line); color: var(--signal); font-family: var(--font-mono); font-size: 12.5px; }
+.seci-blank-ctx { display: block; padding: 0; border: 0; background: none; color: var(--faint); font-size: 11px; text-align: left; cursor: pointer; line-height: 1.4; }
+.seci-blank-ctx:hover { color: var(--muted); }
+.seci-blank-ctx.inline { display: inline; }
+.seci-attach { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 6px 0; font-size: 12.5px; color: var(--ink); }
+.seci-attach input[type="checkbox"] { width: 14px; height: 14px; margin: 2px 0 0; accent-color: var(--signal); }
+.seci-attach label { all: unset; color: var(--ink); font-size: 12.5px; line-height: 1.4; cursor: pointer; }
+.seci-rfs-view { position: sticky; top: 12px; display: grid; gap: 6px; }
+.seci-rfs-pages { display: flex; flex-wrap: wrap; gap: 4px; }
+.seci-rfs-pages button { padding: 3px 8px; border: 1px solid var(--line); background: none; color: var(--muted); font-family: var(--font-mono); font-size: 11px; cursor: pointer; }
+.seci-rfs-pages button.active { border-color: var(--signal); color: var(--signal); }
+.seci-rfs-view iframe { width: 100%; height: min(78vh, 900px); border: 1px solid var(--line); background: #fff; }
+.seci-format-foot { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 1100px) { .seci-format-body { grid-template-columns: 1fr; } .seci-rfs-view { position: static; } .seci-rfs-view iframe { height: 60vh; } }
+@media (max-width: 760px) { .seci-forms-layout { grid-template-columns: 1fr; } .seci-forms-nav { position: static; max-height: none; } }
+.seci-forms label .quote-line, .seci-forms label .quote-line span { text-transform: none; letter-spacing: normal; font-family: inherit; font-size: 12px; }
+/* a chart the agent opened: in its column, or enlarged over the page */
+.agent-chart { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--signal); background: var(--surface); }
+.agent-chart header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.agent-chart header strong { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink); }
+.agent-chart header span { display: inline-flex; gap: 4px; }
+.agent-chart .rtc-note { margin: 0; font-size: 11px; }
+.agent-chart.big { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 60; width: min(1000px, calc(100vw - 32px)); padding: 16px; background: var(--bg); box-shadow: 0 24px 80px var(--shadow-strong); }
+.agent-charts { display: flex; flex-wrap: wrap; gap: 4px; }
+.agent-charts button { padding: 4px 8px; border: 1px solid var(--line); background: none; color: var(--muted); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; cursor: pointer; }
+.agent-charts button:hover { color: var(--ink); border-color: var(--muted); }
+.agent-charts button.active { border-color: var(--signal); color: var(--signal); }
+/* on a wide screen the agent's panel is a column of its own: the page makes room so nothing hides behind it */
+@media (min-width: 1200px) {
+  .seci.agent-docked { margin-right: 440px; transition: margin-right 200ms ease; }
+  .seci.agent-docked .bid-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .seci.agent-docked .theatre { right: 456px; }
+  .agent-panel { top: 22px; max-height: calc(100vh - 44px); align-content: start; }
+  .agent-panel .agent-log { max-height: none; }
+}
+
+/* the format as its letter (LetterView.jsx): a sheet of paper in the RfS wording */
+.seci-format-modes { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin: 6px 0 12px; }
+.seci-format-modes button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.seci-format-modes button.active { color: var(--ink); border-bottom-color: var(--signal); }
+.letter-view { display: grid; gap: 10px; }
+.letter-tools { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.letter-buttons { display: inline-flex; gap: 6px; }
+.letter-paper { background: #fbfaf6; color: #1a1a1a; max-width: 820px; width: 100%; margin: 0 auto; padding: 44px 56px 56px; box-shadow: 0 1px 0 var(--wash), 0 18px 40px rgba(0,0,0,0.45);
+  font-family: "Times New Roman", Georgia, serif; font-size: 15px; line-height: 1.5; }
+.letter-paper p { margin: 0 0 10px; }
+.letter-letterhead { text-align: center; border-bottom: 1.5px solid #222; padding-bottom: 8px; margin-bottom: 18px; display: grid; gap: 2px; }
+.letter-letterhead strong { font-size: 19px; letter-spacing: 0.02em; }
+.letter-letterhead small, .letter-stamp small { color: #555; font-size: 12px; }
+.letter-stamp { border: 1px dashed #999; padding: 6px 10px; margin-bottom: 18px; text-align: center; }
+.letter-heading { text-align: center; font-weight: 700; margin: 0 0 4px !important; }
+.letter-subheading { font-weight: 700; margin: 14px 0 6px !important; }
+.letter-note { font-style: italic; color: #444; }
+.letter-para { position: relative; margin: 0 0 10px; }
+.letter-text { white-space: normal; text-align: justify; outline: none; border-radius: 2px; padding: 1px 3px; margin: 0 -3px; }
+.letter-text[contenteditable="true"]:hover { background: color-mix(in srgb, var(--signal) 10%, transparent); cursor: text; }
+.letter-text[contenteditable="true"]:focus { background: #fff; box-shadow: 0 0 0 2px #b6d63a; }
+.letter-para.edited .letter-text { background: rgba(169, 139, 255, 0.10); box-shadow: inset 3px 0 0 #8b6cf0; }
+.letter-para.struck .letter-text { color: #777; }
+.letter-value { background: color-mix(in srgb, var(--signal) 28%, transparent); border-bottom: 1px solid #9ab52a; padding: 0 2px; border-radius: 2px; }
+.letter-value.missing { background: rgba(255, 107, 95, 0.18); border-bottom-color: #c0392b; color: #a32; }
+.letter-alt.struck { color: #777; }
+.letter-flag { display: flex; gap: 6px; align-items: center; font-family: var(--font-sans); font-size: 11px; color: #666; margin: 2px 0; }
+.letter-flag.warn { color: #b26b00; }
+.letter-flag.edited { color: #6a4fd6; }
+.letter-flag .rtc-link { font-size: 11px; color: #6a4fd6; }
+.letter-omitted { opacity: 0.45; border-left: 2px dashed #bbb; padding-left: 8px; margin: 0 0 10px; }
+.letter-omitted small { font-family: var(--font-sans); font-size: 11px; color: #666; }
+.letter-table { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 13px; }
+.letter-table th, .letter-table td { border: 1px solid #888; padding: 5px 6px; vertical-align: top; text-align: left; }
+.letter-table th { background: #ecebe6; }
+.alert.warn { border-color: var(--warn); color: var(--warn); }
+@media (max-width: 760px) { .letter-paper { padding: 22px 16px; font-size: 14px; } }
+/* "Check the energy": the agent's generation check, typed */
+.agent-energy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.agent-energy > .rtc-note { flex-basis: 100%; }
+.agent-energy label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+.agent-energy input { width: 74px; padding: 3px 5px; }
+.agent-energy input[type=number] { width: 52px; }
+.agent-energy select { padding: 3px 4px; }
+
+/* the Winning bid step: how the tender's winners bid ₹5.25 */
+.win-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.win-head > div { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
+.win-head strong { font-size: 15px; }
+.win-head small { color: var(--muted); }
+.win-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.win-table th { padding: 6px 8px; color: var(--muted); font-weight: 500; text-align: left; border-bottom: 1px solid var(--line); }
+.win-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; font-variant-numeric: tabular-nums; }
+.win-table td.ok { color: var(--good); }
+.win-table td.bad { color: var(--bad, #ff6b5f); }
+.win-table tr.win-alt td { color: var(--muted); font-style: italic; }
+.win-table .seci-badge { margin-left: 6px; }
+.win-levers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.win-levers article { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
+.win-levers span { color: var(--signal); font-family: var(--font-mono); }
+.win-levers p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.win-more { margin-top: 12px; }
+.win-caveat { margin-top: 12px; padding: 12px; border: 1px dashed var(--line); }
+.win-caveat ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 900px) { .win-head, .win-levers { grid-template-columns: minmax(0, 1fr); } .win-table { display: block; overflow-x: auto; } }
+.win-scroll { overflow-x: auto; }
+.win-scroll .win-table td:first-child { min-width: 280px; max-width: 460px; }
+.win-scroll .win-table td:last-child { min-width: 180px; }
+.win-scroll .win-table td:nth-child(n+2):nth-child(-n+6) { white-space: nowrap; }
+/* FDRE-X: the bid against the market (fdrex/MarketCheck.jsx) */
+.mkt-scroll { overflow-x: auto; margin-top: 10px; }
+.mkt-table td { line-height: 1.5; }
+.mkt-table td:nth-child(2), .mkt-table td:nth-child(3), .mkt-table td:nth-child(4) { white-space: nowrap; }
+.mkt-table tr.is-filled td { background: color-mix(in srgb, var(--signal) 7%, transparent); }
+.mkt-table a { color: var(--signal); text-decoration: none; white-space: nowrap; }
+.win-est { margin-left: 6px; padding: 0 5px; border: 1px solid var(--line); color: var(--muted); font-style: normal; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; }
+.win-notes { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.win-notes a { color: var(--signal); text-decoration: none; }

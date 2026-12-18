@@ -1,0 +1,4 @@
+/* DMRC Bid tab: the day of load on the Bid inputs step */
+.dmrc-load td { padding-top: 3px; padding-bottom: 3px; }
+.dmrc-load td:nth-child(2), .dmrc-load td:nth-child(3) { white-space: nowrap; }
+.dmrc-bar { display: block; height: 10px; min-width: 0; border-radius: 2px; opacity: 0.85; }

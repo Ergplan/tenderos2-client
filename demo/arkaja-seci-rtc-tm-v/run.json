@@ -1,0 +1,5038 @@
+{
+ "company": {
+  "note": "A fictional bidder for the TenderOS demo. The company, its people, figures, bank and instruments are invented; nothing here is a real bid, guarantee or financial statement.",
+  "slug": "arkaja-seci-rtc-tm-v",
+  "name": "Arkaja Renewables Private Limited",
+  "short": "Arkaja Renewables",
+  "ppaDate": "2026-08-07",
+  "particulars": {
+   "bidder": "Arkaja Renewables Private Limited",
+   "bidderType": "company",
+   "address": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301",
+   "contact": "Meera Raghavan",
+   "email": "bids@arkaja-renewables.example",
+   "phone": "+91 120 400 0000",
+   "signatory": "Meera Raghavan, Director (Business Development)",
+   "letterDate": "2026-05-20",
+   "place": "Noida",
+   "commonShareholding": "no",
+   "substation": "Fatehgarh-IV PS (ISTS), Jaisalmer, Rajasthan",
+   "substationScd": "2027-12-31",
+   "connectivity": "final",
+   "solarSite": "Pokaran, Jaisalmer, Rajasthan",
+   "windSite": "Bhuj, Kachchh, Gujarat",
+   "bessWith": "solar",
+   "emdForm": "bg",
+   "netWorthCr": "6500",
+   "netWorthYear": "2024-25",
+   "experience": "Arkaja Solar Park I (Jaisalmer), 300 MW, 2023-03-31\nArkaja Wind Farm II (Kachchh), 150 MW, 2024-09-30\nArkaja Hybrid III (Bikaner), 250 MW, 2025-11-15"
+  },
+  "costBreakup": "Solar PV {solar} MWac with modules, inverters, trackers and pooling: per the Capex sheet of the financial model.\nWind {wind} MW with WTGs, foundations and 33 kV collection: per the Capex sheet.\nBattery energy storage {bessMw} MW / {bessMwh} MWh with PCS and fire protection: per the Capex sheet.\nISTS connectivity, land, development and pre-operative costs: per the Capex sheet.\nThe financial model (Excel) is enclosed with this format.",
+  "blanks": {
+   "7.1.refNo": "ARK/SECI/RTC-TM-V/2026/001",
+   "7.1.groupDisclosure": "No group company has bid (Format 7.8)",
+   "7.1.projects": "Project 1 | Solar + Wind + BESS | Pokaran (Rajasthan) and Bhuj (Gujarat) | Delivery Point: Fatehgarh-IV PS (ISTS)",
+   "7.1.otherReMw": 0,
+   "7.1.preference": 1,
+   "7.1.emdForm": "Bank Guarantee (7.3A)",
+   "7.1.emdNumber": "DBL/BG/2026/04417",
+   "7.1.emdDate": "2026-05-15",
+   "7.1.emdIssuer": "Demo Bank Limited, Connaught Place Branch, New Delhi",
+   "7.1.emdValidUpTo": "2026-11-30",
+   "7.1.alreadyCommissioned": "Struck off",
+   "7.1.psmRebate": "Accepted (covered by PSM)",
+   "7.1.contactName": "Meera Raghavan",
+   "7.1.contactDesignation": "Director (Business Development)",
+   "7.1.signatory": "Meera Raghavan, Director (Business Development), for Arkaja Renewables Private Limited (company seal)",
+   "7.3A.reference": "DBL/CP/2026/118",
+   "7.3A.bgNo": "DBL/BG/2026/04417",
+   "7.3A.bgDate": "2026-05-15",
+   "7.3A.bank": "Demo Bank Limited, Connaught Place Branch, Block A, Connaught Place, New Delhi 110001",
+   "7.3A.validUpTo": "2026-11-30",
+   "7.3A.claimUpTo": "2026-12-31",
+   "7.3A.bankSignatory": "R. Iyer, Chief Manager",
+   "7.3A.bankContact": "Connaught Place Branch, Block A, Connaught Place, New Delhi 110001; +91 11 4000 0000",
+   "7.4.meetingDate": "2026-05-08",
+   "7.4.authorisedPerson": "Ms Meera Raghavan, Director (Business Development)",
+   "7.4.certifiedBy": "Sanjay Banerjee, Company Secretary, ACS 41234",
+   "7.6.refNo": "ARK/SECI/FIN/2026/002 dated 20.05.2026",
+   "7.6.affiliateSupport": "No (strike out)",
+   "7.6.netWorthTable": "Arkaja Renewables Private Limited | Bidding Company | FY 2024-25 | Net worth Rs 6,500 crore",
+   "7.6.turnover": 18500000000,
+   "7.6.turnoverTable": "Arkaja Renewables Private Limited | FY 2024-25 | Rs 1,850 crore",
+   "7.6.pbdit": 9200000000,
+   "7.6.pbditTable": "Arkaja Renewables Private Limited | FY 2024-25 | Rs 920 crore",
+   "7.6.caDetails": "CA Kavita Menon, Partner, Menon & Associates, Chartered Accountants",
+   "7.7.lastBidDate": "2026-05-27",
+   "7.7.signatory": "Meera Raghavan, Director (Business Development)",
+   "7.8.seciAddress": "Solar Energy Corporation of India Limited, 6th Floor, Plate-B, NBCC Office Block Tower-2, East Kidwai Nagar, New Delhi 110023",
+   "7.8.promoters": "Arkaja Holdings Private Limited (74%), Arkaja Employee Welfare Trust (26%)",
+   "7.8.signatory": "Meera Raghavan, Director (Business Development)",
+   "7.8-annex.signatory": "Meera Raghavan, Director (Business Development)",
+   "7.10.refNo": "ARK/SECI/RTC-TM-V/2026/002",
+   "7.10.signatory": "Meera Raghavan, Director (Business Development), for Arkaja Renewables Private Limited (company seal)",
+   "7.11.signatory": "Meera Raghavan, Director (Business Development)",
+   "7.3A.bankPoa": "DBL/PoA/2219",
+   "7.3A.bankEmail": "cp.branch@demobank.example",
+   "7.6.caMembershipNo": "123456",
+   "7.6.caFirmRegnNo": "012345N",
+   "7.6.caUdin": "26123456DEMO1234",
+   "7.6.caDate": "2026-05-18",
+   "7.8.refNo": "ARK/SECI/RTC-TM-V/2026/003",
+   "7.8-annex.refNo": "ARK/SECI/RTC-TM-V/2026/004"
+  }
+ },
+ "url": "http://127.0.0.1:3000",
+ "started": "2026-10-24T19:53:47+00:00",
+ "commit": "eea87a4",
+ "tender": "Supply of 1000 MW Round-the-Clock Thermal Mimic (RTC-TM) power from ISTS-connected RE projects",
+ "rfs_no": "SECI/C&P/IPP/13/0020/25-26",
+ "engine": {
+  "tender_reading": {
+   "llm_available": false,
+   "provider": null,
+   "model": null,
+   "default_mode": "rules",
+   "require_llm": false,
+   "types": [
+    "solar",
+    "wind",
+    "hybrid",
+    "fdre",
+    "bess",
+    "transmission",
+    "generation",
+    "epc",
+    "ipp",
+    "re_rtc"
+   ],
+   "extraction": "tender_engine 5c29b4e",
+   "set": {
+    "docling": true,
+    "llamaparse": false,
+    "search": "haystack-bm25",
+    "max_files": 20
+   }
+  }
+ },
+ "tender_to_bid": {
+  "reading": {
+   "amended": 11,
+   "amended_rows": [
+    "Minimum bid capacity APPLIED RFS 100 MW → NOW 50 MW Amendment-01 5.1 “A Bidder, including its Parent, Affiliate or Ultimate Parent or any Group Company shall submit a single bid offering a minimum quantum of cumulative Contracted Capacity of 50 MW and a maximum quantum of 500 MW, …” p. 1 · Amendment-01",
+    "Maximum bid capacity APPLIED RFS 500 MW → NOW 500 MW Amendment-01 5.1 (same value) “A Bidder, including its Parent, Affiliate or Ultimate Parent or any Group Company shall submit a single bid offering a minimum quantum of cumulative Contracted Capacity of 50 MW and a maximum quantum of 500 MW, …” p. 1 · Amendment-01",
+    "Location constraint CHECK RFS ISTS anywhere → NOW ISTS anywhere Amendment-02 6.1 (not re-read) amd2 amends RfS 6.1; the new value could not be read from the amended text: check it against the amendment.",
+    "Scheduled commissioning APPLIED RFS 18 months → NOW 24 months Amendment-01 9.2.a · Amendment-02 9.2.a (same value) “The Scheduled Commencement of Supply Date (SCSD) for supplying power from the full Project capacity shall be the date as on 24 months from the Effective Date of the PPA (for e.g., if Effective Date of the PPA is 07.06.2026,” p. 2 · Amendment-02",
+    "Commissioning counted from APPLIED RFS effective date → NOW effective date Amendment-01 9.2.a (same value) · Amendment-02 9.2.a (same value) “The Scheduled Commencement of Supply Date (SCSD) for supplying power from the full Project capacity shall be the date as on 24 months from the Effective Date of the PPA (for e.g., if Effective Date of the PPA is 07.06.2026,” p. 2 · Amendment-02",
+    "Demand profile APPLIED RFS The RPD shall supply RE power in Round-the-Clock manner by maintaining the following Demand Fulfilment Ratios (DFR): (i) a minimum DFR of 90% in each time-block during the Peak Hours; → NOW The RPD shall supply RE power in Round-the-Clock manner by maintaining the following Demand Fulfilment Ratios (DFR): (i) a minimum DFR of 90% in each time-block during the Peak Hours;",
+    "Peak window APPLIED RFS 6 hours within 00:00–10:00 → NOW 6 hours within 18:00–10:00 Amendment-01 8.1.c (not re-read) · Amendment-01 42.41 “… The Buying Entity shall choose any 6 hours, on a daily basis, between 18:00 Hrs. in the evening of a day and 10:00 Hrs. in the morning of the subsequent day, which shall be the 'Peak Hours' for that” p. 5 · Amendment-01",
+    "Assured availability APPLIED RFS 90% → NOW 90% Amendment-01 8.1.a (same value) “The RPD shall supply RE power in Round-the-Clock manner by maintaining the following Demand Fulfilment Ratios (DFR): (i) a minimum DFR of 90% in each time-block during the Peak Hours;” p. 2 · Amendment-01",
+    "Demand profile, structured APPLIED RFS basis: availability percent; peak_availability_pct: 90% of contracted capacity; peak_blocks: (window_start: 00:00, window_end: 10:00, hours: 6 hours) → NOW peak_blocks: (window_start: 18:00, window_end: 10:00, hours: 6 hours) Amendment-01 8.1.a (same value) · Amendment-01 8.1.c (not re-read) · Amendment-01 42.41 “… The Buying Entity shall choose any 6 hours, ",
+    "Minimum peak-hour supply APPLIED RFS 90% → NOW 90% Amendment-01 8.1.a (same value) “The RPD shall supply RE power in Round-the-Clock manner by maintaining the following Demand Fulfilment Ratios (DFR): (i) a minimum DFR of 90% in each time-block during the Peak Hours;” p. 2 · Amendment-01",
+    "Peak hours set by APPLIED RFS tender → NOW tender Amendment-01 8.1.c (not re-read) · Amendment-01 42.41 (same value) “… The Buying Entity shall choose any 6 hours, on a daily basis, between 18:00 Hrs. in the evening of a day and 10:00 Hrs. in the morning of the subsequent day, which shall be the 'Peak Hours' for that” p. 5 · Amendment-01"
+   ],
+   "documents": [
+    "RfS RfS.pdf RFS SECI/C&P/IPP/13/0020/25-26 2026-03-10 139 –",
+    "Amendment-01 Amendment-01.pdf AMENDMENT SECI/C&P/IPP/13/0020/25-26/Amendment-01 2026-04-02 18 Docling",
+    "Amendment-02 Amendment-02.pdf AMENDMENT SECI/C&P/IPP/13/0020/25-26/Amendment-02 2026-04-27 5 Docling",
+    "Clarifications-01 Clarifications-01.pdf CLARIFICATIONS – 2026-04-27 2 Docling",
+    "Draft PSA Standard-PSA.pdf AGREEMENT · PSA – 2023-06-09 29 –"
+   ],
+   "changes": 51,
+   "first_change": "A Bidder, including its Parent, Affiliate or Ultimate Parent or any Group Company shall submit a single bid offering a minimum quantum of cumulative Contracted Capacity of 10050MW and a maximum quantum of 500 MW, … WAS A Bidder, including its Parent, Affiliate or Ultimate Parent or any Group Company shall submit a single bid offering a minimum quantum of cumulative Contracted Capacity of 100 MW and a maximum quantum of 500 MW, p. 1 · Amendment-01 NOW A Bidder, including its Parent, Affiliate or Ultimate Parent or any Group Company shall submit a single bid offering a minimum quantum of cumulative Contracted Capacity of 50 MW and a maximum quantum of 500 MW, … p. 1 · Amendment-01",
+   "clarifications": 19,
+   "clarification_rows": [
+    "Clarifications-01 · 1. RfS Clause 8.1(c) AMENDED ASKEDAllow Peak Hours to be declared on a monthly basis instead of daily RESPONSEClause has been suitably modified. Kindly refer amendments-01. p. 1 · Clarifications-01 Same clause amended: Amendment-01 (RfS 8.1.c)",
+    "Clarifications-01 · 2. RfS Clause 8.1(j) UNCHANGED ASKEDIncrease permissible green market sourcing from 5% to 15% on annual energy basis. RESPONSETender conditions remain unchanged. p. 1 · Clarifications-01",
+    "Clarifications-01 · 3. RfS Clause 8.1 ( UNCHANGED ASKEDIt is requested that Peak Hours be fixed in advance (e.g., on a monthly or pre-defined basis for the contract period) instead of being declared on a day-ahead basis. RESPONSETender conditions remain unchanged. p. 1 · Clarifications-01 Same claus",
+    "Clarifications-01 · 4. RfS 34.3 AMENDED ASKEDBidder should be allowed to showcase projects under execution or from Divested projects. RESPONSEClause has been suitably modified. Kindly refer amendments-02. p. 1 · Clarifications-01 Same clause amended: Amendment-01 (RfS 34.3), Amendment-02 (RfS 34.3)",
+    "Clarifications-01 · 5. RfS 16.1 UNCHANGED ASKEDBidder requests the EMD amount to be INR 10 Lakhs per MW of Bid Capacity (Contracted Capacity) with maximum Cap of INR 35 Crores. RESPONSETender conditions remain unchanged. p. 1 · Clarifications-01 Same clause amended: Amendment-02 (RfS 16.1)",
+    "Clarifications-01 · 6. RfS 17.1 UNCHANGED ASKEDBidder requests the PBG amount to be INR 30 Lakhs per MW of Contracted Capacity RESPONSETender conditions remain unchanged. p. 1 · Clarifications-01 Same clause amended: Amendment-02 (RfS 17.1)",
+    "Clarifications-01 · 7. RfS 10 UNCHANGED ASKEDThe above shall be treated as delays beyond the control of the RPD and SCSD for such Projects shall be revised as the date as on 120 days subsequent to the readiness of the Delivery Point and power evacuation infrastructure and/or Start Date of Connectivi",
+    "Clarifications-01 · 8. RfS 40.2 UNCHANGED ASKEDThe Bidders who fall within the range of (and including) the lowest tariff (L1 tariff) + 5% of the L1 tariff-hereinafter referred to as \"the range\"- will be declared as Successful Bidders. RESPONSETender conditions remain unchanged. p. 1 · Clarification",
+    "Clarifications-01 · 9. PPA 10.2 (Monthly Bills) UNCHANGED ASKEDRPD may raise Monthly bill based on the provisional REA published at RPC of the RPD for energy recorded at the Delivery Point/Interconnection Point, the final adjustments in bill, if any, may be done on the basis of the final REA along w",
+    "Clarifications-01 · 10. RfS 11.2 UNCHANGED ASKEDIn case of multiple Project components, and if one or more such component (wind, solar PV or any other RE source) is/are ready for injection of power into the grid, but the remaining component(s) is/are unable to commence supply of power, the RPD will ",
+    "Clarifications-01 · 11. RfS 34.3 AMENDED ASKEDA Bidder quoting for 'X' MW Contracted Capacity shall be required to submit credentials either of the following: i. The Bidder should have successfully commissioned a single RE Project, as defined under the Guidelines, of Contracted Capacity not less tha",
+    "Clarifications-01 · 12. RfS 1.8 UNCHANGED ASKEDIn case of existing or under-construction RE projects gets selected in tender then such bidders/ developers should ensure that any non- compliant RE plant equipment, if identified, is replaced or aligned with ALMM(Wind) / ALMM(Solar) requirements prior ",
+    "Clarifications-01 · 13. RfS 4.2 (iii) UNCHANGED ASKEDEnergy Storage Systems (ESS) shall mandatorily constitute part of the Project. It is clarified that ESS charged using a source other than RE power would not qualify as RE power. For avoidance of any doubt, it is hereby clarified that ESS may be ow",
+    "Clarifications-01 · 14. RfS 4.2(iii) REFERS TO A CLAUSE ASKEDiii. Energy Storage Systems (ESS) shall mandatorily constitute part of the Project. It is clarified that ESS charged using a source other than RE power would not qualify as RE power. For avoidance of any doubt, it is hereby clarified that ",
+    "Clarifications-01 · 15. RfS 8.1 a AMENDED ASKEDDemand Fulfilment Ratio: The procurement shall be in power (MW) terms. The RPD shall supply RE power in Round-the-Clock manner by maintaining the following Demand Fulfilment Ratios (DFR): (i) a minimum DFR of 90% in each time-block during the Peak Hours",
+    "Clarifications-01 · 16. RfS 9.2 a AMENDED ASKEDSince BESS can be co-located with both solar and wind. We suggest amendment that BESS collocated with solar shall commence supply within 18 months under Clause (i). Seperately wind component of the project shall commence supply within 24 months from Eff",
+    "Clarifications-01 · 17. RfS Clause 8.1(c) UNCHANGED ASKEDAllow Peak Hours to be declared on a monthly basis instead of daily basis. RESPONSETender conditions remain unchanged. p. 2 · Clarifications-01 Same clause amended: Amendment-01 (RfS 8.1.c)",
+    "Clarifications-01 · 18. RfS Clause 16.1 UNCHANGED ASKEDIt is requested to kindly consider linking certain charges and financial obligations under the RfS (including, but not limited to, EMD, transmission-related charges, and other capacity-linked levies) to the contracted capacity instead of the ins",
+    "Clarifications-01 · 19. RfS received from various UNCHANGED ASKEDConsidering that EMD/PBG requirements are linked to the installed capacity, and that RTC projects under this RfS necessitate significantly higher installed capacity relative to the contracted capacity, the associated capital investment"
+   ],
+   "formats": 27,
+   "process": 11,
+   "search": {
+    "query": "e-reverse auction",
+    "hits": [
+     "p. 121 · RfS RfS for 1000 MW RTC Thermal Mimic Power Supply (SECI-RTC-TM-V) RfS No. SECI/C&P/IPP/13/0020/25-26 Page 120 of 138 ADDITIONAL DOs AND DON’Ts FOR BIDDERS PARTICIPATING IN e-REVERSE AUCTION ",
+     "p. 123 · RfS the auction. 10. For access to the Reverse Auction site, the following URL is to be used: https://www.bharat-electronictender.com. 11. No queries shall be entertained while Reverse Auctio",
+     "p. 57 · RfS auction, an advance intimation regarding the date and time of the reverse auction will be sent by e-mail to all the Bidders whose technical bids have been opened and found to be qualified.",
+     "p. 121 · RfS criterion’ for the e-Reverse Auction as defined by the Buyer organization. 4. It is important to digitally-sign your ‘Final bid’ after the end of e-Reverse Auction bidding event. 5. Durin",
+     "p. 123 · RfS Date and Time of Reverse-Auction Bidding Event To be intimated Later to Eligible Bidders 2. Duration of Reverse-Auction Bidding Event 30 minutes 3. Automatic extension of the ‘Reverse-Auc"
+    ]
+   }
+  },
+  "sizing": {
+   "seconds": 150.7,
+   "sizes_text": "SOLAR 1,484 MWac 2,078 MWp (DC:AC 1.40) · 2.97 × contracted BIOMASS 170 MW 0.34 × contracted · 1,192 MU in year 1 · largest hourly change 35% · daily swing 27% BATTERY 1,206 MW / 4,823 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹7.523/kWh no design below ₹7.523",
+   "compliance_text": "SUPPLY FLOOR TARGET YEAR 1 YEAR 25 Peak-hour supply floor 90.0% 90.0% 90.0%",
+   "finance": {
+    "bid_tariff": 7.523,
+    "equity_irr": 14.0,
+    "project_irr": 9.45,
+    "text": "BID TARIFF ₹7.523/kWh HiGHS screening ₹7.523 CEILING TARIFF Not stated EQUITY IRR 14.00% the target, by construction PROJECT IRR 9.45% post-tax, unlevered MINIMUM DSCR 1.24 average 1.50 PROJECT COST ₹13,562 cr ₹27.12 cr per contracted MW · LCOE ₹6.992/kWh at 10.0% YEAR-1 SUPPLY 3,951 MU 90.2% of contracted YEAR-1 OPERATING COST ₹761 cr biomass fuel ₹537 cr"
+   },
+   "workbook": "models/TenderToBid_SECI-set_financial_model.xlsx",
+   "lp": null
+  }
+ },
+ "scenarios": [
+  {
+   "id": "S2",
+   "short": "Meet every block",
+   "title": "Meet every block",
+   "mw": 200,
+   "peak": "any",
+   "shortfall": "hard",
+   "wind": true,
+   "why": "No shortfall in any 15-minute block of any modelled year: the price of never paying the penalty.",
+   "sources_text": "SOLAR I HAVE IT Allowed by the tender Amendment-01 p. 1 OPTIMIZER SIZES IT Switch on to fix this size; the optimizer still sizes the other sources CAPACITY: OPTIMIZER MAY BUILD UP TO MWac Empty: up to 2,400 MW (12 × contracted) PARAMETERS CUF (AC) % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender · measured at: Inverter output (LV AC) (Losses to the billing meter) DC:AC RATIO MWp/MWac Industry benchmark (CERC norms, 2025–26 market prices), not from the tender ANNUAL DEGRADATION % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender COSTS CAPEX",
+   "seconds": 36.6,
+   "sizes_text": "SOLAR 762 MWac 1,067 MWp (DC:AC 1.40) · 3.81 × contracted WIND 302 MW 1.51 × contracted BATTERY 741 MW / 2,965 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹8.101/kWh no design below ₹8.101",
+   "compliance_text": "SUPPLY FLOOR TARGET YEAR 1 YEAR 25 Peak Hours floor (every block) 90.0% 100.0% of hours 100.0% of hours Off-peak floor (every block) 70.0% 100.0% of hours 100.0% of hours",
+   "lp": {
+    "ok": true,
+    "status": "Optimal",
+    "stoppedEarly": false,
+    "sizes": {
+     "solarMw": 762.0884333237328,
+     "windMw": 301.6364624688006,
+     "bessMw": 741.2306931870089,
+     "bessMwh": 2964.9227727480356
+    },
+    "tariff": 8.101141854537175,
+    "lowerBound": 8.101071859399024,
+    "iterations": [
+     {
+      "iteration": 1,
+      "lambda": 5.5,
+      "tariff": 7.42597453941186,
+      "lowerBound": 7.409126644043465,
+      "simplexIterations": 0,
+      "ipmIterations": 32,
+      "seconds": 34.37,
+      "sizes": {
+       "solarMw": 762.0884333237328,
+       "windMw": 301.6364624688006,
+       "bessMw": 741.2306931870089,
+       "bessMwh": 2964.9227727480356
+      }
+     },
+     {
+      "iteration": 2,
+      "lambda": 7.42597453941186,
+      "tariff": 8.09294896973928,
+      "lowerBound": 8.087254565067086,
+      "simplexIterations": 0,
+      "ipmIterations": 0,
+      "seconds": 0.04,
+      "sizes": {
+       "solarMw": 762.0884333237328,
+       "windMw": 301.6364624688006,
+       "bessMw": 741.2306931870089,
+       "bessMwh": 2964.9227727480356
+      }
+     },
+     {
+      "iteration": 3,
+      "lambda": 8.09294896973928,
+      "tariff": 8.101141854537175,
+      "lowerBound": 8.101071859399024,
+      "simplexIterations": 0,
+      "ipmIterations": 0,
+      "seconds": 0.03,
+      "sizes": {
+       "solarMw": 762.0884333237328,
+       "windMw": 301.6364624688006,
+       "bessMw": 741.2306931870089,
+       "bessMwh": 2964.9227727480356
+      }
+     }
+    ],
+    "years": [
+     1,
+     25
+    ],
+    "perYear": [
+     {
+      "year": 1,
+      "dfr": 0.9940699505910563,
+      "minMonthlyDfr": 0.9852847287797039,
+      "deliveredMu": 1741.6105534355304,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.8999999999999998,
+        "hoursMet": 1,
+        "shortfallMu": 3.9433075471606574e-16,
+        "met": true,
+        "penaltyMultiple": null
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.7,
+        "hoursMet": 1,
+        "shortfallMu": 0,
+        "met": true,
+        "penaltyMultiple": null
+       }
+      ],
+      "blockShortfallMu": 3.9433075471606574e-16
+     },
+     {
+      "year": 25,
+      "dfr": 0.9830973807027774,
+      "minMonthlyDfr": 0.9470200989262393,
+      "deliveredMu": 1722.3866109912658,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.8999999999999998,
+        "hoursMet": 1,
+        "shortfallMu": 1.126659299188759e-15,
+        "met": true,
+        "penaltyMultiple": null
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.7,
+        "hoursMet": 1,
+        "shortfallMu": 0,
+        "met": true,
+        "penaltyMultiple": null
+       }
+      ],
+      "blockShortfallMu": 1.126659299188759e-15
+     }
+    ],
+    "dfrPricePerPoint": 0,
+    "model": {
+     "columns": 70083,
+     "rows": 122640,
+     "nonzeros": 315360,
+     "mode": "representative"
+    },
+    "ppaFirst": false,
+    "exportSources": "all",
+    "plants": [],
+    "greenShareMin": null,
+    "evacuationEfficiency": 0.99102,
+    "sites": {
+     "split": false
+    },
+    "seconds": 34.51,
+    "lifetime": [
+     {
+      "year": 1,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1741610.5534355303,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 3.9433075471606573e-13
+     },
+     {
+      "year": 2,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1740809.555833686,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 4.2484444406909464e-13
+     },
+     {
+      "year": 3,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1740008.5582318415,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 4.553581334221235e-13
+     },
+     {
+      "year": 4,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1739207.5606299972,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 4.858718227751524e-13
+     },
+     {
+      "year": 5,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1738406.563028153,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 5.163855121281813e-13
+     },
+     {
+      "year": 6,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1737605.5654263087,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 5.468992014812101e-13
+     },
+     {
+      "year": 7,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1736804.5678244643,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 5.77412890834239e-13
+     },
+     {
+      "year": 8,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1736003.5702226197,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 6.07926580187268e-13
+     },
+     {
+      "year": 9,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1735202.5726207756,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 6.384402695402969e-13
+     },
+     {
+      "year": 10,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1734401.5750189312,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 6.689539588933258e-13
+     },
+     {
+      "year": 11,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1733600.5774170868,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 6.994676482463546e-13
+     },
+     {
+      "year": 12,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1732799.5798152427,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 7.299813375993835e-13
+     },
+     {
+      "year": 13,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1731998.582213398,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 7.604950269524124e-13
+     },
+     {
+      "year": 14,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1731197.5846115537,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 7.910087163054413e-13
+     },
+     {
+      "year": 15,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1730396.5870097096,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 8.215224056584702e-13
+     },
+     {
+      "year": 16,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1729595.5894078652,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 8.520360950114991e-13
+     },
+     {
+      "year": 17,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1728794.5918060208,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 8.825497843645281e-13
+     },
+     {
+      "year": 18,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1727993.5942041765,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 9.13063473717557e-13
+     },
+     {
+      "year": 19,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1727192.5966023323,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 9.435771630705859e-13
+     },
+     {
+      "year": 20,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1726391.599000488,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 9.740908524236146e-13
+     },
+     {
+      "year": 21,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1725590.6013986436,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 1.0046045417766435e-12
+     },
+     {
+      "year": 22,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1724789.6037967992,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 1.0351182311296724e-12
+     },
+     {
+      "year": 23,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1723988.6061949548,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 1.0656319204827013e-12
+     },
+     {
+      "year": 24,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1723187.6085931105,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 1.0961456098357302e-12
+     },
+     {
+      "year": 25,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1722386.610991266,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 1.1266592991887591e-12
+     }
+    ],
+    "market": null,
+    "flatPrice": null
+   },
+   "money_text": "EMD ₹186.19 cr ₹9.68 lakh × 762 MW solar + ₹13.68 lakh × 302 MW wind + ₹2.40 lakh × 2,965 MWh PERFORMANCE BANK GUARANTEE ₹465.48 cr ₹24.20 lakh/MW solar, ₹34.20 lakh/MW wind, ₹6.00 lakh/MWh storage MINIMUM NET WORTH ₹1,861.92 cr ₹96.8 lakh/MW solar, ₹1.368 cr/MW wind, ₹24 lakh/MWh storage",
+   "finance": {
+    "bid_tariff": 8.101,
+    "equity_irr": 14.0,
+    "project_irr": 9.99,
+    "text": "BID TARIFF ₹8.101/kWh HiGHS screening ₹8.101 CEILING TARIFF Not stated RfS p. 60 EQUITY IRR 14.00% the target, by construction PROJECT IRR 9.99% post-tax, unlevered MINIMUM DSCR 1.13 average 1.56 PROJECT COST ₹8,995 cr ₹44.98 cr per contracted MW · LCOE ₹7.040/kWh at 10.0% YEAR-1 SUPPLY 1,742 MU 99.4% of contracted YEAR-1 OPERATING COST ₹119 cr O&M and insurance"
+   },
+   "workbook": "models/SECI_S2_financial_model.xlsx"
+  },
+  {
+   "id": "S3",
+   "short": "Evening peak only",
+   "title": "Evening Peak Hours only",
+   "mw": 200,
+   "peak": "evening",
+   "shortfall": "penalty",
+   "wind": true,
+   "why": "Plans the 90% floor for 18:00-24:00 only; a morning pick by the Buying Entity would fall short and pay.",
+   "sources_text": "SOLAR I HAVE IT Allowed by the tender Amendment-01 p. 1 OPTIMIZER SIZES IT Switch on to fix this size; the optimizer still sizes the other sources CAPACITY: OPTIMIZER MAY BUILD UP TO MWac Empty: up to 2,400 MW (12 × contracted) PARAMETERS CUF (AC) % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender · measured at: Inverter output (LV AC) (Losses to the billing meter) DC:AC RATIO MWp/MWac Industry benchmark (CERC norms, 2025–26 market prices), not from the tender ANNUAL DEGRADATION % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender COSTS CAPEX",
+   "seconds": 54.7,
+   "sizes_text": "SOLAR 424 MWac 594 MWp (DC:AC 1.40) · 2.12 × contracted WIND 316 MW 1.58 × contracted BATTERY 292 MW / 1,167 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹6.525/kWh no design below ₹6.525",
+   "compliance_text": "SUPPLY FLOOR TARGET YEAR 1 YEAR 25 Peak Hours floor (every block) 90.0% 83.8% of hours 82.9% of hours Off-peak floor (every block) 70.0% 88.4% of hours 87.1% of hours",
+   "lp": {
+    "ok": true,
+    "status": "Optimal",
+    "stoppedEarly": false,
+    "sizes": {
+     "solarMw": 424.2244085840473,
+     "windMw": 315.69620893894404,
+     "bessMw": 291.6737706710471,
+     "bessMwh": 1166.6950826841885
+    },
+    "tariff": 6.524886118819515,
+    "lowerBound": 6.524876863097482,
+    "iterations": [
+     {
+      "iteration": 1,
+      "lambda": 5.5,
+      "tariff": 6.014174546561066,
+      "lowerBound": 5.828366390246602,
+      "simplexIterations": 0,
+      "ipmIterations": 48,
+      "seconds": 36.42,
+      "sizes": {
+       "solarMw": 354.1547290179143,
+       "windMw": 336.28934219498956,
+       "bessMw": 196.5124464131083,
+       "bessMwh": 786.0497856524332
+      }
+     },
+     {
+      "iteration": 2,
+      "lambda": 6.014174546561066,
+      "tariff": 6.5589539920668924,
+      "lowerBound": 6.367480830199722,
+      "simplexIterations": 1542,
+      "ipmIterations": 0,
+      "seconds": 3.23,
+      "sizes": {
+       "solarMw": 360.64457153049295,
+       "windMw": 333.01357814548766,
+       "bessMw": 207.6545218633996,
+       "bessMwh": 830.6180874535984
+      }
+     },
+     {
+      "iteration": 3,
+      "lambda": 6.5589539920668924,
+      "tariff": 6.511386310951281,
+      "lowerBound": 6.492332761856768,
+      "simplexIterations": 5300,
+      "ipmIterations": 0,
+      "seconds": 11.37,
+      "sizes": {
+       "solarMw": 427.0863113598393,
+       "windMw": 314.8435183749991,
+       "bessMw": 295.44547801226054,
+       "bessMwh": 1181.7819120490421
+      }
+     },
+     {
+      "iteration": 4,
+      "lambda": 6.511386310951281,
+      "tariff": 6.524909614585276,
+      "lowerBound": 6.521231584598055,
+      "simplexIterations": 576,
+      "ipmIterations": 0,
+      "seconds": 1.27,
+      "sizes": {
+       "solarMw": 421.3500236414232,
+       "windMw": 316.3644764271128,
+       "bessMw": 287.77686986641146,
+       "bessMwh": 1151.1074794656458
+      }
+     },
+     {
+      "iteration": 5,
+      "lambda": 6.524909614585276,
+      "tariff": 6.524886118819515,
+      "lowerBound": 6.524876863097482,
+      "simplexIterations": 157,
+      "ipmIterations": 0,
+      "seconds": 0.39,
+      "sizes": {
+       "solarMw": 424.2244085840473,
+       "windMw": 315.69620893894404,
+       "bessMw": 291.6737706710471,
+       "bessMwh": 1166.6950826841885
+      }
+     }
+    ],
+    "years": [
+     1,
+     25
+    ],
+    "perYear": [
+     {
+      "year": 1,
+      "dfr": 0.8329954282229948,
+      "minMonthlyDfr": 0.6848166771688772,
+      "deliveredMu": 1459.4079902466867,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.019506899372869622,
+        "hoursMet": 0.8383561643835616,
+        "shortfallMu": 38.188446065707865,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.01198727906129109,
+        "hoursMet": 0.8837138508371385,
+        "shortfallMu": 71.4311215117393,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 109.61956757744719
+     },
+     {
+      "year": 25,
+      "dfr": 0.8093176264577806,
+      "minMonthlyDfr": 0.6296695275211572,
+      "deliveredMu": 1417.9244815540314,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.019506899372869622,
+        "hoursMet": 0.8292237442922374,
+        "shortfallMu": 39.97990405106207,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.007319389107109619,
+        "hoursMet": 0.8707762557077625,
+        "shortfallMu": 77.81368254753825,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 117.7935865986003
+     }
+    ],
+    "dfrPricePerPoint": 0,
+    "model": {
+     "columns": 87603,
+     "rows": 122640,
+     "nonzeros": 332880,
+     "mode": "representative"
+    },
+    "ppaFirst": false,
+    "exportSources": "all",
+    "plants": [],
+    "greenShareMin": null,
+    "evacuationEfficiency": 0.99102,
+    "sites": {
+     "split": false
+    },
+    "seconds": 52.78,
+    "lifetime": [
+     {
+      "year": 1,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1459407.9902466866,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 109619.56757744719
+     },
+     {
+      "year": 2,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1457679.510717826,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 109960.15170332858
+     },
+     {
+      "year": 3,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1455951.0311889653,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 110300.73582920994
+     },
+     {
+      "year": 4,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1454222.5516601047,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 110641.31995509133
+     },
+     {
+      "year": 5,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1452494.072131244,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 110981.90408097272
+     },
+     {
+      "year": 6,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1450765.5926023833,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 111322.48820685409
+     },
+     {
+      "year": 7,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1449037.1130735227,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 111663.07233273546
+     },
+     {
+      "year": 8,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1447308.633544662,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 112003.65645861684
+     },
+     {
+      "year": 9,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1445580.1540158016,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 112344.24058449823
+     },
+     {
+      "year": 10,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1443851.6744869407,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 112684.8247103796
+     },
+     {
+      "year": 11,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1442123.19495808,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 113025.40883626098
+     },
+     {
+      "year": 12,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1440394.7154292197,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 113365.99296214237
+     },
+     {
+      "year": 13,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1438666.2359003588,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 113706.57708802374
+     },
+     {
+      "year": 14,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1436937.756371498,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 114047.16121390513
+     },
+     {
+      "year": 15,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1435209.2768426377,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 114387.7453397865
+     },
+     {
+      "year": 16,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1433480.797313777,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 114728.32946566789
+     },
+     {
+      "year": 17,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1431752.3177849164,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 115068.91359154927
+     },
+     {
+      "year": 18,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1430023.8382560557,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 115409.49771743066
+     },
+     {
+      "year": 19,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1428295.3587271948,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 115750.08184331201
+     },
+     {
+      "year": 20,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1426566.8791983342,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 116090.6659691934
+     },
+     {
+      "year": 21,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1424838.3996694738,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 116431.25009507478
+     },
+     {
+      "year": 22,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1423109.920140613,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 116771.83422095617
+     },
+     {
+      "year": 23,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1421381.4406117524,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 117112.41834683754
+     },
+     {
+      "year": 24,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1419652.9610828918,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 117453.00247271893
+     },
+     {
+      "year": 25,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1417924.4815540311,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 117793.5865986003
+     }
+    ],
+    "market": null,
+    "flatPrice": null
+   },
+   "money_text": "EMD ₹112.25 cr ₹9.68 lakh × 424 MW solar + ₹13.68 lakh × 316 MW wind + ₹2.40 lakh × 1,167 MWh PERFORMANCE BANK GUARANTEE ₹280.63 cr ₹24.20 lakh/MW solar, ₹34.20 lakh/MW wind, ₹6.00 lakh/MWh storage MINIMUM NET WORTH ₹1,122.53 cr ₹96.8 lakh/MW solar, ₹1.368 cr/MW wind, ₹24 lakh/MWh storage",
+   "finance": {
+    "bid_tariff": 6.53,
+    "equity_irr": 14.0,
+    "project_irr": 9.96,
+    "text": "BID TARIFF ₹6.530/kWh HiGHS screening ₹6.525 CEILING TARIFF Not stated RfS p. 60 EQUITY IRR 14.00% the target, by construction PROJECT IRR 9.96% post-tax, unlevered MINIMUM DSCR 1.12 average 1.56 PROJECT COST ₹5,406 cr ₹27.03 cr per contracted MW · LCOE ₹5.020/kWh at 10.0% YEAR-1 SUPPLY 1,459 MU 83.3% of contracted YEAR-1 OPERATING COST ₹75 cr O&M and insurance"
+   },
+   "workbook": "models/SECI_S3_financial_model.xlsx"
+  },
+  {
+   "id": "S4",
+   "short": "No wind",
+   "title": "Solar and battery, no wind",
+   "mw": 200,
+   "peak": "any",
+   "shortfall": "penalty",
+   "wind": false,
+   "why": "The same bid without wind: how much more solar and storage the floors need.",
+   "sources_text": "SOLAR I HAVE IT Allowed by the tender Amendment-01 p. 1 OPTIMIZER SIZES IT Switch on to fix this size; the optimizer still sizes the other sources CAPACITY: OPTIMIZER MAY BUILD UP TO MWac Empty: up to 2,400 MW (12 × contracted) PARAMETERS CUF (AC) % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender · measured at: Inverter output (LV AC) (Losses to the billing meter) DC:AC RATIO MWp/MWac Industry benchmark (CERC norms, 2025–26 market prices), not from the tender ANNUAL DEGRADATION % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender COSTS CAPEX",
+   "seconds": 21.5,
+   "sizes_text": "SOLAR 940 MWac 1,316 MWp (DC:AC 1.40) · 4.70 × contracted BATTERY 759 MW / 3,034 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹8.216/kWh no design below ₹8.216",
+   "compliance_text": "SUPPLY FLOOR TARGET YEAR 1 YEAR 25 Peak Hours floor (every block) 90.0% 94.1% of hours 91.3% of hours Off-peak floor (every block) 70.0% 98.7% of hours 98.0% of hours",
+   "lp": {
+    "ok": true,
+    "status": "Optimal",
+    "stoppedEarly": false,
+    "sizes": {
+     "solarMw": 939.8922937829752,
+     "windMw": 0,
+     "bessMw": 758.624983864915,
+     "bessMwh": 3034.49993545966
+    },
+    "tariff": 8.215720029159733,
+    "lowerBound": 8.215719355512306,
+    "iterations": [
+     {
+      "iteration": 1,
+      "lambda": 5.5,
+      "tariff": 7.608324443092639,
+      "lowerBound": 7.186571645365642,
+      "simplexIterations": 0,
+      "ipmIterations": 25,
+      "seconds": 12.74,
+      "sizes": {
+       "solarMw": 879.4044027944865,
+       "windMw": 0,
+       "bessMw": 739.3012886870504,
+       "bessMwh": 2957.2051547482015
+      }
+     },
+     {
+      "iteration": 2,
+      "lambda": 7.608324443092639,
+      "tariff": 8.225646368811859,
+      "lowerBound": 8.122942162467822,
+      "simplexIterations": 2516,
+      "ipmIterations": 0,
+      "seconds": 4.63,
+      "sizes": {
+       "solarMw": 921.3025184407203,
+       "windMw": 0,
+       "bessMw": 754.1487308108723,
+       "bessMwh": 3016.594923243489
+      }
+     },
+     {
+      "iteration": 3,
+      "lambda": 8.225646368811859,
+      "tariff": 8.215721681835012,
+      "lowerBound": 8.21166893188965,
+      "simplexIterations": 1090,
+      "ipmIterations": 0,
+      "seconds": 2.14,
+      "sizes": {
+       "solarMw": 940.2672447538904,
+       "windMw": 0,
+       "bessMw": 759.1132956370976,
+       "bessMwh": 3036.4531825483905
+      }
+     },
+     {
+      "iteration": 4,
+      "lambda": 8.215721681835012,
+      "tariff": 8.215720029159733,
+      "lowerBound": 8.215719355512306,
+      "simplexIterations": 49,
+      "ipmIterations": 0,
+      "seconds": 0.17,
+      "sizes": {
+       "solarMw": 939.8922937829752,
+       "windMw": 0,
+       "bessMw": 758.624983864915,
+       "bessMwh": 3034.49993545966
+      }
+     }
+    ],
+    "years": [
+     1,
+     25
+    ],
+    "perYear": [
+     {
+      "year": 1,
+      "dfr": 0.9022286286911211,
+      "minMonthlyDfr": 0.7338766995414113,
+      "deliveredMu": 1580.704557466844,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0,
+        "hoursMet": 0.9409246575342466,
+        "shortfallMu": 51.10239159805791,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.3084084346523736,
+        "hoursMet": 0.9866438356164383,
+        "shortfallMu": 1.5605011507386746,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 52.6628927487966
+     },
+     {
+      "year": 25,
+      "dfr": 0.8705853522496612,
+      "minMonthlyDfr": 0.6739820501825079,
+      "deliveredMu": 1525.265537141406,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0,
+        "hoursMet": 0.9126712328767124,
+        "shortfallMu": 74.63972315856049,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.27345142125274025,
+        "hoursMet": 0.9797945205479452,
+        "shortfallMu": 2.5366264051572576,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 77.17634956371774
+     }
+    ],
+    "dfrPricePerPoint": 0,
+    "model": {
+     "columns": 87603,
+     "rows": 122640,
+     "nonzeros": 332880,
+     "mode": "representative"
+    },
+    "ppaFirst": false,
+    "exportSources": "all",
+    "plants": [],
+    "greenShareMin": null,
+    "evacuationEfficiency": 0.99102,
+    "sites": {
+     "split": false
+    },
+    "seconds": 19.78,
+    "lifetime": [
+     {
+      "year": 1,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1580704.557466844,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 52662.8927487966
+     },
+     {
+      "year": 2,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1578394.5982866175,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 53684.286782751646
+     },
+     {
+      "year": 3,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1576084.6391063908,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 54705.68081670669
+     },
+     {
+      "year": 4,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1573774.6799261642,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 55727.07485066174
+     },
+     {
+      "year": 5,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1571464.7207459377,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 56748.46888461679
+     },
+     {
+      "year": 6,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1569154.7615657111,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 57769.86291857184
+     },
+     {
+      "year": 7,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1566844.8023854846,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 58791.256952526885
+     },
+     {
+      "year": 8,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1564534.8432052578,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 59812.65098648193
+     },
+     {
+      "year": 9,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1562224.8840250315,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 60834.045020436984
+     },
+     {
+      "year": 10,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1559914.9248448047,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 61855.43905439203
+     },
+     {
+      "year": 11,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1557604.9656645781,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 62876.83308834707
+     },
+     {
+      "year": 12,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1555295.0064843516,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 63898.22712230212
+     },
+     {
+      "year": 13,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1552985.047304125,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 64919.62115625717
+     },
+     {
+      "year": 14,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1550675.0881238983,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 65941.01519021222
+     },
+     {
+      "year": 15,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1548365.1289436717,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 66962.40922416726
+     },
+     {
+      "year": 16,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1546055.1697634452,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 67983.80325812231
+     },
+     {
+      "year": 17,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1543745.2105832186,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 69005.19729207736
+     },
+     {
+      "year": 18,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1541435.2514029918,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 70026.5913260324
+     },
+     {
+      "year": 19,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1539125.2922227653,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 71047.98535998746
+     },
+     {
+      "year": 20,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1536815.3330425387,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 72069.37939394251
+     },
+     {
+      "year": 21,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1534505.3738623122,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 73090.77342789755
+     },
+     {
+      "year": 22,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1532195.4146820856,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 74112.1674618526
+     },
+     {
+      "year": 23,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1529885.455501859,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 75133.56149580765
+     },
+     {
+      "year": 24,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1527575.4963216323,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 76154.9555297627
+     },
+     {
+      "year": 25,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1525265.5371414057,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 77176.34956371774
+     }
+    ],
+    "market": null,
+    "flatPrice": null
+   },
+   "money_text": "EMD ₹163.81 cr ₹9.68 lakh × 940 MW solar + ₹13.68 lakh × 0 MW wind + ₹2.40 lakh × 3,034 MWh PERFORMANCE BANK GUARANTEE ₹409.52 cr ₹24.20 lakh/MW solar, ₹34.20 lakh/MW wind, ₹6.00 lakh/MWh storage MINIMUM NET WORTH ₹1,638.10 cr ₹96.8 lakh/MW solar, ₹1.368 cr/MW wind, ₹24 lakh/MWh storage",
+   "finance": {
+    "bid_tariff": 8.222,
+    "equity_irr": 14.0,
+    "project_irr": 9.96,
+    "text": "BID TARIFF ₹8.222/kWh HiGHS screening ₹8.216 CEILING TARIFF Not stated RfS p. 60 EQUITY IRR 14.00% the target, by construction PROJECT IRR 9.96% post-tax, unlevered MINIMUM DSCR 1.16 average 1.55 PROJECT COST ₹7,771 cr ₹38.86 cr per contracted MW · LCOE ₹6.754/kWh at 10.0% YEAR-1 SUPPLY 1,581 MU 90.2% of contracted YEAR-1 OPERATING COST ₹96 cr O&M and insurance"
+   },
+   "workbook": "models/SECI_S4_financial_model.xlsx"
+  },
+  {
+   "id": "S5",
+   "short": "500 MW",
+   "title": "Largest bid, 500 MW",
+   "mw": 500,
+   "peak": "any",
+   "shortfall": "penalty",
+   "wind": true,
+   "why": "The most one bidder may offer (RfS 5.1).",
+   "sources_text": "SOLAR I HAVE IT Allowed by the tender Amendment-01 p. 1 OPTIMIZER SIZES IT Switch on to fix this size; the optimizer still sizes the other sources CAPACITY: OPTIMIZER MAY BUILD UP TO MWac Empty: up to 6,000 MW (12 × contracted) PARAMETERS CUF (AC) % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender · measured at: Inverter output (LV AC) (Losses to the billing meter) DC:AC RATIO MWp/MWac Industry benchmark (CERC norms, 2025–26 market prices), not from the tender ANNUAL DEGRADATION % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender COSTS CAPEX",
+   "seconds": 50.7,
+   "sizes_text": "SOLAR 1,308 MWac 1,831 MWp (DC:AC 1.40) · 2.62 × contracted WIND 732 MW 1.46 × contracted BATTERY 1,057 MW / 4,229 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹7.038/kWh no design below ₹7.038",
+   "compliance_text": "SUPPLY FLOOR TARGET YEAR 1 YEAR 25 Peak Hours floor (every block) 90.0% 85.9% of hours 83.8% of hours Off-peak floor (every block) 70.0% 99.3% of hours 98.9% of hours",
+   "lp": {
+    "ok": true,
+    "status": "Optimal",
+    "stoppedEarly": false,
+    "sizes": {
+     "solarMw": 1307.7878579954233,
+     "windMw": 732.3155483158617,
+     "bessMw": 1057.3334651963064,
+     "bessMwh": 4229.333860785226
+    },
+    "tariff": 7.037582326856201,
+    "lowerBound": 7.037574020905165,
+    "iterations": [
+     {
+      "iteration": 1,
+      "lambda": 5.5,
+      "tariff": 6.570929330281631,
+      "lowerBound": 6.192847202278705,
+      "simplexIterations": 0,
+      "ipmIterations": 36,
+      "seconds": 29.26,
+      "sizes": {
+       "solarMw": 991.903633315382,
+       "windMw": 857.7520472206888,
+       "bessMw": 625.3954990283299,
+       "bessMwh": 2501.5819961133197
+      }
+     },
+     {
+      "iteration": 2,
+      "lambda": 6.570929330281631,
+      "tariff": 7.041874688036896,
+      "lowerBound": 6.92067422352467,
+      "simplexIterations": 6155,
+      "ipmIterations": 0,
+      "seconds": 12.98,
+      "sizes": {
+       "solarMw": 1177.99476684538,
+       "windMw": 788.533013670084,
+       "bessMw": 887.4636508747107,
+       "bessMwh": 3549.8546034988426
+      }
+     },
+     {
+      "iteration": 3,
+      "lambda": 7.041874688036896,
+      "tariff": 7.023156689808674,
+      "lowerBound": 7.0169158933900615,
+      "simplexIterations": 2665,
+      "ipmIterations": 0,
+      "seconds": 5.21,
+      "sizes": {
+       "solarMw": 1313.6878139396817,
+       "windMw": 728.9191068096674,
+       "bessMw": 1066.2722426726516,
+       "bessMwh": 4265.088970690606
+      }
+     },
+     {
+      "iteration": 4,
+      "lambda": 7.023156689808674,
+      "tariff": 7.037607542310019,
+      "lowerBound": 7.034653652450677,
+      "simplexIterations": 257,
+      "ipmIterations": 0,
+      "seconds": 0.64,
+      "sizes": {
+       "solarMw": 1301.6052299531966,
+       "windMw": 736.8117784752646,
+       "bessMw": 1048.7235249452144,
+       "bessMwh": 4194.894099780858
+      }
+     },
+     {
+      "iteration": 5,
+      "lambda": 7.037607542310019,
+      "tariff": 7.037582326856201,
+      "lowerBound": 7.037574020905165,
+      "simplexIterations": 149,
+      "ipmIterations": 0,
+      "seconds": 0.37,
+      "sizes": {
+       "solarMw": 1307.7878579954233,
+       "windMw": 732.3155483158617,
+       "bessMw": 1057.3334651963064,
+       "bessMwh": 4229.333860785226
+      }
+     }
+    ],
+    "years": [
+     1,
+     25
+    ],
+    "perYear": [
+     {
+      "year": 1,
+      "dfr": 0.8888173342353546,
+      "minMonthlyDfr": 0.7791963435925381,
+      "deliveredMu": 3893.019923950853,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.009232856070391437,
+        "hoursMet": 0.8594178082191781,
+        "shortfallMu": 240.23759558204262,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.5492989592482576,
+        "hoursMet": 0.9928082191780822,
+        "shortfallMu": 0.40957608345047436,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 240.6471716654931
+     },
+     {
+      "year": 25,
+      "dfr": 0.8637172314497195,
+      "minMonthlyDfr": 0.7139029349629477,
+      "deliveredMu": 3783.0814737497712,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.006791468881207598,
+        "hoursMet": 0.8383561643835616,
+        "shortfallMu": 273.01975732621486,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.2271606231231706,
+        "hoursMet": 0.9893835616438356,
+        "shortfallMu": 1.452043759750446,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 274.47180108596524
+     }
+    ],
+    "dfrPricePerPoint": 0,
+    "model": {
+     "columns": 87603,
+     "rows": 122640,
+     "nonzeros": 332880,
+     "mode": "representative"
+    },
+    "ppaFirst": false,
+    "exportSources": "all",
+    "plants": [],
+    "greenShareMin": null,
+    "evacuationEfficiency": 0.99102,
+    "sites": {
+     "split": false
+    },
+    "seconds": 48.56,
+    "lifetime": [
+     {
+      "year": 1,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3893019.923950853,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 240647.17166549308
+     },
+     {
+      "year": 2,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3888439.1551924744,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 242056.53122467943
+     },
+     {
+      "year": 3,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3883858.386434096,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 243465.89078386576
+     },
+     {
+      "year": 4,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3879277.617675718,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 244875.2503430521
+     },
+     {
+      "year": 5,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3874696.8489173395,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 246284.60990223844
+     },
+     {
+      "year": 6,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3870116.080158961,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 247693.96946142477
+     },
+     {
+      "year": 7,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3865535.3114005825,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 249103.32902061113
+     },
+     {
+      "year": 8,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3860954.542642204,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 250512.68857979745
+     },
+     {
+      "year": 9,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3856373.773883826,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 251922.0481389838
+     },
+     {
+      "year": 10,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3851793.005125447,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 253331.40769817014
+     },
+     {
+      "year": 11,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3847212.2363670687,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 254740.76725735646
+     },
+     {
+      "year": 12,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3842631.4676086907,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 256150.12681654285
+     },
+     {
+      "year": 13,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3838050.6988503123,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 257559.48637572915
+     },
+     {
+      "year": 14,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3833469.930091934,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 258968.8459349155
+     },
+     {
+      "year": 15,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3828889.1613335554,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 260378.20549410183
+     },
+     {
+      "year": 16,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3824308.3925751774,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 261787.56505328818
+     },
+     {
+      "year": 17,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3819727.623816799,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 263196.9246124745
+     },
+     {
+      "year": 18,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3815146.8550584204,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 264606.28417166084
+     },
+     {
+      "year": 19,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3810566.086300042,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 266015.6437308472
+     },
+     {
+      "year": 20,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3805985.3175416635,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 267425.00329003355
+     },
+     {
+      "year": 21,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3801404.548783285,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 268834.3628492199
+     },
+     {
+      "year": 22,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3796823.7800249066,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 270243.7224084062
+     },
+     {
+      "year": 23,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3792243.0112665286,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 271653.0819675926
+     },
+     {
+      "year": 24,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3787662.24250815,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 273062.4415267789
+     },
+     {
+      "year": 25,
+      "demandMwh": 4380000,
+      "deliveredMwh": 3783081.4737497717,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 274471.80108596524
+     }
+    ],
+    "market": null,
+    "flatPrice": null
+   },
+   "money_text": "EMD ₹328.28 cr ₹9.68 lakh × 1,308 MW solar + ₹13.68 lakh × 732 MW wind + ₹2.40 lakh × 4,229 MWh PERFORMANCE BANK GUARANTEE ₹820.70 cr ₹24.20 lakh/MW solar, ₹34.20 lakh/MW wind, ₹6.00 lakh/MWh storage MINIMUM NET WORTH ₹3,282.79 cr ₹96.8 lakh/MW solar, ₹1.368 cr/MW wind, ₹24 lakh/MWh storage",
+   "finance": {
+    "bid_tariff": 7.043,
+    "equity_irr": 14.0,
+    "project_irr": 9.96,
+    "text": "BID TARIFF ₹7.043/kWh HiGHS screening ₹7.038 CEILING TARIFF Not stated RfS p. 60 EQUITY IRR 14.00% the target, by construction PROJECT IRR 9.96% post-tax, unlevered MINIMUM DSCR 1.13 average 1.56 PROJECT COST ₹15,820 cr ₹31.64 cr per contracted MW · LCOE ₹5.534/kWh at 10.0% YEAR-1 SUPPLY 3,893 MU 88.9% of contracted YEAR-1 OPERATING COST ₹214 cr O&M and insurance"
+   },
+   "workbook": "models/SECI_S5_financial_model.xlsx"
+  },
+  {
+   "id": "S6",
+   "short": "50 MW",
+   "title": "Smallest bid, 50 MW",
+   "mw": 50,
+   "peak": "any",
+   "shortfall": "penalty",
+   "wind": true,
+   "why": "The least one bidder may offer after Amendment-01 (was 100 MW).",
+   "sources_text": "SOLAR I HAVE IT Allowed by the tender Amendment-01 p. 1 OPTIMIZER SIZES IT Switch on to fix this size; the optimizer still sizes the other sources CAPACITY: OPTIMIZER MAY BUILD UP TO MWac Empty: up to 600 MW (12 × contracted) PARAMETERS CUF (AC) % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender · measured at: Inverter output (LV AC) (Losses to the billing meter) DC:AC RATIO MWp/MWac Industry benchmark (CERC norms, 2025–26 market prices), not from the tender ANNUAL DEGRADATION % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender COSTS CAPEX P",
+   "seconds": 50.7,
+   "sizes_text": "SOLAR 131 MWac 183 MWp (DC:AC 1.40) · 2.62 × contracted WIND 73 MW 1.46 × contracted BATTERY 106 MW / 423 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹7.038/kWh no design below ₹7.038",
+   "compliance_text": "SUPPLY FLOOR TARGET YEAR 1 YEAR 25 Peak Hours floor (every block) 90.0% 85.8% of hours 83.8% of hours Off-peak floor (every block) 70.0% 99.3% of hours 99.1% of hours",
+   "lp": {
+    "ok": true,
+    "status": "Optimal",
+    "stoppedEarly": false,
+    "sizes": {
+     "solarMw": 130.77878579954532,
+     "windMw": 73.23155483158249,
+     "bessMw": 105.7333465196337,
+     "bessMwh": 422.9333860785348
+    },
+    "tariff": 7.037582326856202,
+    "lowerBound": 7.037574020905167,
+    "iterations": [
+     {
+      "iteration": 1,
+      "lambda": 5.5,
+      "tariff": 6.570929330281635,
+      "lowerBound": 6.192847202278708,
+      "simplexIterations": 0,
+      "ipmIterations": 36,
+      "seconds": 29.36,
+      "sizes": {
+       "solarMw": 99.1903633315382,
+       "windMw": 85.77520472206889,
+       "bessMw": 62.539549902833,
+       "bessMwh": 250.158199611332
+      }
+     },
+     {
+      "iteration": 2,
+      "lambda": 6.570929330281635,
+      "tariff": 7.041874688036881,
+      "lowerBound": 6.920674223524661,
+      "simplexIterations": 6124,
+      "ipmIterations": 0,
+      "seconds": 12.8,
+      "sizes": {
+       "solarMw": 117.7994766845371,
+       "windMw": 78.85330136700873,
+       "bessMw": 88.74636508747105,
+       "bessMwh": 354.9854603498842
+      }
+     },
+     {
+      "iteration": 3,
+      "lambda": 7.041874688036881,
+      "tariff": 7.023156689808659,
+      "lowerBound": 7.016915893390046,
+      "simplexIterations": 2750,
+      "ipmIterations": 0,
+      "seconds": 5.73,
+      "sizes": {
+       "solarMw": 131.36878139396782,
+       "windMw": 72.89191068096709,
+       "bessMw": 106.62722426726454,
+       "bessMwh": 426.50889706905815
+      }
+     },
+     {
+      "iteration": 4,
+      "lambda": 7.023156689808659,
+      "tariff": 7.037607542310019,
+      "lowerBound": 7.034653652450673,
+      "simplexIterations": 199,
+      "ipmIterations": 0,
+      "seconds": 0.53,
+      "sizes": {
+       "solarMw": 130.16052299531938,
+       "windMw": 73.68117784752668,
+       "bessMw": 104.8723524945213,
+       "bessMwh": 419.4894099780852
+      }
+     },
+     {
+      "iteration": 5,
+      "lambda": 7.037607542310019,
+      "tariff": 7.037582326856202,
+      "lowerBound": 7.037574020905167,
+      "simplexIterations": 105,
+      "ipmIterations": 0,
+      "seconds": 0.32,
+      "sizes": {
+       "solarMw": 130.77878579954532,
+       "windMw": 73.23155483158249,
+       "bessMw": 105.7333465196337,
+       "bessMwh": 422.9333860785348
+      }
+     }
+    ],
+    "years": [
+     1,
+     25
+    ],
+    "perYear": [
+     {
+      "year": 1,
+      "dfr": 0.8888173342353559,
+      "minMonthlyDfr": 0.7791963435925419,
+      "deliveredMu": 389.3019923950858,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.009232856070390974,
+        "hoursMet": 0.8580479452054794,
+        "shortfallMu": 23.985722788240835,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.24661662163628545,
+        "hoursMet": 0.9928082191780822,
+        "shortfallMu": 0.0789943783082376,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 24.064717166549077
+     },
+     {
+      "year": 25,
+      "dfr": 0.8637172314497154,
+      "minMonthlyDfr": 0.713902934962951,
+      "deliveredMu": 378.30814737497525,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.009232856070390974,
+        "hoursMet": 0.8381849315068494,
+        "shortfallMu": 27.343677519069818,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.32538590849832066,
+        "hoursMet": 0.9907534246575342,
+        "shortfallMu": 0.10350258952654298,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 27.447180108596363
+     }
+    ],
+    "dfrPricePerPoint": 0,
+    "model": {
+     "columns": 87603,
+     "rows": 122640,
+     "nonzeros": 332880,
+     "mode": "representative"
+    },
+    "ppaFirst": false,
+    "exportSources": "all",
+    "plants": [],
+    "greenShareMin": null,
+    "evacuationEfficiency": 0.99102,
+    "sites": {
+     "split": false
+    },
+    "seconds": 48.83,
+    "lifetime": [
+     {
+      "year": 1,
+      "demandMwh": 438000,
+      "deliveredMwh": 389301.9923950858,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 24064.717166549075
+     },
+     {
+      "year": 2,
+      "demandMwh": 438000,
+      "deliveredMwh": 388843.9155192479,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 24205.653122467713
+     },
+     {
+      "year": 3,
+      "demandMwh": 438000,
+      "deliveredMwh": 388385.8386434099,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 24346.589078386347
+     },
+     {
+      "year": 4,
+      "demandMwh": 438000,
+      "deliveredMwh": 387927.76176757197,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 24487.525034304985
+     },
+     {
+      "year": 5,
+      "demandMwh": 438000,
+      "deliveredMwh": 387469.68489173404,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 24628.460990223623
+     },
+     {
+      "year": 6,
+      "demandMwh": 438000,
+      "deliveredMwh": 387011.6080158961,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 24769.39694614226
+     },
+     {
+      "year": 7,
+      "demandMwh": 438000,
+      "deliveredMwh": 386553.5311400582,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 24910.332902060898
+     },
+     {
+      "year": 8,
+      "demandMwh": 438000,
+      "deliveredMwh": 386095.4542642202,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 25051.268857979532
+     },
+     {
+      "year": 9,
+      "demandMwh": 438000,
+      "deliveredMwh": 385637.37738838233,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 25192.204813898174
+     },
+     {
+      "year": 10,
+      "demandMwh": 438000,
+      "deliveredMwh": 385179.30051254435,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 25333.140769816808
+     },
+     {
+      "year": 11,
+      "demandMwh": 438000,
+      "deliveredMwh": 384721.2236367064,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 25474.076725735442
+     },
+     {
+      "year": 12,
+      "demandMwh": 438000,
+      "deliveredMwh": 384263.1467608685,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 25615.012681654083
+     },
+     {
+      "year": 13,
+      "demandMwh": 438000,
+      "deliveredMwh": 383805.0698850305,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 25755.94863757272
+     },
+     {
+      "year": 14,
+      "demandMwh": 438000,
+      "deliveredMwh": 383346.9930091926,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 25896.884593491355
+     },
+     {
+      "year": 15,
+      "demandMwh": 438000,
+      "deliveredMwh": 382888.91613335465,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 26037.820549409993
+     },
+     {
+      "year": 16,
+      "demandMwh": 438000,
+      "deliveredMwh": 382430.8392575167,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 26178.75650532863
+     },
+     {
+      "year": 17,
+      "demandMwh": 438000,
+      "deliveredMwh": 381972.7623816788,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 26319.69246124727
+     },
+     {
+      "year": 18,
+      "demandMwh": 438000,
+      "deliveredMwh": 381514.6855058408,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 26460.628417165906
+     },
+     {
+      "year": 19,
+      "demandMwh": 438000,
+      "deliveredMwh": 381056.6086300029,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 26601.56437308454
+     },
+     {
+      "year": 20,
+      "demandMwh": 438000,
+      "deliveredMwh": 380598.53175416496,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 26742.50032900318
+     },
+     {
+      "year": 21,
+      "demandMwh": 438000,
+      "deliveredMwh": 380140.45487832703,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 26883.436284921812
+     },
+     {
+      "year": 22,
+      "demandMwh": 438000,
+      "deliveredMwh": 379682.37800248904,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 27024.37224084045
+     },
+     {
+      "year": 23,
+      "demandMwh": 438000,
+      "deliveredMwh": 379224.3011266511,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 27165.30819675909
+     },
+     {
+      "year": 24,
+      "demandMwh": 438000,
+      "deliveredMwh": 378766.2242508132,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 27306.244152677726
+     },
+     {
+      "year": 25,
+      "demandMwh": 438000,
+      "deliveredMwh": 378308.14737497526,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 27447.180108596363
+     }
+    ],
+    "market": null,
+    "flatPrice": null
+   },
+   "money_text": "EMD ₹32.83 cr ₹9.68 lakh × 131 MW solar + ₹13.68 lakh × 73 MW wind + ₹2.40 lakh × 423 MWh PERFORMANCE BANK GUARANTEE ₹82.07 cr ₹24.20 lakh/MW solar, ₹34.20 lakh/MW wind, ₹6.00 lakh/MWh storage MINIMUM NET WORTH ₹328.28 cr ₹96.8 lakh/MW solar, ₹1.368 cr/MW wind, ₹24 lakh/MWh storage",
+   "finance": {
+    "bid_tariff": 7.043,
+    "equity_irr": 14.0,
+    "project_irr": 9.96,
+    "text": "BID TARIFF ₹7.043/kWh HiGHS screening ₹7.038 CEILING TARIFF Not stated RfS p. 60 EQUITY IRR 14.00% the target, by construction PROJECT IRR 9.96% post-tax, unlevered MINIMUM DSCR 1.13 average 1.56 PROJECT COST ₹1,582 cr ₹31.64 cr per contracted MW · LCOE ₹5.534/kWh at 10.0% YEAR-1 SUPPLY 389 MU 88.9% of contracted YEAR-1 OPERATING COST ₹21 cr O&M and insurance"
+   },
+   "workbook": "models/SECI_S6_financial_model.xlsx"
+  },
+  {
+   "id": "S1",
+   "short": "The bid",
+   "title": "Bid: 200 MW, any 6 Peak Hours, pay the penalty",
+   "mw": 200,
+   "peak": "any",
+   "shortfall": "penalty",
+   "wind": true,
+   "why": "The bid filed in the forms: solar, wind and battery sized for whichever 6 Peak Hours are picked, a shortfall priced at 1.5 x tariff.",
+   "bid": true,
+   "sources_text": "SOLAR I HAVE IT Allowed by the tender Amendment-01 p. 1 OPTIMIZER SIZES IT Switch on to fix this size; the optimizer still sizes the other sources CAPACITY: OPTIMIZER MAY BUILD UP TO MWac Empty: up to 2,400 MW (12 × contracted) PARAMETERS CUF (AC) % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender · measured at: Inverter output (LV AC) (Losses to the billing meter) DC:AC RATIO MWp/MWac Industry benchmark (CERC norms, 2025–26 market prices), not from the tender ANNUAL DEGRADATION % Industry benchmark (CERC norms, 2025–26 market prices), not from the tender COSTS CAPEX",
+   "seconds": 52.2,
+   "sizes_text": "SOLAR 523 MWac 732 MWp (DC:AC 1.40) · 2.62 × contracted WIND 293 MW 1.46 × contracted BATTERY 423 MW / 1,692 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹7.038/kWh no design below ₹7.038",
+   "compliance_text": "SUPPLY FLOOR TARGET YEAR 1 YEAR 25 Peak Hours floor (every block) 90.0% 85.8% of hours 83.8% of hours Off-peak floor (every block) 70.0% 99.3% of hours 99.1% of hours",
+   "lp": {
+    "ok": true,
+    "status": "Optimal",
+    "stoppedEarly": false,
+    "sizes": {
+     "solarMw": 523.1151431981444,
+     "windMw": 292.92621932636683,
+     "bessMw": 422.93338607847454,
+     "bessMwh": 1691.7335443138982
+    },
+    "tariff": 7.037582326856181,
+    "lowerBound": 7.037574020905137,
+    "iterations": [
+     {
+      "iteration": 1,
+      "lambda": 5.5,
+      "tariff": 6.570929330281635,
+      "lowerBound": 6.192847202278708,
+      "simplexIterations": 0,
+      "ipmIterations": 35,
+      "seconds": 30.63,
+      "sizes": {
+       "solarMw": 396.7614533261528,
+       "windMw": 343.1008188882755,
+       "bessMw": 250.158199611332,
+       "bessMwh": 1000.632798445328
+      }
+     },
+     {
+      "iteration": 2,
+      "lambda": 6.570929330281635,
+      "tariff": 7.041874688036879,
+      "lowerBound": 6.92067422352466,
+      "simplexIterations": 5916,
+      "ipmIterations": 0,
+      "seconds": 13.05,
+      "sizes": {
+       "solarMw": 471.1979067381497,
+       "windMw": 315.4132054680343,
+       "bessMw": 354.98546034988465,
+       "bessMwh": 1419.9418413995386
+      }
+     },
+     {
+      "iteration": 3,
+      "lambda": 7.041874688036879,
+      "tariff": 7.023156689808658,
+      "lowerBound": 7.016915893390046,
+      "simplexIterations": 2749,
+      "ipmIterations": 0,
+      "seconds": 5.66,
+      "sizes": {
+       "solarMw": 525.4751255758711,
+       "windMw": 291.5676427238681,
+       "bessMw": 426.5088970690584,
+       "bessMwh": 1706.0355882762335
+      }
+     },
+     {
+      "iteration": 4,
+      "lambda": 7.023156689808658,
+      "tariff": 7.037607542310024,
+      "lowerBound": 7.034653652450676,
+      "simplexIterations": 246,
+      "ipmIterations": 0,
+      "seconds": 0.62,
+      "sizes": {
+       "solarMw": 520.6420919812734,
+       "windMw": 294.72471139010844,
+       "bessMw": 419.4894099780793,
+       "bessMwh": 1677.9576399123173
+      }
+     },
+     {
+      "iteration": 5,
+      "lambda": 7.037607542310024,
+      "tariff": 7.037582326856181,
+      "lowerBound": 7.037574020905137,
+      "simplexIterations": 120,
+      "ipmIterations": 0,
+      "seconds": 0.37,
+      "sizes": {
+       "solarMw": 523.1151431981444,
+       "windMw": 292.92621932636683,
+       "bessMw": 422.93338607847454,
+       "bessMwh": 1691.7335443138982
+      }
+     }
+    ],
+    "years": [
+     1,
+     25
+    ],
+    "perYear": [
+     {
+      "year": 1,
+      "dfr": 0.8888173342353446,
+      "minMonthlyDfr": 0.7791963435925214,
+      "deliveredMu": 1557.2079695803234,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.009232856070392136,
+        "hoursMet": 0.8575342465753425,
+        "shortfallMu": 96.11509104852368,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.5492989592482626,
+        "hoursMet": 0.9931506849315068,
+        "shortfallMu": 0.14377761769400044,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 96.25886866621768
+     },
+     {
+      "year": 25,
+      "dfr": 0.8637172314497117,
+      "minMonthlyDfr": 0.7126069406889118,
+      "deliveredMu": 1513.2325894998949,
+      "exportMu": 0,
+      "rules": [
+       {
+        "id": "peak",
+        "label": "Peak Hours floor (every block)",
+        "target": 0.9,
+        "basis": "block",
+        "achieved": 0.006791468881208112,
+        "hoursMet": 0.8376712328767123,
+        "shortfallMu": 109.27266254978989,
+        "met": false,
+        "penaltyMultiple": 1.5
+       },
+       {
+        "id": "offpeak",
+        "label": "Off-peak floor (every block)",
+        "target": 0.7,
+        "basis": "block",
+        "achieved": 0.2050678835275954,
+        "hoursMet": 0.9907534246575342,
+        "shortfallMu": 0.5160578846138296,
+        "met": false,
+        "penaltyMultiple": 1.5
+       }
+      ],
+      "blockShortfallMu": 109.7887204344037
+     }
+    ],
+    "dfrPricePerPoint": 0,
+    "model": {
+     "columns": 87603,
+     "rows": 122640,
+     "nonzeros": 332880,
+     "mode": "representative"
+    },
+    "ppaFirst": false,
+    "exportSources": "all",
+    "plants": [],
+    "greenShareMin": null,
+    "evacuationEfficiency": 0.99102,
+    "sites": {
+     "split": false
+    },
+    "seconds": 50.44,
+    "lifetime": [
+     {
+      "year": 1,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1557207.9695803234,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 96258.86866621768
+     },
+     {
+      "year": 2,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1555375.6620769722,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 96822.6124898921
+     },
+     {
+      "year": 3,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1553543.354573621,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 97386.3563135665
+     },
+     {
+      "year": 4,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1551711.04707027,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 97950.10013724092
+     },
+     {
+      "year": 5,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1549878.7395669187,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 98513.84396091534
+     },
+     {
+      "year": 6,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1548046.4320635675,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 99077.58778458976
+     },
+     {
+      "year": 7,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1546214.1245602162,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 99641.33160826418
+     },
+     {
+      "year": 8,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1544381.817056865,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 100205.07543193859
+     },
+     {
+      "year": 9,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1542549.509553514,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 100768.81925561302
+     },
+     {
+      "year": 10,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1540717.2020501627,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 101332.56307928744
+     },
+     {
+      "year": 11,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1538884.8945468115,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 101896.30690296185
+     },
+     {
+      "year": 12,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1537052.5870434602,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 102460.05072663627
+     },
+     {
+      "year": 13,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1535220.279540109,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 103023.79455031069
+     },
+     {
+      "year": 14,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1533387.972036758,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 103587.53837398511
+     },
+     {
+      "year": 15,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1531555.6645334067,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 104151.28219765953
+     },
+     {
+      "year": 16,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1529723.3570300555,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 104715.02602133394
+     },
+     {
+      "year": 17,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1527891.0495267042,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 105278.76984500836
+     },
+     {
+      "year": 18,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1526058.742023353,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 105842.51366868278
+     },
+     {
+      "year": 19,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1524226.434520002,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 106406.2574923572
+     },
+     {
+      "year": 20,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1522394.1270166507,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 106970.00131603162
+     },
+     {
+      "year": 21,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1520561.8195132995,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 107533.74513970602
+     },
+     {
+      "year": 22,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1518729.5120099485,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 108097.48896338044
+     },
+     {
+      "year": 23,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1516897.204506597,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 108661.23278705486
+     },
+     {
+      "year": 24,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1515064.897003246,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 109224.97661072928
+     },
+     {
+      "year": 25,
+      "demandMwh": 1752000,
+      "deliveredMwh": 1513232.5894998948,
+      "exportMwh": 0,
+      "exportRevenueCr": 0,
+      "biomassMwh": 0,
+      "blockShortfallMwh": 109788.7204344037
+     }
+    ],
+    "market": null,
+    "flatPrice": null
+   },
+   "money_text": "EMD ₹131.31 cr ₹9.68 lakh × 523 MW solar + ₹13.68 lakh × 293 MW wind + ₹2.40 lakh × 1,692 MWh PERFORMANCE BANK GUARANTEE ₹328.28 cr ₹24.20 lakh/MW solar, ₹34.20 lakh/MW wind, ₹6.00 lakh/MWh storage MINIMUM NET WORTH ₹1,313.11 cr ₹96.8 lakh/MW solar, ₹1.368 cr/MW wind, ₹24 lakh/MWh storage",
+   "finance": {
+    "bid_tariff": 7.043,
+    "equity_irr": 14.0,
+    "project_irr": 9.96,
+    "text": "BID TARIFF ₹7.043/kWh HiGHS screening ₹7.038 CEILING TARIFF Not stated RfS p. 60 EQUITY IRR 14.00% the target, by construction PROJECT IRR 9.96% post-tax, unlevered MINIMUM DSCR 1.13 average 1.56 PROJECT COST ₹6,328 cr ₹31.64 cr per contracted MW · LCOE ₹5.534/kWh at 10.0% YEAR-1 SUPPLY 1,557 MU 88.9% of contracted YEAR-1 OPERATING COST ₹86 cr O&M and insurance"
+   },
+   "workbook": "models/SECI_S1_financial_model.xlsx"
+  }
+ ],
+ "charts": [
+  "screens/seci-chart-peak_window.jpg",
+  "screens/seci-chart-typical_day.jpg",
+  "screens/seci-chart-monthly_energy.jpg",
+  "screens/seci-chart-irr_vs_tariff.jpg",
+  "screens/seci-chart-cash_flows.jpg",
+  "screens/seci-chart-money.jpg"
+ ],
+ "forms": {
+  "formats": [
+   {
+    "id": "7.1",
+    "title": "Covering Letter",
+    "pages": [
+     68,
+     71
+    ],
+    "typed": 15,
+    "values": [
+     {
+      "label": "Reference number",
+      "source": "THIS FORMAT",
+      "value": "ARK/SECI/RTC-TM-V/2026/001"
+     },
+     {
+      "label": "Letter date",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Bidding Company / Lead Member name",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Bidder address",
+      "source": "YOUR PARTICULARS",
+      "value": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301"
+     },
+     {
+      "label": "Telephone",
+      "source": "YOUR PARTICULARS",
+      "value": "+91 120 400 0000"
+     },
+     {
+      "label": "E-mail",
+      "source": "YOUR PARTICULARS",
+      "value": "bids@arkaja-renewables.example"
+     },
+     {
+      "label": "RfS number",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS date (also asked as dd/mm/yyyy in para 1)",
+      "source": "FROM YOUR BID",
+      "value": "10.03.2026"
+     },
+     {
+      "label": "RfS title",
+      "source": "FROM YOUR BID",
+      "value": "Supply of 1000 MW Round-the-Clock Thermal Mimic (RTC-TM) power from ISTS-connected RE projects"
+     },
+     {
+      "label": "Group bidding declaration (strike out the other)",
+      "source": "THIS FORMAT",
+      "value": "No group company has bid (Format 7.8)"
+     },
+     {
+      "label": "Project table: one row per project",
+      "source": "SCHEDULE, OPTIONAL",
+      "value": "Project 1 | Solar + Wind + BESS | Pokaran (Rajasthan) and Bhuj (Gujarat) | Delivery Point: Fatehgarh-IV PS (ISTS)"
+     },
+     {
+      "label": "Contracted capacity offered (MW, per project)",
+      "source": "FROM YOUR BID",
+      "value": "200"
+     },
+     {
+      "label": "Solar PV component (MWac, with its MWp)",
+      "source": "FROM YOUR BID",
+      "value": "523 MWac (732 MWp DC)"
+     },
+     {
+      "label": "Wind power component (MW)",
+      "source": "FROM YOUR BID",
+      "value": "293"
+     },
+     {
+      "label": "Other RE generating component (MW)",
+      "source": "THIS FORMAT",
+      "value": "0"
+     },
+     {
+      "label": "ESS component (MW)",
+      "source": "FROM YOUR BID",
+      "value": "423"
+     },
+     {
+      "label": "ESS component (MWh)",
+      "source": "FROM YOUR BID",
+      "value": "1692"
+     },
+     {
+      "label": "Project location(s): village, tehsil, district, state",
+      "source": "YOUR PARTICULARS",
+      "value": "Pokaran, Jaisalmer, Rajasthan"
+     },
+     {
+      "label": "Interconnection point(s) / Delivery Point substation",
+      "source": "YOUR PARTICULARS",
+      "value": "Fatehgarh-IV PS (ISTS), Jaisalmer, Rajasthan"
+     },
+     {
+      "label": "Project preference (used only for the last successful bidder)",
+      "source": "THIS FORMAT",
+      "value": "1"
+     },
+     {
+      "label": "EMD amount (INR)",
+      "source": "FROM YOUR BID",
+      "value": "INR 1,31,31,14,577"
+     },
+     {
+      "label": "EMD instrument",
+      "source": "THIS FORMAT",
+      "value": "Bank Guarantee (7.3A)"
+     },
+     {
+      "label": "EMD instrument number",
+      "source": "THIS FORMAT",
+      "value": "DBL/BG/2026/04417"
+     },
+     {
+      "label": "EMD instrument date",
+      "source": "THIS FORMAT",
+      "value": "2026-05-15"
+     },
+     {
+      "label": "Issuing bank / REC-PFC / insurer",
+      "source": "THIS FORMAT",
+      "value": "Demo Bank Limited, Connaught Place Branch, New Delhi"
+     },
+     {
+      "label": "EMD valid up to",
+      "source": "THIS FORMAT",
+      "value": "2026-11-30"
+     },
+     {
+      "label": "Cumulative contracted capacity quoted (MW)",
+      "source": "FROM YOUR BID",
+      "value": "200"
+     },
+     {
+      "label": "Declaration for already-commissioned capacity (cl. 1.8)",
+      "source": "THIS FORMAT",
+      "value": "Struck off"
+     },
+     {
+      "label": "Rs 0.02/kWh payment-security rebate",
+      "source": "THIS FORMAT",
+      "value": "Accepted (covered by PSM)"
+     },
+     {
+      "label": "Contact person name",
+      "source": "THIS FORMAT",
+      "value": "Meera Raghavan"
+     },
+     {
+      "label": "Contact designation",
+      "source": "THIS FORMAT",
+      "value": "Director (Business Development)"
+     },
+     {
+      "label": "Contact company",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Contact address",
+      "source": "YOUR PARTICULARS",
+      "value": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301"
+     },
+     {
+      "label": "Contact phone",
+      "source": "YOUR PARTICULARS",
+      "value": "+91 120 400 0000"
+     },
+     {
+      "label": "Contact mobile",
+      "source": "YOUR PARTICULARS",
+      "value": "+91 120 400 0000"
+     },
+     {
+      "label": "Contact e-mail",
+      "source": "YOUR PARTICULARS",
+      "value": "bids@arkaja-renewables.example"
+     },
+     {
+      "label": "Dated (day, month, year)",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Authorised signatory name, designation, seal",
+      "source": "THIS FORMAT",
+      "value": "Meera Raghavan, Director (Business Development), for Arkaja Renewables Private Limited (company seal)"
+     }
+    ],
+    "attachments": [
+     {
+      "label": "Proof of scheduled commissioning date (SCD) of the chosen ISTS substation",
+      "checked": true
+     },
+     {
+      "label": "Annexure-I undertaking and copy of connectivity application/grant, if relying on another entity's connectivity",
+      "checked": true
+     },
+     {
+      "label": "Digitally signed RfS, PPA, PSA, amendments and clarifications",
+      "checked": true
+     }
+    ],
+    "blanks": "37 OF 37 BLANKS FILLED"
+   },
+   {
+    "id": "7.3A",
+    "title": "Bank Guarantee for EMD",
+    "pages": [
+     74,
+     75
+    ],
+    "typed": 10,
+    "values": [
+     {
+      "label": "Reference",
+      "source": "THIS FORMAT",
+      "value": "DBL/CP/2026/118"
+     },
+     {
+      "label": "Bank Guarantee number",
+      "source": "THIS FORMAT",
+      "value": "DBL/BG/2026/04417"
+     },
+     {
+      "label": "BG date",
+      "source": "THIS FORMAT",
+      "value": "2026-05-15"
+     },
+     {
+      "label": "Bidder name (repeated in the text)",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Cumulative contracted capacity (MW)",
+      "source": "FROM YOUR BID",
+      "value": "200"
+     },
+     {
+      "label": "RfS number and date",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS date",
+      "source": "FROM YOUR BID",
+      "value": "10.03.2026"
+     },
+     {
+      "label": "Bank name and address",
+      "source": "THIS FORMAT",
+      "value": "Demo Bank Limited, Connaught Place Branch, Block A, Connaught Place, New Delhi 110001"
+     },
+     {
+      "label": "Place of payment (from SECI's address)",
+      "source": "YOUR PARTICULARS",
+      "value": "Noida"
+     },
+     {
+      "label": "Amount (Rs), not less than cl. 16 formula; also in words",
+      "source": "FROM YOUR BID",
+      "value": "INR 1,31,31,14,577"
+     },
+     {
+      "label": "Valid up to",
+      "source": "THIS FORMAT",
+      "value": "2026-11-30"
+     },
+     {
+      "label": "Claim date (validity + at least 30 days)",
+      "source": "THIS FORMAT",
+      "value": "2026-12-31"
+     },
+     {
+      "label": "Bank officer name and designation",
+      "source": "THIS FORMAT",
+      "value": "R. Iyer, Chief Manager"
+     },
+     {
+      "label": "Bank officer's Power of Attorney No.",
+      "source": "THIS FORMAT",
+      "value": "DBL/PoA/2219"
+     },
+     {
+      "label": "Contact details of the bank",
+      "source": "THIS FORMAT",
+      "value": "Connaught Place Branch, Block A, Connaught Place, New Delhi 110001; +91 11 4000 0000"
+     },
+     {
+      "label": "E-mail ID of the bank",
+      "source": "THIS FORMAT",
+      "value": "cp.branch@demobank.example"
+     },
+     {
+      "label": "Dated",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     }
+    ],
+    "attachments": [],
+    "blanks": "17 OF 17 BLANKS FILLED"
+   },
+   {
+    "id": "7.4",
+    "title": "Board Resolutions",
+    "pages": [
+     90,
+     91
+    ],
+    "typed": 3,
+    "values": [
+     {
+      "label": "Board meeting date",
+      "source": "THIS FORMAT",
+      "value": "2026-05-08"
+     },
+     {
+      "label": "Person authorised to sign the bid",
+      "source": "THIS FORMAT",
+      "value": "Ms Meera Raghavan, Director (Business Development)"
+     },
+     {
+      "label": "RfS number",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS title",
+      "source": "FROM YOUR BID",
+      "value": "Supply of 1000 MW Round-the-Clock Thermal Mimic (RTC-TM) power from ISTS-connected RE projects"
+     },
+     {
+      "label": "Equity commitment % (consortium member)",
+      "source": "CONSORTIUM ONLY",
+      "value": "Not applicable (single company)"
+     },
+     {
+      "label": "Other consortium members",
+      "source": "CONSORTIUM ONLY",
+      "value": "Not applicable (single company)"
+     },
+     {
+      "label": "Person authorised to execute the Consortium Agreement",
+      "source": "CONSORTIUM ONLY",
+      "value": "Not applicable (single company)"
+     },
+     {
+      "label": "Consortium Agreement date (Lead Member extra equity)",
+      "source": "CONSORTIUM ONLY",
+      "value": "Not applicable (single company)"
+     },
+     {
+      "label": "Company Secretary/ Director name, ACS No./ DIN",
+      "source": "THIS FORMAT",
+      "value": "Sanjay Banerjee, Company Secretary, ACS 41234"
+     }
+    ],
+    "attachments": [
+     {
+      "label": "Legal counsel's unqualified opinion (foreign entity only)",
+      "checked": true
+     }
+    ],
+    "blanks": "5 OF 5 BLANKS FILLED"
+   },
+   {
+    "id": "7.6",
+    "title": "Financial Requirement",
+    "pages": [
+     96,
+     99
+    ],
+    "typed": 12,
+    "values": [
+     {
+      "label": "Reference number and date",
+      "source": "THIS FORMAT",
+      "value": "ARK/SECI/FIN/2026/002 dated 20.05.2026"
+     },
+     {
+      "label": "Letter date",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Bidding Company / Lead Member name",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Bidder address",
+      "source": "YOUR PARTICULARS",
+      "value": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301"
+     },
+     {
+      "label": "Telephone",
+      "source": "YOUR PARTICULARS",
+      "value": "+91 120 400 0000"
+     },
+     {
+      "label": "E-mail",
+      "source": "YOUR PARTICULARS",
+      "value": "bids@arkaja-renewables.example"
+     },
+     {
+      "label": "RfS number, date and title",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS date",
+      "source": "FROM YOUR BID",
+      "value": "10.03.2026"
+     },
+     {
+      "label": "RfS title",
+      "source": "FROM YOUR BID",
+      "value": "Supply of 1000 MW Round-the-Clock Thermal Mimic (RTC-TM) power from ISTS-connected RE projects"
+     },
+     {
+      "label": "Relying on affiliates?",
+      "source": "THIS FORMAT",
+      "value": "No (strike out)"
+     },
+     {
+      "label": "Net worth (Rs crore, also in words)",
+      "source": "YOUR PARTICULARS",
+      "value": "6500"
+     },
+     {
+      "label": "Net worth as on",
+      "source": "YOUR PARTICULARS",
+      "value": "2024-25"
+     },
+     {
+      "label": "Exhibit (i)/(ii): net worth by company/affiliate and relationship",
+      "source": "SCHEDULE, OPTIONAL",
+      "value": "Arkaja Renewables Private Limited | Bidding Company | FY 2024-25 | Net worth Rs 6,500 crore"
+     },
+     {
+      "label": "Net worth requirement to be met by each consortium member (Rs crore)",
+      "source": "CONSORTIUM ONLY",
+      "value": "Not applicable (single company)"
+     },
+     {
+      "label": "Annual turnover (Rs, also in words)",
+      "source": "THIS FORMAT",
+      "value": "18500000000"
+     },
+     {
+      "label": "Turnover by company/affiliate (and per member)",
+      "source": "SCHEDULE, OPTIONAL",
+      "value": "Arkaja Renewables Private Limited | FY 2024-25 | Rs 1,850 crore"
+     },
+     {
+      "label": "PBDIT (Rs, also in words)",
+      "source": "THIS FORMAT",
+      "value": "9200000000"
+     },
+     {
+      "label": "PBDIT by company/affiliate (and per member)",
+      "source": "SCHEDULE, OPTIONAL",
+      "value": "Arkaja Renewables Private Limited | FY 2024-25 | Rs 920 crore"
+     },
+     {
+      "label": "Chartered Accountant (name, designation, firm)",
+      "source": "THIS FORMAT",
+      "value": "CA Kavita Menon, Partner, Menon & Associates, Chartered Accountants"
+     },
+     {
+      "label": "Authorised signatory",
+      "source": "YOUR PARTICULARS",
+      "value": "Meera Raghavan, Director (Business Development)"
+     },
+     {
+      "label": "CA membership no.",
+      "source": "THIS FORMAT",
+      "value": "123456"
+     },
+     {
+      "label": "Registration no. of the CA's firm",
+      "source": "THIS FORMAT",
+      "value": "012345N"
+     },
+     {
+      "label": "UDIN",
+      "source": "THIS FORMAT",
+      "value": "26123456DEMO1234"
+     },
+     {
+      "label": "Date of the CA's certificate",
+      "source": "THIS FORMAT",
+      "value": "2026-05-18"
+     }
+    ],
+    "attachments": [
+     {
+      "label": "CA-certified computation of net worth and turnover/PBDIT on the CA firm's letterhead",
+      "checked": true
+     },
+     {
+      "label": "Certified balance sheet, P&L, schedules, cash flow and notes",
+      "checked": true
+     },
+     {
+      "label": "Bank's in-principle line-of-credit letter, if liquidity is shown that way",
+      "checked": true
+     },
+     {
+      "label": "CS/CA-certified proof of affiliate relationship",
+      "checked": true
+     }
+    ],
+    "blanks": "20 OF 20 BLANKS FILLED"
+   },
+   {
+    "id": "7.7",
+    "title": "Undertaking (not a wilful defaulter or blacklisted)",
+    "pages": [
+     100,
+     100
+    ],
+    "typed": 2,
+    "values": [
+     {
+      "label": "RfS number and date",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS date",
+      "source": "FROM YOUR BID",
+      "value": "10.03.2026"
+     },
+     {
+      "label": "Last date of bid submission (twice)",
+      "source": "THIS FORMAT",
+      "value": "2026-05-27"
+     },
+     {
+      "label": "Bidder name (twice)",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Authorised signatory",
+      "source": "THIS FORMAT",
+      "value": "Meera Raghavan, Director (Business Development)"
+     }
+    ],
+    "attachments": [],
+    "blanks": "5 OF 5 BLANKS FILLED"
+   },
+   {
+    "id": "7.8",
+    "title": "Disclosure (no group company bidding)",
+    "pages": [
+     101,
+     102
+    ],
+    "typed": 4,
+    "values": [
+     {
+      "label": "Reference number",
+      "source": "THIS FORMAT",
+      "value": "ARK/SECI/RTC-TM-V/2026/003"
+     },
+     {
+      "label": "Letter date",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Bidding Company / Lead Member name",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Bidder address",
+      "source": "YOUR PARTICULARS",
+      "value": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301"
+     },
+     {
+      "label": "Telephone",
+      "source": "YOUR PARTICULARS",
+      "value": "+91 120 400 0000"
+     },
+     {
+      "label": "E-mail",
+      "source": "YOUR PARTICULARS",
+      "value": "bids@arkaja-renewables.example"
+     },
+     {
+      "label": "SECI address",
+      "source": "THIS FORMAT",
+      "value": "Solar Energy Corporation of India Limited, 6th Floor, Plate-B, NBCC Office Block Tower-2, East Kidwai Nagar, New Delhi 110023"
+     },
+     {
+      "label": "RfS number (subject)",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS date",
+      "source": "FROM YOUR BID",
+      "value": "10.03.2026"
+     },
+     {
+      "label": "RfS number, date and title",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "Promoter(s) with control",
+      "source": "THIS FORMAT",
+      "value": "Arkaja Holdings Private Limited (74%), Arkaja Employee Welfare Trust (26%)"
+     },
+     {
+      "label": "Bidding company / consortium member name",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Name of the RfS (ALMM declaration)",
+      "source": "FROM YOUR BID",
+      "value": "Supply of 1000 MW Round-the-Clock Thermal Mimic (RTC-TM) power from ISTS-connected RE projects"
+     },
+     {
+      "label": "Dated",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Authorised signatory",
+      "source": "THIS FORMAT",
+      "value": "Meera Raghavan, Director (Business Development)"
+     }
+    ],
+    "attachments": [
+     {
+      "label": "Annexure to Format 7.8/7.8A (land-border declaration)",
+      "checked": true
+     }
+    ],
+    "blanks": "15 OF 15 BLANKS FILLED"
+   },
+   {
+    "id": "7.8-annex",
+    "title": "Annexure to Format 7.8/7.8A: land-border declaration",
+    "pages": [
+     105,
+     105
+    ],
+    "typed": 2,
+    "values": [
+     {
+      "label": "Reference number",
+      "source": "THIS FORMAT",
+      "value": "ARK/SECI/RTC-TM-V/2026/004"
+     },
+     {
+      "label": "Letter date",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Bidding Company / Member name",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Bidder address",
+      "source": "YOUR PARTICULARS",
+      "value": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301"
+     },
+     {
+      "label": "Telephone",
+      "source": "YOUR PARTICULARS",
+      "value": "+91 120 400 0000"
+     },
+     {
+      "label": "E-mail",
+      "source": "YOUR PARTICULARS",
+      "value": "bids@arkaja-renewables.example"
+     },
+     {
+      "label": "RfS number, date and tender name",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS date",
+      "source": "FROM YOUR BID",
+      "value": "10.03.2026"
+     },
+     {
+      "label": "RfS title",
+      "source": "FROM YOUR BID",
+      "value": "Supply of 1000 MW Round-the-Clock Thermal Mimic (RTC-TM) power from ISTS-connected RE projects"
+     },
+     {
+      "label": "Dated",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Authorised signatory",
+      "source": "THIS FORMAT",
+      "value": "Meera Raghavan, Director (Business Development)"
+     }
+    ],
+    "attachments": [
+     {
+      "label": "Evidence of registration with the Competent Authority (if from a land-border country)",
+      "checked": true
+     },
+     {
+      "label": "Copy of MoF OM dated 23.02.2023",
+      "checked": true
+     }
+    ],
+    "blanks": "11 OF 11 BLANKS FILLED"
+   },
+   {
+    "id": "7.9",
+    "title": "Integrity Pact",
+    "pages": [
+     106,
+     106
+    ],
+    "typed": 0,
+    "values": [],
+    "attachments": [
+     {
+      "label": "Signed and stamped scan of the SECI-signed Integrity Pact from the ETS portal",
+      "checked": true
+     }
+    ],
+    "blanks": "NOTHING TO FILL: SIGN AND STAMP THE RFS DOCUMENT"
+   },
+   {
+    "id": "7.10",
+    "title": "Financial Bid covering letter",
+    "pages": [
+     107,
+     108
+    ],
+    "typed": 3,
+    "values": [
+     {
+      "label": "Reference number",
+      "source": "THIS FORMAT",
+      "value": "ARK/SECI/RTC-TM-V/2026/002"
+     },
+     {
+      "label": "Letter date",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Bidding Company / Lead Member name",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Address",
+      "source": "YOUR PARTICULARS",
+      "value": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301"
+     },
+     {
+      "label": "Telephone",
+      "source": "YOUR PARTICULARS",
+      "value": "+91 120 400 0000"
+     },
+     {
+      "label": "E-mail",
+      "source": "YOUR PARTICULARS",
+      "value": "bids@arkaja-renewables.example"
+     },
+     {
+      "label": "RfS number",
+      "source": "FROM YOUR BID",
+      "value": "SECI/C&P/IPP/13/0020/25-26"
+     },
+     {
+      "label": "RfS date",
+      "source": "FROM YOUR BID",
+      "value": "10.03.2026"
+     },
+     {
+      "label": "RfS title",
+      "source": "FROM YOUR BID",
+      "value": "Supply of 1000 MW Round-the-Clock Thermal Mimic (RTC-TM) power from ISTS-connected RE projects"
+     },
+     {
+      "label": "Bidder name in the letter body",
+      "source": "YOUR PARTICULARS",
+      "value": "Arkaja Renewables Private Limited"
+     },
+     {
+      "label": "Contracted capacity (MW)",
+      "source": "FROM YOUR BID",
+      "value": "200"
+     },
+     {
+      "label": "First Round Tariff (Rs/kWh, 2 decimals; entered in the portal e-form)",
+      "source": "YOUR PARTICULARS",
+      "value": "7.05"
+     },
+     {
+      "label": "Tariff in words (prevails over figures)",
+      "source": "THIS FORMAT",
+      "value": "Rupees Seven and Paise Five only per kWh"
+     },
+     {
+      "label": "Dated (day, month, year)",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Authorised signatory",
+      "source": "THIS FORMAT",
+      "value": "Meera Raghavan, Director (Business Development), for Arkaja Renewables Private Limited (company seal)"
+     }
+    ],
+    "attachments": [],
+    "blanks": "15 OF 15 BLANKS FILLED"
+   },
+   {
+    "id": "7.11",
+    "title": "Preliminary Estimate of Cost of RE Power Project",
+    "pages": [
+     109,
+     109
+    ],
+    "typed": 2,
+    "values": [
+     {
+      "label": "Contracted capacity (MW)",
+      "source": "FROM YOUR BID",
+      "value": "200"
+     },
+     {
+      "label": "Location",
+      "source": "YOUR PARTICULARS",
+      "value": "Pokaran, Jaisalmer, Rajasthan"
+     },
+     {
+      "label": "Cost break-up (any format)",
+      "source": "THIS FORMAT",
+      "value": "Solar PV 523 MWac with modules, inverters, trackers and pooling: per the Capex sheet of the financial model.\nWind 293 MW with WTGs, foundations and 33 kV collection: per the Capex sheet.\nBattery energy storage 423 MW / 1692 MWh with PCS and fire protection: per the Capex sheet.\nISTS connectivity, land, development and pre-operative costs: per the Capex sheet.\nThe financial model (Excel) is enclosed with this format."
+     },
+     {
+      "label": "Dated",
+      "source": "YOUR PARTICULARS",
+      "value": "2026-05-20"
+     },
+     {
+      "label": "Authorised signatory",
+      "source": "THIS FORMAT",
+      "value": "Meera Raghavan, Director (Business Development)"
+     }
+    ],
+    "attachments": [],
+    "blanks": "5 OF 5 BLANKS FILLED"
+   },
+   {
+    "id": "Annexure-B",
+    "title": "Special Instructions for e-Tendering and Reverse Auction",
+    "pages": [
+     116,
+     124
+    ],
+    "typed": 0,
+    "values": [],
+    "attachments": [
+     {
+      "label": "Signed and stamped scan of Annexure-B",
+      "checked": true
+     }
+    ],
+    "blanks": "NOTHING TO FILL: SIGN AND STAMP THE RFS DOCUMENT"
+   }
+  ],
+  "tariff": 7.05,
+  "checks": "Contracted capacity 200 MW (50 to 500 MW) Amendment-01 p. 1 OK Tariff quoted At ₹7.05/kWh the equity IRR is 14.0% (target 14.0%), project IRR 10.0%. Standard Power Sale Agreement (PSA) p. 8 OK Storage in the project 423 MW / 1692 MWh Clarifications-01 p. 2 OK Battery co-located with RE With the solar site Amendment-02 p. 1 OK Delivery Point substation Fatehgarh-IV PS (ISTS), Jaisalmer, Rajasthan, SCD 31.12.2027 Amendment-01 p. 2 OK Net worth Need ₹1313.11 cr; you have ₹6500.00 cr Amendment-02 p. 3 OK Technical experience (cl. 34.3) Met by one plant of at least 160 MW. Amendment-02 marks 34.3 'Not used': confirm whether it still applies. Amendment-01 p. 4 OK EMD to furnish ₹131.31 crore Amendment-02 p. 3 OK PBG at PPA signing ₹328.28 crore Amendment-02 p. 3 OK Supply start SCSD 07.08.2028; Financial Closure 07.02.2028 Amendment-02 p. 2 OK RfS formats 11 of 11 reviewed; 0 blanks empty. Print each on the paper it names and sign it. OK",
+  "nav": "Your particulars done ENVELOPE I · TECHNO-COMMERCIAL 7.1 Covering Letter reviewed 7.3A Bank Guarantee for EMD reviewed 7.4 Board Resolutions reviewed 7.6 Financial Requirement reviewed 7.7 Undertaking (not a wilful defaulter or blacklisted) reviewed 7.8 Disclosure (no group company bidding) reviewed 7.8-annex Annexure to Format 7.8/7.8A: land-border declaration reviewed 7.9 Integrity Pact reviewed Annexure-B Special Instructions for e-Tendering and Reverse Auction reviewed ENVELOPE II · FINANCIAL 7.10 Financial Bid covering letter reviewed 7.11 Preliminary Estimate of Cost of RE Power Project reviewed AFTER THE AWARD 7.3D Performance Bank Guarantee after award 7.3E Payment on Order Instrument in lieu of PBG (REC/PFC) after award 7.3F Insurance Surety Bond in lieu of PBG after award NOT NEEDED FOR THIS BID 7.2 Power of Attorney not needed 7.3B Payment on Order Instrument for EMD (REC/PFC) not needed 7.3C Insurance Surety Bond for EMD not needed 7.5 Consortium Agreement not needed 7.8A Disclosure (common shareholder 10-26%) not needed Annexure-I Undertaking for utilisation of connectivity not needed",
+  "bid_pack": "bid-pack/SECI_RTC_TM_V_bid_200MW.docx",
+  "state_forms": {
+   "bidder": "Arkaja Renewables Private Limited",
+   "bidderType": "company",
+   "address": "Unit 804, Tower B, Sector 62, Noida, Uttar Pradesh 201301",
+   "contact": "Meera Raghavan",
+   "email": "bids@arkaja-renewables.example",
+   "phone": "+91 120 400 0000",
+   "signatory": "Meera Raghavan, Director (Business Development)",
+   "letterDate": "2026-05-20",
+   "place": "Noida",
+   "commonShareholding": "no",
+   "substation": "Fatehgarh-IV PS (ISTS), Jaisalmer, Rajasthan",
+   "substationScd": "2027-12-31",
+   "connectivity": "final",
+   "solarSite": "Pokaran, Jaisalmer, Rajasthan",
+   "windSite": "Bhuj, Kachchh, Gujarat",
+   "bessWith": "solar",
+   "emdForm": "bg",
+   "netWorthCr": 6500,
+   "netWorthYear": "2024-25",
+   "experience": "Arkaja Solar Park I (Jaisalmer), 300 MW, 2023-03-31\nArkaja Wind Farm II (Kachchh), 150 MW, 2024-09-30\nArkaja Hybrid III (Bikaner), 250 MW, 2025-11-15",
+   "tariff": 7.05,
+   "7.1.refNo": "ARK/SECI/RTC-TM-V/2026/001",
+   "7.1.groupDisclosure": "No group company has bid (Format 7.8)",
+   "7.1.projects": "Project 1 | Solar + Wind + BESS | Pokaran (Rajasthan) and Bhuj (Gujarat) | Delivery Point: Fatehgarh-IV PS (ISTS)",
+   "7.1.otherReMw": 0,
+   "7.1.preference": 1,
+   "7.1.emdForm": "Bank Guarantee (7.3A)",
+   "7.1.emdNumber": "DBL/BG/2026/04417",
+   "7.1.emdDate": "2026-05-15",
+   "7.1.emdIssuer": "Demo Bank Limited, Connaught Place Branch, New Delhi",
+   "7.1.emdValidUpTo": "2026-11-30",
+   "7.1.alreadyCommissioned": "Struck off",
+   "7.1.psmRebate": "Accepted (covered by PSM)",
+   "7.1.contactName": "Meera Raghavan",
+   "7.1.contactDesignation": "Director (Business Development)",
+   "7.1.signatory": "Meera Raghavan, Director (Business Development), for Arkaja Renewables Private Limited (company seal)",
+   "7.1.att.0": true,
+   "7.1.att.1": true,
+   "7.1.att.2": true,
+   "7.3A.reference": "DBL/CP/2026/118",
+   "7.3A.bgNo": "DBL/BG/2026/04417",
+   "7.3A.bgDate": "2026-05-15",
+   "7.3A.bank": "Demo Bank Limited, Connaught Place Branch, Block A, Connaught Place, New Delhi 110001",
+   "7.3A.validUpTo": "2026-11-30",
+   "7.3A.claimUpTo": "2026-12-31",
+   "7.3A.bankSignatory": "R. Iyer, Chief Manager",
+   "7.3A.bankPoa": "DBL/PoA/2219",
+   "7.3A.bankContact": "Connaught Place Branch, Block A, Connaught Place, New Delhi 110001; +91 11 4000 0000",
+   "7.3A.bankEmail": "cp.branch@demobank.example",
+   "7.4.meetingDate": "2026-05-08",
+   "7.4.authorisedPerson": "Ms Meera Raghavan, Director (Business Development)",
+   "7.4.certifiedBy": "Sanjay Banerjee, Company Secretary, ACS 41234",
+   "7.4.att.0": true,
+   "7.6.refNo": "ARK/SECI/FIN/2026/002 dated 20.05.2026",
+   "7.6.affiliateSupport": "No (strike out)",
+   "7.6.netWorthTable": "Arkaja Renewables Private Limited | Bidding Company | FY 2024-25 | Net worth Rs 6,500 crore",
+   "7.6.turnover": 18500000000,
+   "7.6.turnoverTable": "Arkaja Renewables Private Limited | FY 2024-25 | Rs 1,850 crore",
+   "7.6.pbdit": 9200000000,
+   "7.6.pbditTable": "Arkaja Renewables Private Limited | FY 2024-25 | Rs 920 crore",
+   "7.6.caDetails": "CA Kavita Menon, Partner, Menon & Associates, Chartered Accountants",
+   "7.6.caMembershipNo": "123456",
+   "7.6.caFirmRegnNo": "012345N",
+   "7.6.caUdin": "26123456DEMO1234",
+   "7.6.caDate": "2026-05-18",
+   "7.6.att.0": true,
+   "7.6.att.1": true,
+   "7.6.att.2": true,
+   "7.6.att.3": true,
+   "7.7.lastBidDate": "2026-05-27",
+   "7.7.signatory": "Meera Raghavan, Director (Business Development)",
+   "7.8.refNo": "ARK/SECI/RTC-TM-V/2026/003",
+   "7.8.seciAddress": "Solar Energy Corporation of India Limited, 6th Floor, Plate-B, NBCC Office Block Tower-2, East Kidwai Nagar, New Delhi 110023",
+   "7.8.promoters": "Arkaja Holdings Private Limited (74%), Arkaja Employee Welfare Trust (26%)",
+   "7.8.signatory": "Meera Raghavan, Director (Business Development)",
+   "7.8.att.0": true,
+   "7.8-annex.refNo": "ARK/SECI/RTC-TM-V/2026/004",
+   "7.8-annex.signatory": "Meera Raghavan, Director (Business Development)",
+   "7.8-annex.att.0": true,
+   "7.8-annex.att.1": true,
+   "7.9.att.0": true,
+   "7.10.refNo": "ARK/SECI/RTC-TM-V/2026/002",
+   "7.10.tariffWords": "Rupees Seven and Paise Five only per kWh",
+   "7.10.signatory": "Meera Raghavan, Director (Business Development), for Arkaja Renewables Private Limited (company seal)",
+   "7.11.costBreakup": "Solar PV 523 MWac with modules, inverters, trackers and pooling: per the Capex sheet of the financial model.\nWind 293 MW with WTGs, foundations and 33 kV collection: per the Capex sheet.\nBattery energy storage 423 MW / 1692 MWh with PCS and fire protection: per the Capex sheet.\nISTS connectivity, land, development and pre-operative costs: per the Capex sheet.\nThe financial model (Excel) is enclosed with this format.",
+   "7.11.signatory": "Meera Raghavan, Director (Business Development)",
+   "Annexure-B.att.0": true
+  }
+ },
+ "letters": {
+  "letters": [
+   {
+    "id": "7.1",
+    "title": "Covering Letter",
+    "struck": 2,
+    "words": 1561,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.1_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.1_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.3A",
+    "title": "Bank Guarantee for EMD",
+    "struck": 0,
+    "words": 812,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.3A_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.3A_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.4",
+    "title": "Board Resolutions",
+    "struck": 0,
+    "words": 695,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.4_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.4_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.6",
+    "title": "Financial Requirement",
+    "struck": 6,
+    "words": 1070,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.6_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.6_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.7",
+    "title": "Undertaking (not a wilful defaulter or blacklisted)",
+    "struck": 0,
+    "words": 215,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.7_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.7_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.8",
+    "title": "Disclosure (no group company bidding)",
+    "struck": 0,
+    "words": 615,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.8_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.8_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.8-annex",
+    "title": "Annexure to Format 7.8/7.8A: land-border declaration",
+    "struck": 0,
+    "words": 337,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.8-annex_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.8-annex_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.9",
+    "title": "Integrity Pact",
+    "struck": 0,
+    "words": 103,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.9_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.9_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.10",
+    "title": "Financial Bid covering letter",
+    "struck": 0,
+    "words": 379,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.10_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.10_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "7.11",
+    "title": "Preliminary Estimate of Cost of RE Power Project",
+    "struck": 0,
+    "words": 198,
+    "word": "letters/word/SECI_RTC_TM_V_Format_7.11_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_7.11_Arkaja_Renewables_Private_Limited.pdf"
+   },
+   {
+    "id": "Annexure-B",
+    "title": "Special Instructions for e-Tendering and Reverse Auction",
+    "struck": 0,
+    "words": 3622,
+    "word": "letters/word/SECI_RTC_TM_V_Format_Annexure-B_Arkaja_Renewables_Private_Limited.docx",
+    "pdf": "letters/pdf/SECI_RTC_TM_V_Format_Annexure-B_Arkaja_Renewables_Private_Limited.pdf"
+   }
+  ],
+  "edit": {
+   "format": "7.1",
+   "block": "8",
+   "added": "We also confirm that the Project shall be developed by Arkaja Renewables Private Limited itself.",
+   "review": "CHANGED SINCE REVIEW: MARK REVIEWED AGAIN",
+   "reverted": true
+  },
+  "all_word": "letters/SECI_RTC_TM_V_Bid_letters_Arkaja_Renewables_Private_Limited.docx",
+  "all_pdf": "letters/SECI_RTC_TM_V_Bid_letters_Arkaja_Renewables_Private_Limited.pdf",
+  "saved": "Saved “Arkaja Renewables Private Limited: SECI RTC-TM-V bid” version 1: the particulars, every format's blanks, the letters with their edits and the sizing."
+ },
+ "extras": {
+  "meter_cuf": "Billed here: CUF 24.41%",
+  "sizes": "SOLAR 523 MWac 732 MWp (DC:AC 1.40) · 2.62 × contracted WIND 293 MW 1.46 × contracted BATTERY 423 MW / 1,692 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹7.038/kWh no design below ₹7.038",
+  "sankey": "Jan 18h Peak block · floor 90% of 200 MW = 180 MW · delivered 180 MW · met Wind · 145 MW Battery · 37 MW To the PPA · 180 MW Losses to the meter · 2 MW Peak floor 90%: met · 180 MW",
+  "d15_verdict": "In 15-minute blocks the plant is short of the time-block floors in 25 of 25 years: 2,575.4 MU in all, paid at 1.5 × the tariff, as the sizing chose. Year 1: 97.3 MU short here, 96.3 MU in the hourly sizing. The penalty is on the energy short, so it is the same whether that energy falls in a few blocks or is spread over many; the 15-minute dispatch spreads it (the sizing had 86% of peak hours at the floor), which is why fewer blocks are at the floor here.",
+  "d15_xlsx": "models/SECI_bid_dispatch_25_years.xlsx"
+ },
+ "team": {
+  "steps": [],
+  "condition": "condition.dfrPeak",
+  "accepted_cost": "Accepted “Solar: Capex per MWac” from Procurement desk: saved as version 2.",
+  "history": "History (5)24 Oct 2026, 8:08 pm Tender manager created: Who chooses the Peak Hours and when? Does the 90% floor apply to all 16 candidate hours?24 Oct 2026, 8:08 pm Legal desk submitted: SECI declares the Peak Hours; we must be able to supply 90% in any of them.24 Oct 2026, 8:08 pm Tender manager returned: Please cite the amendment clause that says so24 Oct 2026, 8:08 pm Legal desk submitted: Amen",
+  "signed": "Signed copy: SECI_RTC_TM_V_Format_7.1_Arkaja_Renewables_Private_Limited.pdf · Finance desk",
+  "reading": "Our reading (Legal desk): Amendment-01 cl. 8.1 as amended by Amendment-02: SECI declares the Peak Hours a day ahead within 18:00-10:00; the 90% floor applies to each declared hour.",
+  "resized": "SOLAR 534 MWac 748 MWp (DC:AC 1.40) · 2.67 × contracted WIND 281 MW 1.41 × contracted BATTERY 433 MW / 1,733 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹6.957/kWh no design below ₹6.957"
+ },
+ "rtc": {
+  "stats": "TARIFF FOR TARGET IRR ₹4.189 flat, ₹/kWh LCOE ₹3.635 @ 10.0% discount EQUITY IRR 14.00% NPV @ target ₹0 cr PROJECT IRR 9.98% post-tax, unlevered DSCR MIN / AVG 1.10 / 1.56 15-yr equal principal EQUITY PAYBACK Year 9 equity ₹1,337 cr · debt ₹3,120 cr",
+  "workbook": "models/Round_the_clock_285MW_financial_model.xlsx"
+ },
+ "page_errors": [],
+ "finished": "2026-10-24T20:09:58+00:00",
+ "steps": [
+  {
+   "section": "Start",
+   "name": "Open TenderOS (demo, no sign-in)",
+   "status": "pass",
+   "seconds": 0.85,
+   "screenshot": "screens/start-00.jpg",
+   "note": ""
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Open the tab: the start screen",
+   "status": "pass",
+   "seconds": 0.11,
+   "screenshot": "screens/t2b-00-start.jpg",
+   "note": ""
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Choose the five documents of the tender set",
+   "status": "pass",
+   "seconds": 0.13,
+   "screenshot": "screens/t2b-01-chosen.jpg",
+   "note": "READ THE TENDER SET (5)"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Read the tender set (scan screen, Docling tables, amendments applied)",
+   "status": "pass",
+   "seconds": 103.75,
+   "screenshot": "screens/t2b-02-read.jpg",
+   "note": "read in 104 s"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Tender set panel: Amended terms",
+   "status": "pass",
+   "seconds": 0.6,
+   "screenshot": "screens/t2b-set-amended.jpg",
+   "note": "11 rows"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Tender set panel: Documents",
+   "status": "pass",
+   "seconds": 0.53,
+   "screenshot": "screens/t2b-set-documents.jpg",
+   "note": "5 rows"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Tender set panel: Changes",
+   "status": "pass",
+   "seconds": 0.69,
+   "screenshot": "screens/t2b-set-changes.jpg",
+   "note": "51 rows"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Tender set panel: Clarifications",
+   "status": "pass",
+   "seconds": 0.62,
+   "screenshot": "screens/t2b-set-clarifications.jpg",
+   "note": "19 rows"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Tender set panel: Bid formats",
+   "status": "pass",
+   "seconds": 0.58,
+   "screenshot": "screens/t2b-set-formats.jpg",
+   "note": "27 rows"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Tender set panel: Bid process",
+   "status": "pass",
+   "seconds": 0.61,
+   "screenshot": "screens/t2b-set-process.jpg",
+   "note": "11 rows"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Search every page: 'e-reverse auction'",
+   "status": "pass",
+   "seconds": 1.02,
+   "screenshot": "screens/t2b-set-search.jpg",
+   "note": "12 passages"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "What the tender requires (amended values, quoted)",
+   "status": "pass",
+   "seconds": 0.09,
+   "screenshot": "screens/t2b-requirements.jpg",
+   "note": ""
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Key dates",
+   "status": "pass",
+   "seconds": 0.11,
+   "screenshot": "screens/t2b-dates.jpg",
+   "note": ""
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Capacity",
+   "status": "pass",
+   "seconds": 0.09,
+   "screenshot": "screens/t2b-capacity.jpg",
+   "note": "500 MW; CAPACITY YOU BID MW Between 50 and 500 MW for one bidder"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Supply sources: fill the benchmarks",
+   "status": "pass",
+   "seconds": 0.57,
+   "screenshot": "screens/t2b-sources.jpg",
+   "note": ""
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Size the plant with HiGHS (the tender as read)",
+   "status": "pass",
+   "seconds": 150.79,
+   "screenshot": "screens/t2b-size.jpg",
+   "note": "150.7 s"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Compliance with the tender's floors",
+   "status": "pass",
+   "seconds": 0.11,
+   "screenshot": "screens/t2b-compliance.jpg",
+   "note": ""
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "15-minute dispatch for every PPA year",
+   "status": "pass",
+   "seconds": 216.29,
+   "screenshot": "screens/t2b-d15.jpg",
+   "note": ""
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Financials",
+   "status": "pass",
+   "seconds": 1.84,
+   "screenshot": "screens/t2b-finance.jpg",
+   "note": "tariff ₹7.523/kWh, equity IRR 14.0%"
+  },
+  {
+   "section": "Tender to Bid",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.38,
+   "screenshot": null,
+   "note": "models/TenderToBid_SECI-set_financial_model.xlsx"
+  },
+  {
+   "section": "SECI RTC tender",
+   "name": "Open the tab",
+   "status": "pass",
+   "seconds": 0.21,
+   "screenshot": "screens/seci-00-tab.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI RTC tender",
+   "name": "Tender & amendments: documents, bid process, changes, clarifications",
+   "status": "pass",
+   "seconds": 0.48,
+   "screenshot": "screens/seci-01-documents.jpg",
+   "note": "5 documents, 23 changes"
+  },
+  {
+   "section": "SECI RTC tender",
+   "name": "Bid conditions (in force after the amendments)",
+   "status": "pass",
+   "seconds": 0.13,
+   "screenshot": "screens/seci-02-conditions.jpg",
+   "note": "61 conditions: 20 amended, 1 removed, 1 unclear. Under each amended rule, “RfS as issued” shows the original wording."
+  },
+  {
+   "section": "SECI scenario S2",
+   "name": "What you bid: 200 MW, Peak Hours 'any', shortfall 'hard'",
+   "status": "pass",
+   "seconds": 0.55,
+   "screenshot": "screens/seci-S2-bid.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S2",
+   "name": "Supply sources: solar, wind, battery; benchmarks filled",
+   "status": "pass",
+   "seconds": 0.6,
+   "screenshot": "screens/seci-S2-sources.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S2",
+   "name": "Size with HiGHS against every peak and off-peak block",
+   "status": "pass",
+   "seconds": 36.71,
+   "screenshot": "screens/seci-S2-sizes.jpg",
+   "note": "36.6 s"
+  },
+  {
+   "section": "SECI scenario S2",
+   "name": "Compliance, block by block",
+   "status": "pass",
+   "seconds": 0.11,
+   "screenshot": "screens/seci-S2-compliance.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S2",
+   "name": "Money at stake: EMD, PBG, net worth",
+   "status": "pass",
+   "seconds": 0.52,
+   "screenshot": "screens/seci-S2-money.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S2",
+   "name": "Financials: tariff for the target IRR, equity and project IRR",
+   "status": "pass",
+   "seconds": 1.79,
+   "screenshot": "screens/seci-S2-finance.jpg",
+   "note": "tariff ₹8.101/kWh, equity IRR 14.0%, project IRR 9.99%"
+  },
+  {
+   "section": "SECI scenario S2",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.21,
+   "screenshot": null,
+   "note": "models/SECI_S2_financial_model.xlsx"
+  },
+  {
+   "section": "SECI scenario S3",
+   "name": "What you bid: 200 MW, Peak Hours 'evening', shortfall 'penalty'",
+   "status": "pass",
+   "seconds": 0.54,
+   "screenshot": "screens/seci-S3-bid.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S3",
+   "name": "Supply sources: solar, wind, battery; benchmarks filled",
+   "status": "pass",
+   "seconds": 0.55,
+   "screenshot": "screens/seci-S3-sources.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S3",
+   "name": "Size with HiGHS against every peak and off-peak block",
+   "status": "pass",
+   "seconds": 54.8,
+   "screenshot": "screens/seci-S3-sizes.jpg",
+   "note": "54.7 s"
+  },
+  {
+   "section": "SECI scenario S3",
+   "name": "Compliance, block by block",
+   "status": "pass",
+   "seconds": 0.12,
+   "screenshot": "screens/seci-S3-compliance.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S3",
+   "name": "Money at stake: EMD, PBG, net worth",
+   "status": "pass",
+   "seconds": 0.51,
+   "screenshot": "screens/seci-S3-money.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S3",
+   "name": "Financials: tariff for the target IRR, equity and project IRR",
+   "status": "pass",
+   "seconds": 1.77,
+   "screenshot": "screens/seci-S3-finance.jpg",
+   "note": "tariff ₹6.53/kWh, equity IRR 14.0%, project IRR 9.96%"
+  },
+  {
+   "section": "SECI scenario S3",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.17,
+   "screenshot": null,
+   "note": "models/SECI_S3_financial_model.xlsx"
+  },
+  {
+   "section": "SECI scenario S4",
+   "name": "What you bid: 200 MW, Peak Hours 'any', shortfall 'penalty'",
+   "status": "pass",
+   "seconds": 0.53,
+   "screenshot": "screens/seci-S4-bid.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S4",
+   "name": "Supply sources: solar, battery; benchmarks filled",
+   "status": "pass",
+   "seconds": 0.64,
+   "screenshot": "screens/seci-S4-sources.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S4",
+   "name": "Size with HiGHS against every peak and off-peak block",
+   "status": "pass",
+   "seconds": 21.59,
+   "screenshot": "screens/seci-S4-sizes.jpg",
+   "note": "21.5 s"
+  },
+  {
+   "section": "SECI scenario S4",
+   "name": "Compliance, block by block",
+   "status": "pass",
+   "seconds": 0.12,
+   "screenshot": "screens/seci-S4-compliance.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S4",
+   "name": "Money at stake: EMD, PBG, net worth",
+   "status": "pass",
+   "seconds": 0.51,
+   "screenshot": "screens/seci-S4-money.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S4",
+   "name": "Financials: tariff for the target IRR, equity and project IRR",
+   "status": "pass",
+   "seconds": 1.78,
+   "screenshot": "screens/seci-S4-finance.jpg",
+   "note": "tariff ₹8.222/kWh, equity IRR 14.0%, project IRR 9.96%"
+  },
+  {
+   "section": "SECI scenario S4",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.14,
+   "screenshot": null,
+   "note": "models/SECI_S4_financial_model.xlsx"
+  },
+  {
+   "section": "SECI scenario S5",
+   "name": "What you bid: 500 MW, Peak Hours 'any', shortfall 'penalty'",
+   "status": "pass",
+   "seconds": 0.56,
+   "screenshot": "screens/seci-S5-bid.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S5",
+   "name": "Supply sources: solar, wind, battery; benchmarks filled",
+   "status": "pass",
+   "seconds": 0.59,
+   "screenshot": "screens/seci-S5-sources.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S5",
+   "name": "Size with HiGHS against every peak and off-peak block",
+   "status": "pass",
+   "seconds": 50.75,
+   "screenshot": "screens/seci-S5-sizes.jpg",
+   "note": "50.7 s"
+  },
+  {
+   "section": "SECI scenario S5",
+   "name": "Compliance, block by block",
+   "status": "pass",
+   "seconds": 0.11,
+   "screenshot": "screens/seci-S5-compliance.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S5",
+   "name": "Money at stake: EMD, PBG, net worth",
+   "status": "pass",
+   "seconds": 0.51,
+   "screenshot": "screens/seci-S5-money.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S5",
+   "name": "Financials: tariff for the target IRR, equity and project IRR",
+   "status": "pass",
+   "seconds": 1.77,
+   "screenshot": "screens/seci-S5-finance.jpg",
+   "note": "tariff ₹7.043/kWh, equity IRR 14.0%, project IRR 9.96%"
+  },
+  {
+   "section": "SECI scenario S5",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.13,
+   "screenshot": null,
+   "note": "models/SECI_S5_financial_model.xlsx"
+  },
+  {
+   "section": "SECI scenario S6",
+   "name": "What you bid: 50 MW, Peak Hours 'any', shortfall 'penalty'",
+   "status": "pass",
+   "seconds": 0.55,
+   "screenshot": "screens/seci-S6-bid.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S6",
+   "name": "Supply sources: solar, wind, battery; benchmarks filled",
+   "status": "pass",
+   "seconds": 0.54,
+   "screenshot": "screens/seci-S6-sources.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S6",
+   "name": "Size with HiGHS against every peak and off-peak block",
+   "status": "pass",
+   "seconds": 50.77,
+   "screenshot": "screens/seci-S6-sizes.jpg",
+   "note": "50.7 s"
+  },
+  {
+   "section": "SECI scenario S6",
+   "name": "Compliance, block by block",
+   "status": "pass",
+   "seconds": 0.12,
+   "screenshot": "screens/seci-S6-compliance.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S6",
+   "name": "Money at stake: EMD, PBG, net worth",
+   "status": "pass",
+   "seconds": 0.51,
+   "screenshot": "screens/seci-S6-money.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S6",
+   "name": "Financials: tariff for the target IRR, equity and project IRR",
+   "status": "pass",
+   "seconds": 1.77,
+   "screenshot": "screens/seci-S6-finance.jpg",
+   "note": "tariff ₹7.043/kWh, equity IRR 14.0%, project IRR 9.96%"
+  },
+  {
+   "section": "SECI scenario S6",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.17,
+   "screenshot": null,
+   "note": "models/SECI_S6_financial_model.xlsx"
+  },
+  {
+   "section": "SECI scenario S1",
+   "name": "What you bid: 200 MW, Peak Hours 'any', shortfall 'penalty'",
+   "status": "pass",
+   "seconds": 0.58,
+   "screenshot": "screens/seci-S1-bid.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S1",
+   "name": "Supply sources: solar, wind, battery; benchmarks filled",
+   "status": "pass",
+   "seconds": 0.62,
+   "screenshot": "screens/seci-S1-sources.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S1",
+   "name": "Size with HiGHS against every peak and off-peak block",
+   "status": "pass",
+   "seconds": 52.33,
+   "screenshot": "screens/seci-S1-sizes.jpg",
+   "note": "52.2 s"
+  },
+  {
+   "section": "SECI scenario S1",
+   "name": "Compliance, block by block",
+   "status": "pass",
+   "seconds": 0.1,
+   "screenshot": "screens/seci-S1-compliance.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S1",
+   "name": "Money at stake: EMD, PBG, net worth",
+   "status": "pass",
+   "seconds": 0.51,
+   "screenshot": "screens/seci-S1-money.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI scenario S1",
+   "name": "Financials: tariff for the target IRR, equity and project IRR",
+   "status": "pass",
+   "seconds": 1.79,
+   "screenshot": "screens/seci-S1-finance.jpg",
+   "note": "tariff ₹7.043/kWh, equity IRR 14.0%, project IRR 9.96%"
+  },
+  {
+   "section": "SECI scenario S1",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.16,
+   "screenshot": null,
+   "note": "models/SECI_S1_financial_model.xlsx"
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Open the bid agent (GPT-Live) panel",
+   "status": "pass",
+   "seconds": 0.44,
+   "screenshot": "screens/seci-agent-panel.jpg",
+   "note": "voice not configured on this server"
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Agent chart: peak window",
+   "status": "pass",
+   "seconds": 1.08,
+   "screenshot": "screens/seci-chart-peak_window.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Agent chart: typical day",
+   "status": "pass",
+   "seconds": 1.05,
+   "screenshot": "screens/seci-chart-typical_day.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Agent chart: monthly energy",
+   "status": "pass",
+   "seconds": 1.06,
+   "screenshot": "screens/seci-chart-monthly_energy.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Agent chart: irr vs tariff",
+   "status": "pass",
+   "seconds": 1.07,
+   "screenshot": "screens/seci-chart-irr_vs_tariff.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Agent chart: cash flows",
+   "status": "pass",
+   "seconds": 1.05,
+   "screenshot": "screens/seci-chart-cash_flows.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Agent chart: money",
+   "status": "pass",
+   "seconds": 1.05,
+   "screenshot": "screens/seci-chart-money.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI bid agent",
+   "name": "Close the agent",
+   "status": "pass",
+   "seconds": 0.04,
+   "screenshot": null,
+   "note": ""
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Particulars: the bidder, signing, the offer, the project, eligibility",
+   "status": "pass",
+   "seconds": 1.13,
+   "screenshot": "screens/seci-forms-00-particulars.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Quote the tariff for the target IRR (Use ₹…/kWh)",
+   "status": "pass",
+   "seconds": 0.19,
+   "screenshot": "screens/seci-forms-01-tariff.jpg",
+   "note": "₹7.05/kWh"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.1: Covering Letter",
+   "status": "pass",
+   "seconds": 2.37,
+   "screenshot": "screens/seci-forms-7.1.jpg",
+   "note": "37 OF 37 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.3A: Bank Guarantee for EMD",
+   "status": "pass",
+   "seconds": 1.86,
+   "screenshot": "screens/seci-forms-7.3A.jpg",
+   "note": "17 OF 17 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.4: Board Resolutions",
+   "status": "pass",
+   "seconds": 1.64,
+   "screenshot": "screens/seci-forms-7.4.jpg",
+   "note": "5 OF 5 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.6: Financial Requirement",
+   "status": "pass",
+   "seconds": 2.29,
+   "screenshot": "screens/seci-forms-7.6.jpg",
+   "note": "20 OF 20 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.7: Undertaking (not a wilful defaulter or blacklisted)",
+   "status": "pass",
+   "seconds": 1.52,
+   "screenshot": "screens/seci-forms-7.7.jpg",
+   "note": "5 OF 5 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.8: Disclosure (no group company bidding)",
+   "status": "pass",
+   "seconds": 1.68,
+   "screenshot": "screens/seci-forms-7.8.jpg",
+   "note": "15 OF 15 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.8-annex: Annexure to Format 7.8/7.8A: land-border declaration",
+   "status": "pass",
+   "seconds": 1.71,
+   "screenshot": "screens/seci-forms-7.8-annex.jpg",
+   "note": "11 OF 11 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.9: Integrity Pact",
+   "status": "pass",
+   "seconds": 1.5,
+   "screenshot": "screens/seci-forms-7.9.jpg",
+   "note": "NOTHING TO FILL: SIGN AND STAMP THE RFS DOCUMENT; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.10: Financial Bid covering letter",
+   "status": "pass",
+   "seconds": 1.58,
+   "screenshot": "screens/seci-forms-7.10.jpg",
+   "note": "15 OF 15 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format 7.11: Preliminary Estimate of Cost of RE Power Project",
+   "status": "pass",
+   "seconds": 1.53,
+   "screenshot": "screens/seci-forms-7.11.jpg",
+   "note": "5 OF 5 BLANKS FILLED; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Format Annexure-B: Special Instructions for e-Tendering and Reverse Auction",
+   "status": "pass",
+   "seconds": 1.52,
+   "screenshot": "screens/seci-forms-Annexure-B.jpg",
+   "note": "NOTHING TO FILL: SIGN AND STAMP THE RFS DOCUMENT; reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Checks: capacity, storage, substation, net worth, experience, EMD, PBG, dates, formats",
+   "status": "pass",
+   "seconds": 0.18,
+   "screenshot": "screens/seci-forms-checks.jpg",
+   "note": "all met"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Formats navigator: every needed format reviewed",
+   "status": "pass",
+   "seconds": 0.11,
+   "screenshot": "screens/seci-forms-nav.jpg",
+   "note": "07 BID FORMS 11 of 11 formats reviewed"
+  },
+  {
+   "section": "SECI bid forms",
+   "name": "Download the bid pack (Word)",
+   "status": "pass",
+   "seconds": 0.13,
+   "screenshot": null,
+   "note": "bid-pack/SECI_RTC_TM_V_bid_200MW.docx"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.1: Covering Letter",
+   "status": "pass",
+   "seconds": 0.39,
+   "screenshot": "screens/seci-letter-7.1.jpg",
+   "note": "1561 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.1_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.1_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Change a paragraph's wording in place (Format 7.1)",
+   "status": "pass",
+   "seconds": 0.63,
+   "screenshot": "screens/seci-letter-edit.jpg",
+   "note": "paragraph 8: marked as your wording; the format's review asks to be redone (CHANGED SINCE REVIEW: MARK REVIEWED AGAIN)"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Revert the paragraph to the RfS wording",
+   "status": "pass",
+   "seconds": 0.19,
+   "screenshot": "screens/seci-letter-revert.jpg",
+   "note": "back to the RfS wording; the review stands again: REVIEWED 24 OCT 2026, 8:06 PM UNDO"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.3A: Bank Guarantee for EMD",
+   "status": "pass",
+   "seconds": 0.28,
+   "screenshot": "screens/seci-letter-7.3A.jpg",
+   "note": "812 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.3A_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.3A_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.4: Board Resolutions",
+   "status": "pass",
+   "seconds": 0.27,
+   "screenshot": "screens/seci-letter-7.4.jpg",
+   "note": "695 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.4_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.4_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.6: Financial Requirement",
+   "status": "pass",
+   "seconds": 0.28,
+   "screenshot": "screens/seci-letter-7.6.jpg",
+   "note": "1070 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.6_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.6_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.7: Undertaking (not a wilful defaulter or blacklisted)",
+   "status": "pass",
+   "seconds": 0.3,
+   "screenshot": "screens/seci-letter-7.7.jpg",
+   "note": "215 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.7_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.7_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.8: Disclosure (no group company bidding)",
+   "status": "pass",
+   "seconds": 0.3,
+   "screenshot": "screens/seci-letter-7.8.jpg",
+   "note": "615 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.8_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.8_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.8-annex: Annexure to Format 7.8/7.8A: land-border declaration",
+   "status": "pass",
+   "seconds": 0.3,
+   "screenshot": "screens/seci-letter-7.8-annex.jpg",
+   "note": "337 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.8-annex_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.8-annex_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.9: Integrity Pact",
+   "status": "pass",
+   "seconds": 0.31,
+   "screenshot": "screens/seci-letter-7.9.jpg",
+   "note": "103 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.9_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.9_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.10: Financial Bid covering letter",
+   "status": "pass",
+   "seconds": 0.29,
+   "screenshot": "screens/seci-letter-7.10.jpg",
+   "note": "379 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.10_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.10_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter 7.11: Preliminary Estimate of Cost of RE Power Project",
+   "status": "pass",
+   "seconds": 0.28,
+   "screenshot": "screens/seci-letter-7.11.jpg",
+   "note": "198 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_7.11_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_7.11_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Letter Annexure-B: Special Instructions for e-Tendering and Reverse Auction",
+   "status": "pass",
+   "seconds": 0.34,
+   "screenshot": "screens/seci-letter-Annexure-B.jpg",
+   "note": "3622 words, every blank filled; letters/word/SECI_RTC_TM_V_Format_Annexure-B_Arkaja_Renewables_Private_Limited.docx, letters/pdf/SECI_RTC_TM_V_Format_Annexure-B_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "All letters in one Word file",
+   "status": "pass",
+   "seconds": 0.08,
+   "screenshot": null,
+   "note": "letters/SECI_RTC_TM_V_Bid_letters_Arkaja_Renewables_Private_Limited.docx"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "All letters in one PDF",
+   "status": "pass",
+   "seconds": 0.13,
+   "screenshot": null,
+   "note": "letters/SECI_RTC_TM_V_Bid_letters_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the letters",
+   "name": "Save the bid to the scenario library (forms, reviews and letters)",
+   "status": "pass",
+   "seconds": 0.45,
+   "screenshot": "screens/seci-saved.jpg",
+   "note": "Saved “Arkaja Renewables Private Limited: SECI RTC-TM-V bid” version 1: the particulars, every format's blanks, the letters with their edits and the sizing."
+  },
+  {
+   "section": "SECI RTC tender: losses, dispatch",
+   "name": "Losses to the billing meter: solar, each part with its loss (CUF measured at the inverter output)",
+   "status": "pass",
+   "seconds": 0.63,
+   "screenshot": "screens/seci-losses-solar.jpg",
+   "note": "Billed here: CUF 24.41%"
+  },
+  {
+   "section": "SECI RTC tender: losses, dispatch",
+   "name": "Losses: wind (WTG step-up transformers) and the battery (PCS, MV transformers, both ways)",
+   "status": "pass",
+   "seconds": 0.26,
+   "screenshot": "screens/seci-losses-bess.jpg",
+   "note": "each technology's own transformer applied after where its CUF is measured"
+  },
+  {
+   "section": "SECI RTC tender: losses, dispatch",
+   "name": "Solar capex per MWac, shown per MWp",
+   "status": "pass",
+   "seconds": 0.13,
+   "screenshot": "screens/seci-solar-mwp.jpg",
+   "note": "= ₹2.857 cr/MWp at DC:AC 1.40"
+  },
+  {
+   "section": "SECI RTC tender: losses, dispatch",
+   "name": "The plant in MWac and MWp",
+   "status": "pass",
+   "seconds": 0.58,
+   "screenshot": "screens/seci-sizes-mwp.jpg",
+   "note": "SOLAR 523 MWac 732 MWp (DC:AC 1.40) · 2.62 × contracted WIND 293 MW 1.46 × contracted BATTERY 423 MW / 1,692 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹7.038/kWh no desi"
+  },
+  {
+   "section": "SECI RTC tender: losses, dispatch",
+   "name": "Hover an hour of the year-1 dispatch: the hour as a see-through Sankey against its block's floor",
+   "status": "pass",
+   "seconds": 0.55,
+   "screenshot": "screens/seci-sankey.jpg",
+   "note": "Jan 18h Peak block · floor 90% of 200 MW = 180 MW · delivered 180 MW · met Wind · 145 MW Battery · 37 MW To the PPA · 180 MW Losses to the meter · 2 MW Peak floor 90%: met · 180 MW"
+  },
+  {
+   "section": "SECI RTC tender: losses, dispatch",
+   "name": "The 25-year dispatch in 15-minute blocks, the time-block floors in every block",
+   "status": "pass",
+   "seconds": 85.06,
+   "screenshot": "screens/seci-d15.jpg",
+   "note": "In 15-minute blocks the plant is short of the time-block floors in 25 of 25 years: 2,575.4 MU in all, paid at 1.5 × the tariff, as the sizing chose. Year 1: 97.3 MU short here, 96.3 MU in the hourly sizing. The penalty is on the energy shor"
+  },
+  {
+   "section": "SECI RTC tender: losses, dispatch",
+   "name": "Download the 25-year dispatch (Excel: summary, months, every year hour by hour)",
+   "status": "pass",
+   "seconds": 0.57,
+   "screenshot": null,
+   "note": "models/SECI_bid_dispatch_25_years.xlsx"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Open the Team panel: the tender's seats (demo: View as)",
+   "status": "pass",
+   "seconds": 0.98,
+   "screenshot": "screens/team-00-panel.jpg",
+   "note": "Tender manager, Finance desk, Legal desk, Procurement desk, Technical desk"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Assign the solar capex to procurement",
+   "status": "pass",
+   "seconds": 1.22,
+   "screenshot": "screens/team-01-assign-cost.jpg",
+   "note": "to Procurement"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Send Format 7.1 to finance for the signed copy",
+   "status": "pass",
+   "seconds": 0.99,
+   "screenshot": "screens/team-02-assign-format.jpg",
+   "note": "to Finance"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Ask legal for a reading of the Peak Hours condition",
+   "status": "pass",
+   "seconds": 0.71,
+   "screenshot": "screens/team-03-assign-condition.jpg",
+   "note": "to Legal: condition.dfrPeak"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Procurement answers with its figure",
+   "status": "pass",
+   "seconds": 1.21,
+   "screenshot": "screens/team-04-procurement.jpg",
+   "note": "₹3.85 cr/MWac"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Finance downloads the filled letter and uploads the signed copy",
+   "status": "pass",
+   "seconds": 0.91,
+   "screenshot": "screens/team-05-finance.jpg",
+   "note": "SECI_RTC_TM_V_Format_7.1_Arkaja_Renewables_Private_Limited.pdf"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Legal gives its reading",
+   "status": "pass",
+   "seconds": 0.87,
+   "screenshot": "screens/team-06-legal.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "The tender manager sees three answers to accept",
+   "status": "pass",
+   "seconds": 0.81,
+   "screenshot": "screens/team-07-manager.jpg",
+   "note": "3 waiting"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Accept the capex into the bid (a new saved version)",
+   "status": "pass",
+   "seconds": 0.22,
+   "screenshot": "screens/team-08-accept-cost.jpg",
+   "note": "Accepted “Solar: Capex per MWac” from Procurement desk: saved as version 2."
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Accept the signed copy of Format 7.1",
+   "status": "pass",
+   "seconds": 0.2,
+   "screenshot": "screens/team-09-accept-signed.jpg",
+   "note": "Accepted “Format 7.1: Covering Letter (signed copy)” from Finance desk: saved as version 3."
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Return legal's reading with a note",
+   "status": "pass",
+   "seconds": 0.25,
+   "screenshot": "screens/team-10-return.jpg",
+   "note": ""
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "Legal answers again; the manager accepts",
+   "status": "pass",
+   "seconds": 1.67,
+   "screenshot": "screens/team-11-accepted.jpg",
+   "note": "ARKAJA RENEWABLES PRIVATE LIMITED: SECI RTC-TM-V BID · V4"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "In the bid: the signed copy on Format 7.1, our reading under the condition",
+   "status": "pass",
+   "seconds": 1.32,
+   "screenshot": "screens/team-12-in-bid.jpg",
+   "note": "Signed copy: SECI_RTC_TM_V_Format_7.1_Arkaja_Renewables_Private_Limited.pdf · Finance desk · Our reading (Legal desk): Amendment-01 cl. 8.1 as amended by Amendment-02: SECI declares the Peak Hours a day ahead with"
+  },
+  {
+   "section": "SECI RTC tender: the team",
+   "name": "The new capex cleared the sizing: size again",
+   "status": "pass",
+   "seconds": 46.68,
+   "screenshot": "screens/team-13-resized.jpg",
+   "note": "SOLAR 534 MWac 748 MWp (DC:AC 1.40) · 2.67 × contracted WIND 281 MW 1.41 × contracted BATTERY 433 MW / 1,733 MWh 4.0 h 25-YEAR TARIFF (HIGHS) ₹6.957/kWh no design below ₹6.957"
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Open the tab: default plant, tariff and returns",
+   "status": "pass",
+   "seconds": 2.2,
+   "screenshot": "screens/rtc-00.jpg",
+   "note": "TARIFF FOR TARGET IRR ₹4.189 flat, ₹/kWh LCOE ₹3.635 @ 10.0% discount EQUITY IRR 14.00% NPV @ target ₹0 cr PROJECT IRR 9.98% post-tax, unlevered DSCR MIN / AVG "
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Chapter: Energy needed",
+   "status": "pass",
+   "seconds": 0.65,
+   "screenshot": "screens/rtc-energy.jpg",
+   "note": ""
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Chapter: Supply type",
+   "status": "pass",
+   "seconds": 0.69,
+   "screenshot": "screens/rtc-supply.jpg",
+   "note": ""
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Chapter: DFR",
+   "status": "pass",
+   "seconds": 0.67,
+   "screenshot": "screens/rtc-dfr.jpg",
+   "note": ""
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Chapter: Solar",
+   "status": "pass",
+   "seconds": 0.74,
+   "screenshot": "screens/rtc-solar.jpg",
+   "note": ""
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Chapter: Wind",
+   "status": "pass",
+   "seconds": 0.71,
+   "screenshot": "screens/rtc-wind.jpg",
+   "note": ""
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Chapter: Battery storage",
+   "status": "pass",
+   "seconds": 0.68,
+   "screenshot": "screens/rtc-battery.jpg",
+   "note": ""
+  },
+  {
+   "section": "Round the Clock",
+   "name": "Download the financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.19,
+   "screenshot": null,
+   "note": "models/Round_the_clock_285MW_financial_model.xlsx"
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Open the tab",
+   "status": "pass",
+   "seconds": 0.26,
+   "screenshot": "screens/bess-00.jpg",
+   "note": ""
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Chapter: Tender",
+   "status": "pass",
+   "seconds": 0.8,
+   "screenshot": "screens/bess-tender.jpg",
+   "note": ""
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Chapter: Requirements",
+   "status": "pass",
+   "seconds": 0.81,
+   "screenshot": "screens/bess-requirements.jpg",
+   "note": ""
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Chapter: Battery",
+   "status": "pass",
+   "seconds": 0.82,
+   "screenshot": "screens/bess-battery.jpg",
+   "note": ""
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Chapter: Costs",
+   "status": "pass",
+   "seconds": 0.8,
+   "screenshot": "screens/bess-costs.jpg",
+   "note": ""
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Chapter: Finance",
+   "status": "pass",
+   "seconds": 0.82,
+   "screenshot": "screens/bess-finance.jpg",
+   "note": ""
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Optimize: the battery and augmentation plan with the lowest capacity charge",
+   "status": "pass",
+   "seconds": 5.57,
+   "screenshot": "screens/bess-optimized.jpg",
+   "note": "01 TENDER Upload the RfS 02 REQUIREMENTS 250 MW / 500 MWh · 2×/day 03 BATTERY LFP · DoD 90% · RTE 88.6% 04 COSTS DC ₹0.78 cr/MWh · PCS ₹0.28 cr/MW 05 FINANCE Equity IRR 14.0% · debt 70% 06 OPTIMIZE lo"
+  },
+  {
+   "section": "BESS Tender",
+   "name": "Download the yearly table (CSV)",
+   "status": "pass",
+   "seconds": 0.04,
+   "screenshot": null,
+   "note": "models/BESS_financial_model_yearly.csv"
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Open the tab",
+   "status": "pass",
+   "seconds": 0.19,
+   "screenshot": "screens/cfd-00.jpg",
+   "note": ""
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Next step (1)",
+   "status": "pass",
+   "seconds": 0.88,
+   "screenshot": "screens/cfd-01.jpg",
+   "note": ""
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Next step (2)",
+   "status": "pass",
+   "seconds": 0.8,
+   "screenshot": "screens/cfd-02.jpg",
+   "note": ""
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Next step (3)",
+   "status": "pass",
+   "seconds": 0.92,
+   "screenshot": "screens/cfd-03.jpg",
+   "note": ""
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Next step (4)",
+   "status": "pass",
+   "seconds": 0.89,
+   "screenshot": "screens/cfd-04.jpg",
+   "note": ""
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Next step (5)",
+   "status": "pass",
+   "seconds": 0.89,
+   "screenshot": "screens/cfd-05.jpg",
+   "note": ""
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Next step (6)",
+   "status": "pass",
+   "seconds": 0.84,
+   "screenshot": "screens/cfd-06.jpg",
+   "note": ""
+  },
+  {
+   "section": "CfD Bid",
+   "name": "Download the CfD financial model (Excel)",
+   "status": "pass",
+   "seconds": 0.08,
+   "screenshot": null,
+   "note": "models/CfD-I_100MW_bid_model.xlsx"
+  }
+ ]
+}

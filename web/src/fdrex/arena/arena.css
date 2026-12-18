@@ -1,0 +1,200 @@
+/* The FDRE-X Arena step (ArenaStep.jsx): the questions, the setup tables, the bike track, the
+   commentary and the results. Colours from the theme (styles.css); each rider's from its scenario. */
+
+.arena-intro h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 22px; }
+.arena-intro p { margin: 0; max-width: 980px; color: var(--ink-2); line-height: 1.55; }
+
+/* the four questions */
+.arena-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.arena-question { border: 1px solid var(--line); background: var(--surface); padding: 12px 12px 10px; margin: 0; min-width: 0; }
+.arena-question.answered { border-color: var(--line-3); }
+.arena-question legend { display: flex; align-items: center; gap: 8px; padding: 0 6px; font-weight: 700; }
+.arena-question legend span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--signal); color: var(--on-signal); font-size: 11px; }
+.arena-option { display: grid; grid-template-columns: 18px 1fr; gap: 2px 8px; padding: 8px; margin-top: 6px; border: 1px solid var(--line); cursor: pointer; }
+.arena-option:hover { border-color: var(--line-3); }
+.arena-option.on { border-color: var(--signal); background: var(--wash); }
+.arena-option input { grid-row: 1 / span 2; margin-top: 3px; accent-color: var(--signal); }
+.arena-option small { color: var(--muted); line-height: 1.45; }
+
+.arena-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 12px 0 6px; }
+.arena-row-title { color: var(--ink-2); }
+.arena-inline { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.arena-num, .arena-text, .arena-profile select { background: var(--surface-2); border: 1px solid var(--line-2); color: var(--ink); padding: 4px 6px; font: inherit; font-size: 13px; }
+.arena-text { width: 190px; }
+.arena-profile { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.arena-profile select { max-width: 300px; }
+
+.arena-table-wrap { overflow-x: auto; }
+.arena-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.arena-table th, .arena-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.arena-table thead th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.arena-table tbody th { font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.arena-table tbody th small { color: var(--muted); font-weight: 400; }
+.arena-table .off { opacity: 0.45; }
+.arena-site-id { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 6px; background: var(--surface-3); border: 1px solid var(--line-2); font-size: 11px; }
+.arena-scen-head { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); cursor: pointer; }
+.arena-scen-head i { width: 10px; height: 10px; border-radius: 50%; background: var(--rider); }
+.arena-basis small { color: var(--muted); display: block; max-width: 220px; line-height: 1.4; white-space: normal; }
+.arena-add { margin-top: 8px; }
+.arena .icon-btn { background: none; border: 1px solid var(--line-2); color: var(--muted); padding: 4px 6px; cursor: pointer; }
+.arena .icon-btn:hover { color: var(--bad); border-color: var(--bad); }
+
+.arena-bandchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.arena-bandchips span { border: 1px solid var(--line-2); padding: 2px 8px; font-size: 12px; color: var(--ink-2); }
+
+/* start */
+.arena-startbox { display: flex; flex-direction: column; gap: 12px; }
+.arena-startstats, .arena-score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.arena-startstats > div, .arena-score > div { border: 1px solid var(--line); background: var(--surface); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.arena-startstats small, .arena-score small { color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+.arena-startstats strong, .arena-score strong { font-size: 20px; }
+.arena-startstats em, .arena-score em { color: var(--muted); font-style: normal; font-size: 12px; }
+.arena-results-actions { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.arena-results-actions button { display: inline-flex; align-items: center; gap: 6px; }
+.arena-results-actions small { color: var(--muted); }
+.arena-analyst { border-color: var(--signal) !important; }
+.arena-analyst strong { color: var(--signal); }
+.arena-issues { margin: 0; padding-left: 18px; color: var(--warn); }
+.arena-go { align-self: flex-start; font-size: 15px; padding: 10px 18px; display: inline-flex; align-items: center; gap: 8px; }
+.arena-score { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; margin-bottom: 12px; }
+.arena-score-actions { border: 0 !important; background: none !important; justify-content: center; gap: 6px !important; }
+.arena-score-actions button { display: inline-flex; align-items: center; gap: 6px; }
+
+/* the track */
+.arena-stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
+.arena-track { border: 1px solid var(--line); background: var(--sunken); padding: 10px 12px 12px; min-width: 0; overflow: visible; position: relative; }
+.arena-track-head, .arena-lane { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px; }
+.arena-track-zones { position: relative; height: 34px; }
+.arena-zone-climb { position: absolute; left: 0; top: 0; bottom: 6px; display: flex; align-items: flex-end; font-size: 11px; color: var(--muted);
+  background: linear-gradient(90deg, transparent, rgba(212, 255, 63, 0.06)); border-bottom: 2px solid rgba(212, 255, 63, 0.35); padding-left: 4px; }
+.arena-flag { position: absolute; top: 0; transform: translateX(-50%); font-size: 11px; color: var(--ink-2); white-space: nowrap; display: inline-flex; align-items: center; gap: 3px;
+  writing-mode: horizontal-tb; }
+.arena-flag:nth-of-type(even) { top: 15px; }
+.arena-flag.finish { color: var(--signal); font-weight: 700; transform: translateX(-100%); }
+.arena-lanes { position: relative; }
+.arena-lines { position: absolute; inset: 0 0 0 200px; pointer-events: none; }
+.arena-lines i { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line-2); }
+.arena-lines i.finish { border-left: 4px solid transparent; border-image: repeating-linear-gradient(0deg, var(--ink) 0 6px, var(--sunken) 6px 12px) 4; }
+.arena-lines::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--climb); background: linear-gradient(90deg, transparent, rgba(212, 255, 63, 0.035)); }
+.arena-lane { align-items: center; min-height: 46px; border-top: 1px solid var(--line); position: relative; }
+.arena-lane.selected { background: var(--wash); }
+.arena-lane-label { display: flex; align-items: center; gap: 8px; background: none; border: 0; color: inherit; text-align: left; padding: 4px 0; cursor: pointer; min-width: 0; }
+.arena-lane-label b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--rider); color: var(--on-signal); font-size: 12px; flex: none; }
+.arena-lane-label span { display: flex; flex-direction: column; min-width: 0; }
+.arena-lane-label strong { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arena-lane-label em { font-style: normal; font-size: 11px; }
+.arena-lane-track { position: relative; height: 40px; }
+.arena-lane-track::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; border-bottom: 1px solid var(--line-2); }
+.arena-lane-doing { grid-column: 2; font-size: 11px; color: var(--muted); margin: -4px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arena-mark { position: absolute; bottom: 0; transform: translateX(-50%); width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; z-index: 1; }
+.arena-mark.reached { background: var(--good); color: var(--on-signal); }
+.arena-mark.out { background: transparent; color: var(--bad); }
+.arena-mark.sizing { background: var(--warn); color: var(--on-signal); animation: arena-pulse 1s ease-in-out infinite; }
+.arena-rider { position: absolute; bottom: 4px; transition: left 1.6s cubic-bezier(.4, .1, .3, 1); display: flex; align-items: flex-end; z-index: 2; }
+.arena-bike { overflow: visible; }
+.arena-pit, .arena-trophy, .arena-outflag { position: absolute; top: -10px; right: -8px; }
+.arena-pit { color: var(--warn); animation: arena-pulse 0.9s ease-in-out infinite; }
+.arena-trophy { color: var(--signal); }
+.arena-outflag { color: var(--bad); }
+
+/* the rider's motion: pedalling when it climbs, checks or rides; still at the start; out tips over */
+.arena-wheel { transform-box: view-box; }
+.climb .arena-wheel, .check .arena-wheel { animation: spin 0.7s linear infinite; }
+.refuel .arena-wheel { animation: none; }
+.climb .arena-bike { transform: rotate(-9deg); transform-origin: 30% 90%; }
+.climb .arena-body, .check .arena-body { animation: arena-bob 0.7s ease-in-out infinite; }
+.waiting .arena-bike { opacity: 0.65; }
+.out .arena-bike, .failed .arena-bike { opacity: 0.5; filter: grayscale(1); transform: rotate(14deg); transform-origin: 70% 90%; }
+.finish .arena-bike { animation: arena-hop 1.4s ease-in-out infinite; }
+@keyframes arena-bob { 50% { transform: translateY(1.5px); } }
+@keyframes arena-hop { 0%, 100% { transform: translateY(0); } 15% { transform: translateY(-4px); } 30% { transform: translateY(0); } }
+@keyframes arena-pulse { 50% { opacity: 0.4; } }
+
+/* commentary */
+.arena-feed { list-style: none; margin: 0; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); max-height: 640px; overflow-y: auto; font-size: 12px; }
+.arena-feed li { display: grid; grid-template-columns: 62px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.arena-feed time { color: var(--faint); font-variant-numeric: tabular-nums; }
+.arena-feed li.reached span { color: var(--good); }
+.arena-feed li.out span { color: var(--bad); }
+.arena-feed li.pit span { color: var(--warn); }
+.arena-feed li.finish span, .arena-feed li.start span { color: var(--signal); font-weight: 600; }
+
+/* results */
+.arena-matrix td.miss { color: var(--faint); font-size: 12px; }
+.arena-matrix td.hit button { display: grid; grid-template-columns: 10px auto; gap: 0 6px; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); color: var(--ink); padding: 6px 8px; cursor: pointer; }
+.arena-matrix td.hit button i { width: 10px; height: 10px; border-radius: 50%; background: var(--rider); grid-row: 1 / span 3; }
+.arena-matrix td.hit button b { font-size: 15px; }
+.arena-matrix td.hit button small { color: var(--muted); }
+.arena-matrix td.top button { border-color: var(--good); }
+.arena-matrix td.on button { outline: 2px solid var(--signal); }
+.arena-bandwords { margin: 12px 0; padding-left: 18px; color: var(--ink-2); line-height: 1.5; }
+.arena-bandwords li { margin-bottom: 6px; }
+.arena-plan { border: 1px solid var(--line-2); border-left: 4px solid var(--rider); background: var(--surface); padding: 12px 14px; }
+.arena-plan header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.arena-plan header small { color: var(--muted); }
+.arena-plan h3 { margin: 2px 0 0; font-size: 20px; }
+.arena-plan h3 em { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 8px; }
+.arena-plan header button { display: inline-flex; align-items: center; gap: 6px; }
+.arena-plan-words { color: var(--ink-2); line-height: 1.55; }
+.arena-plan-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.arena-plan-grid > div { border: 1px solid var(--line); padding: 6px 8px; display: flex; flex-direction: column; }
+.arena-plan-grid small { color: var(--muted); font-size: 11px; }
+.arena-plan-changes { color: var(--warn); }
+.arena-plan h4 { margin: 14px 0 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.arena-stretch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; }
+.arena-stretch-row { display: grid; grid-template-columns: 150px 1fr 36px; gap: 8px; align-items: center; font-size: 12px; }
+.arena-stretch-bar { height: 6px; background: var(--surface-3); }
+.arena-stretch-bar i { display: block; height: 100%; background: var(--warn); }
+.arena-stretch-bar i.neg { background: var(--good); }
+.arena-stretch-row b { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1100px) {
+  .arena-stage { grid-template-columns: 1fr; }
+  .arena-feed { max-height: 260px; }
+  .arena-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .arena-questions, .arena-startstats, .arena-score, .arena-stretch { grid-template-columns: 1fr; }
+  .arena-track-head, .arena-lane { grid-template-columns: 110px minmax(0, 1fr); }
+  .arena-lines { left: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-rider { transition: none; }
+  .arena-wheel, .arena-body, .arena-bike, .arena-pit, .arena-mark.sizing { animation: none !important; }
+}
+
+/* the app styles every label as a small mono caption: the Arena's labels are sentences */
+.arena label.arena-option, .arena label.arena-inline, .arena label.arena-scen-head, .arena .arena-table th {
+  font-family: inherit; text-transform: none; letter-spacing: normal; font-size: 13px;
+}
+.arena label.arena-option strong { font-size: 14px; color: var(--ink); }
+.arena label.arena-option small { font-size: 12.5px; }
+.arena .arena-table thead th { font-size: 12px; }
+.arena .rtc-note { font-family: inherit; letter-spacing: normal; text-transform: none; font-size: 12.5px; line-height: 1.5; }
+
+/* the callout over a rider: its solves as code, scrolling */
+.arena-lane.has-callout { z-index: 5; }
+/* a lane opens up to hold its callout above the bike: callouts never cover another rider */
+.arena-lane-track { transition: height 300ms ease; }
+.arena-lane.has-callout .arena-lane-track { height: 196px; }
+.arena-callout { position: absolute; bottom: calc(100% + 10px); width: min(430px, 70vw); z-index: 30; background: #06090a; border: 1px solid var(--rider);
+  box-shadow: 0 10px 30px var(--shadow-strong); color: #cfe9d6; pointer-events: auto; animation: arena-pop 220ms ease-out both; }
+.arena-callout.left { left: 6px; }
+.arena-callout.right { right: 0; }
+.arena-callout::after { content: ""; position: absolute; bottom: -6px; width: 10px; height: 10px; background: #06090a; border-right: 1px solid var(--rider); border-bottom: 1px solid var(--rider); transform: rotate(45deg); }
+.arena-callout.left::after { left: 18px; }
+.arena-callout.right::after { right: 18px; }
+.arena-callout-head { display: flex; justify-content: space-between; padding: 4px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 11px; color: var(--rider); font-weight: 700; }
+.arena-callout-head em { font-style: normal; color: var(--faint); font-weight: 400; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.arena-callout pre { margin: 0; padding: 6px 8px; height: 118px; overflow-y: auto; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; scrollbar-width: thin; }
+.arena-callout code { display: block; font: inherit; animation: arena-line 260ms ease-out both; }
+.arena-callout code.call { color: #8fd3ff; }
+.arena-callout code.log { color: #9aa89f; }
+.arena-callout code.ret { color: #b9f27c; }
+.arena-callout code.out { color: #ff8a80; }
+.arena-callout code.wait { color: #f2c66d; }
+.arena-caret { display: inline-block; width: 6px; height: 11px; margin-left: 3px; vertical-align: -1px; background: currentColor; animation: arena-blink 1s steps(2) infinite; }
+@keyframes arena-pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } }
+@keyframes arena-line { from { opacity: 0; transform: translateX(-4px); } }
+@keyframes arena-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .arena-callout, .arena-callout code, .arena-caret { animation: none !important; } }

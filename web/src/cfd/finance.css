@@ -1,0 +1,103 @@
+/* CfD bid: the Financial model and What-if steps (the shared views carry their own styles) */
+.cfd .quote-check .rtc-field input { width: 100%; }
+.cfd .lever-table td small { color: var(--ink-3); margin-left: 4px; }
+.cfd .bid-mode.rules { border-color: var(--bad); }
+
+/* F.9 market prices: the draggable path and the scenario table */
+.cfd-price-scenarios { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.cfd-price-scenarios button { display: inline-flex; align-items: center; gap: 5px; }
+.cfd-price-note { color: var(--muted); font-size: 12.5px; }
+.cfd-price-chart-wrap { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 6px; background: var(--panel, transparent); margin-bottom: 12px; }
+.cfd-price-chart { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+.cfd-price-chart .grid { stroke: var(--line); stroke-width: 1; }
+.cfd-price-chart .axis { fill: var(--muted); font-family: var(--font-mono); font-size: 10px; }
+.cfd-price-chart .dot { cursor: ns-resize; }
+.cfd-price-chart .dot:hover { r: 8; }
+.cfd-price-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); padding: 4px 2px 0; }
+.cfd-price-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.cfd-price-run { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 8px; }
+.cfd-price-table { max-width: none; }
+.cfd-price-table td:not(:first-child), .cfd-price-table th:not(:first-child) { text-align: right; white-space: nowrap; }
+.cfd-price-table th:last-child, .cfd-price-table td:last-child { text-align: left; white-space: normal; }
+
+/* What-if: the reading guide and the per-lever explanations */
+.lever-guide { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+.lever-guide p { margin: 0 0 6px; }
+.lever-guide ul { margin: 0 0 8px; padding-left: 18px; }
+.lever-guide li { margin: 3px 0; color: var(--ink-2, inherit); }
+.lever-why { background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer; vertical-align: -2px; }
+.lever-why:hover { color: var(--signal); }
+.lever-table tr.lever-note td { background: var(--panel, rgba(255,255,255,0.03)); font-size: 12.5px; line-height: 1.5; white-space: normal; padding: 8px 14px 10px 30px; }
+.lever-table tr.lever-note p { margin: 0 0 4px; }
+.lever-note-body { position: sticky; left: 14px; max-width: min(1040px, calc(100vw - 360px)); }
+
+/* What-if: the track to a quote */
+.track { margin-top: 10px; }
+.track-verdict { font-size: 14px; line-height: 1.5; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); margin: 12px 0; }
+.track-verdict.good { border-color: var(--good, #4cc38a); }
+.track-verdict.warn { border-color: var(--warn, #f5b83d); }
+.track-verdict.bad { border-color: var(--bad, #e5484d); }
+.track-waterfall { width: 100%; max-width: 760px; height: auto; display: block; margin: 6px 0 12px; }
+.track-waterfall .axis { fill: var(--muted); font-family: var(--font-mono); font-size: 9.5px; }
+.track-waterfall .target { stroke: var(--signal); stroke-dasharray: 4 3; stroke-width: 1; }
+.track-waterfall .wf-bar.base { fill: var(--line); }
+.track-waterfall .wf-bar.drop { fill: var(--good, #4cc38a); }
+.track-waterfall .wf-bar.rise { fill: var(--bad, #e5484d); }
+.track-waterfall .wf-bar.quote { fill: var(--signal); }
+.track-waterfall .wf-bar.short { fill: var(--bad, #e5484d); opacity: 0.6; }
+.track-steps { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.track-steps li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.track-step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; }
+.track-price, .track-cum { color: var(--muted); font-size: 12.5px; }
+.track-step-body { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2, inherit); }
+.track-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; border: 1px solid var(--line); }
+.track-chip.sure { border-color: var(--good, #4cc38a); color: var(--good, #4cc38a); }
+.track-chip.likely { border-color: var(--good, #4cc38a); color: var(--good, #4cc38a); opacity: 0.85; }
+.track-chip.stretch { border-color: var(--warn, #f5b83d); color: var(--warn, #f5b83d); }
+.track-chip.long { border-color: var(--bad, #e5484d); color: var(--bad, #e5484d); }
+.track-chip.none { border-color: var(--muted); color: var(--muted); }
+.track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.track-actions small { color: var(--muted); }
+.track-floor { margin: 6px 0 10px; font-size: 12.5px; }
+.track-floor ul { margin: 6px 0 0 18px; padding: 0; color: var(--muted); columns: 2; }
+.track-note { color: var(--muted); font-size: 12px; line-height: 1.5; max-width: 900px; }
+
+/* What-if: frozen levers and the freeze dialog */
+.frozen-panel { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; font-size: 13px; }
+.frozen-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.frozen-head small { color: var(--muted); }
+.frozen-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.frozen-panel li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.frozen-panel li small { color: var(--muted); }
+.frozen-panel li small.bad { color: var(--bad, #e5484d); }
+.frozen-panel li button { margin-left: auto; }
+.freeze-dialog .freeze-note { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 0 0 10px; }
+.freeze-dialog label { display: block; margin-bottom: 8px; font-size: 12.5px; }
+.freeze-dialog input { display: block; width: 100%; margin-top: 4px; }
+.track-step-head .freeze-btn, .lever-table .freeze-btn { display: inline-flex; align-items: center; gap: 4px; }
+.track-step-head .frozen-mark { color: var(--good, #4cc38a); display: inline-flex; align-items: center; gap: 3px; font-size: 12px; }
+
+/* frozen table, progress, lit moves, folded levers */
+.frozen-progress { margin: 6px 0 10px; }
+.frozen-progress-bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.frozen-progress-bar i { display: block; height: 100%; background: var(--good, #4cc38a); transition: width 300ms ease; }
+.frozen-progress-text { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.frozen-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.frozen-table th { text-align: left; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.frozen-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.frozen-table td.bad { color: var(--bad, #e5484d); }
+.frozen-table td:last-child { text-align: right; white-space: nowrap; }
+.track-waterfall .wf-bar.pick { cursor: pointer; }
+.track-waterfall .wf-bar.pick:hover { opacity: 0.8; }
+.track-steps li.lit { border-color: var(--signal); box-shadow: 0 0 0 2px var(--signal); transition: box-shadow 300ms; }
+.lever-details > summary { cursor: pointer; color: var(--signal); font-size: 13px; margin-bottom: 10px; list-style: none; }
+.lever-details > summary::before { content: "▸ "; }
+.lever-details[open] > summary::before { content: "▾ "; }
+.frozen-table td:nth-child(3) { font-family: var(--font-mono); white-space: nowrap; }
+
+/* levers the bidder turned down (What-if track) */
+.rejected-panel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; font-size: 12.5px; }
+.rejected-chip { display: inline-flex; gap: 6px; align-items: center; padding: 3px 8px; border: 1px solid var(--line); background: var(--surface); }
+.rejected-chip .rtc-icon-btn { font-size: 11px; display: inline-flex; gap: 3px; align-items: center; }
+.rejected-panel small { color: var(--muted); }
+.freeze-chance { font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; }
