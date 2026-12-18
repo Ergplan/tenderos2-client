@@ -1,0 +1,7 @@
+# The agent image takes only these from the repository (the root .dockerignore is the engine's and leaves web/ out).
+*
+!engine/requirements.txt
+!web/package.json
+!web/package-lock.json
+!web/vendor
+!agent/server.mjs
