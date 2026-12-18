@@ -10,6 +10,8 @@ git pull -q --ff-only
 docker compose build -q
 docker compose up -d
 docker image prune -f >/dev/null
+# the agent box's deployer (deploy/agent/install.sh) reads its script once: start it again on the new one
+if systemctl is-enabled tenderos-deployer.service >/dev/null 2>&1; then systemctl restart tenderos-deployer.service; fi
 site="$(grep -E '^SITE_ADDRESS=' .env | cut -d= -f2-)"
 for _ in $(seq 1 40); do
   curl -fsS -m 5 "https://$site/api/health" && { echo; echo "updated: https://$site"; exit 0; }

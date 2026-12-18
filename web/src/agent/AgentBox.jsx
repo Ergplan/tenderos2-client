@@ -48,6 +48,7 @@ export default function AgentBox({ page = "" }) {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const [diag, setDiag] = useState(null); // { checks, deployLog } | { loading } | { error }
   const logRef = useRef(null);
 
   useEffect(() => { api("status").then(setInfo).catch(() => setInfo({ enabled: false })); }, []);
@@ -93,6 +94,10 @@ export default function AgentBox({ page = "" }) {
     setText("");
     await refresh(res.run.id);
   });
+  const diagnose = async () => {
+    setDiag({ loading: true });
+    try { setDiag(await api("diagnose")); } catch (e) { setDiag({ error: e.message }); }
+  };
   const act = (action, confirmText) => go(async () => {
     if (confirmText && !window.confirm(confirmText)) return;
     await api(`runs/${run.id}/action`, { action });
@@ -156,6 +161,20 @@ export default function AgentBox({ page = "" }) {
               <button type="button" className="primary" onClick={send} disabled={sending || !text.trim() || (anyBusy && !followUp)} data-testid="agent-send"><Send size={13} /> {followUp ? "Send follow-up" : "Send"}</button>
             </div>
           </div>
+
+          <details className="agent-diag" data-testid="agent-diag" onToggle={(e) => { if (e.currentTarget.open && !diag) diagnose(); }}>
+            <summary>Diagnostics</summary>
+            <p className="agent-diag-note">Every link from this page to a change going live, checked now. A line marked ✕ says what to do on the server.</p>
+            {diag?.loading && <p>Checking…</p>}
+            {diag?.error && <div className="alert">{diag.error}</div>}
+            {diag?.checks && (
+              <ul className="agent-diag-list" data-testid="agent-diag-list">
+                {diag.checks.map((c, i) => <li key={i} className={c.ok ? "ok" : "bad"}><b>{c.ok ? "✓" : "✕"} {c.name}</b><span>{c.detail}</span></li>)}
+              </ul>
+            )}
+            {diag?.deployLog?.length > 0 && <><small>The deployer's last lines</small><pre className="agent-log" data-testid="agent-diag-log">{diag.deployLog.join("\n")}</pre></>}
+            {diag && !diag.loading && <button type="button" className="secondary" onClick={diagnose} data-testid="agent-diag-run">Check again</button>}
+          </details>
 
           {runs.length > 0 && (
             <details className="agent-history" data-testid="agent-history">

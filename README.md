@@ -32,3 +32,7 @@ Administrators can change the application from inside it, in English: `docs/AGEN
 `docs/PRODUCT.md` (what the application does), `docs/ARCHITECTURE.md`, `docs/dev/DEV-MANUAL.md`,
 `docs/dev/FUNCTIONAL-TESTS.md`, and one document per tab (`docs/DMRC.md`, `docs/PEAK.md`,
 `docs/FDREX.md`, `docs/CFD.md`, `docs/SECI_RTC.md`, `docs/TENDER_TO_BID.md`).
+changed by the agent
+changed by the agent
+
+A line added by the agent.

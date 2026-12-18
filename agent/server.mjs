@@ -285,6 +285,28 @@ function act(run, action) {
   return enqueue(run, action);
 }
 
+/** What the box's Diagnostics shows of this service: each line a check, its result and what to do. */
+function diagnostics() {
+  const out = [];
+  const add = (name, ok, detail) => out.push({ name, ok, detail: String(detail || "").slice(0, 400) });
+  const key = process.env.ANTHROPIC_API_KEY || "";
+  add("Anthropic API key", Boolean(key), key ? `set (${key.length} characters, starts ${key.slice(0, 7)}…)` : "not set: AGENT_ANTHROPIC_API_KEY in the server's .env, then restart the agent");
+  try { add("Claude Code", true, execFileSync(CLAUDE, ["--version"], { encoding: "utf8", timeout: 20000, stdio: ["ignore", "pipe", "pipe"] }).trim()); } catch (err) { add("Claude Code", false, `does not start: ${err.message.split("\n")[0]}`); }
+  try { add("The application's code", true, `${BRANCH} at ${git(WORK, "--git-dir", SOURCE, "rev-parse", "--short", BRANCH)}: ${git(WORK, "--git-dir", SOURCE, "log", "-1", "--format=%s", BRANCH).slice(0, 80)}`); } catch (err) { add("The application's code", false, `cannot read ${SOURCE}: ${err.message.split("\n").slice(-2).join(" ")}`); }
+  try { const probe = path.join(WORK, ".probe"); fs.writeFileSync(probe, "x"); fs.rmSync(probe); add("Work directory", true, `${WORK} is writable; ${listRuns().length} request(s) kept`); } catch (err) { add("Work directory", false, `${WORK}: ${err.message}`); }
+  add("Packages for the checks", fs.existsSync(DEPS), fs.existsSync(DEPS) ? DEPS : `${DEPS} is missing: the checks cannot import the web app's modules`);
+  let beat = null;
+  try { beat = Number(fs.readFileSync(path.join(WORK, "deployer.heartbeat"), "utf8").trim()); } catch { /* never written */ }
+  const age = beat ? Math.round(Date.now() / 1000 - beat) : null;
+  add("Deployer (preview, apply, undo)", age !== null && age < 60, age === null ? "no sign of it: on the server, sudo systemctl status tenderos-deployer" : age < 60 ? `running (last seen ${age} s ago)` : `last seen ${age} s ago: on the server, sudo systemctl restart tenderos-deployer`);
+  const waiting = fs.readdirSync(QUEUE).filter((f) => f.endsWith(".json")).length;
+  add("Jobs waiting for the deployer", true, String(waiting));
+  let deployLog = [];
+  try { deployLog = fs.readFileSync(path.join(WORK, "deployer.log"), "utf8").split("\n").filter(Boolean).slice(-40); } catch { /* none yet */ }
+  return { checks: out, deployLog, busy: busy()?.id || null, started: STARTED };
+}
+const STARTED = new Date().toISOString();
+
 const tail = (id, n = 200) => { try { return fs.readFileSync(logFile(id), "utf8").split("\n").filter(Boolean).slice(-n); } catch { return []; } };
 const send = (res, status, body) => { res.writeHead(status, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
 const body = (req) => new Promise((resolve) => { let s = ""; req.on("data", (c) => { s += c; if (s.length > 200000) req.destroy(); }); req.on("end", () => { try { resolve(JSON.parse(s || "{}")); } catch { resolve({}); } }); });
@@ -295,6 +317,7 @@ export const server = http.createServer(async (req, res) => {
     if (url.pathname === "/health") return send(res, 200, { ok: true });
     if (!TOKEN || req.headers["x-agent-token"] !== TOKEN) return send(res, 401, { error: "Not allowed." });
     collect();
+    if (url.pathname === "/diagnostics") return send(res, 200, diagnostics());
     const m = url.pathname.match(/^\/runs(?:\/([\w-]+))?(?:\/(message|action|stop))?$/);
     if (!m) return send(res, 404, { error: "Not found." });
     const [, id, verb] = m;

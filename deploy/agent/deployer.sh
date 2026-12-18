@@ -102,6 +102,13 @@ once() {
 
 case "${1:-loop}" in
   once) once ;;
-  loop) while true; do once; sleep 3; done ;;
+  loop)
+    while true; do
+      # what the box's Diagnostics reads: that the deployer is alive, and its last lines
+      date +%s > "$WORK/deployer.heartbeat"
+      once 2>&1 | tee -a "$WORK/deployer.log"
+      [ "$(wc -l < "$WORK/deployer.log" 2>/dev/null || echo 0)" -gt 2000 ] && tail -500 "$WORK/deployer.log" > "$WORK/deployer.log.tmp" && mv "$WORK/deployer.log.tmp" "$WORK/deployer.log"
+      sleep 3
+    done ;;
   *) echo "usage: deployer.sh loop|once" >&2; exit 2 ;;
 esac

@@ -67,7 +67,11 @@ and run `cd /opt/tenderos && sudo docker compose up -d agent`. The key is used b
 Settings, in `/opt/tenderos/.env`: `AGENT_MODEL` (empty: Claude Code's default),
 `AGENT_MAX_BUDGET_USD`, `AGENT_WORK_DIR` (default `/opt/tenderos-agent`).
 
-Looking at it: `sudo journalctl -u tenderos-deployer -f` (the deployer), `sudo docker compose logs -f agent`
+**Diagnostics**, at the bottom of the box, checks every link now and says what to do where one
+fails: the agent's address and answer, the shared token, the API key (never shown), Claude Code, the
+code it works on, its work directory, the deployer (alive in the last minute) with its last lines.
+
+On the server: `sudo journalctl -u tenderos-deployer -f` (the deployer), `sudo docker compose logs -f agent`
 (the service), `/opt/tenderos-agent/runs/<id>/log.txt` (one request).
 
 ## Updates from the repository

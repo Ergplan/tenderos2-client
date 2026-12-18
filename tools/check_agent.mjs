@@ -163,6 +163,21 @@ try {
   const crashed = await until(c, ["failed"]);
   assert.match(crashed.run.error, /stopped without a result \(exit 3\): no key/);
 
+  // ---- diagnostics: what the box shows of the service, without the key itself
+  const d = await call("/diagnostics");
+  const by = Object.fromEntries(d.checks.map((c) => [c.name, c]));
+  assert.equal(by["Anthropic API key"].ok, false, "no key in this run");
+  assert.equal(by["The application's code"].ok, true);
+  assert.match(by["The application's code"].detail, /^main at [0-9a-f]{7,}: live/);
+  assert.equal(by["Work directory"].ok, true);
+  assert.equal(by["Deployer (preview, apply, undo)"].ok, false, "no deployer in this run: the box says so");
+  fs.writeFileSync(path.join(work, "deployer.heartbeat"), String(Math.floor(Date.now() / 1000)));
+  fs.writeFileSync(path.join(work, "deployer.log"), "line one\nline two\n");
+  const d2 = await call("/diagnostics");
+  assert.equal(d2.checks.find((c) => c.name.startsWith("Deployer")).ok, true);
+  assert.deepEqual(d2.deployLog, ["line one", "line two"]);
+  assert.equal((await call("/diagnostics", null, "wrong")).status, 401);
+
   const list = await call("/runs");
   assert.equal(list.runs.length, 5);
   assert.equal(list.busy, null);
