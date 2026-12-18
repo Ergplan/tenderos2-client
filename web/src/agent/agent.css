@@ -40,3 +40,4 @@
 .agent-diag-list li.bad b { color: #ff6b5f; }
 .agent-diag-list li.ok b { color: #7ddc9a; }
 .agent-diag-list span { word-break: break-word; }
+.agent-cost { margin-left: auto; white-space: nowrap; }

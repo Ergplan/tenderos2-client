@@ -125,6 +125,7 @@ export default function AgentBox({ page = "" }) {
               <div className="agent-run-head">
                 <span className={`agent-chip s-${run.status}`} data-testid="agent-status">{STATUS[run.status]?.[0] || run.status}</span>
                 <small>{STATUS[run.status]?.[1]}</small>
+                {typeof run.costUsd === "number" && <small className="agent-cost" data-testid="agent-cost" title="What Claude Code reports this request has cost on the Anthropic API so far, follow-ups included">${run.costUsd.toFixed(2)} on the API</small>}
               </div>
               <p className="agent-ask"><b>{run.user || "You"}:</b> {run.text}</p>
               {run.page && <small className="agent-where">on {run.page}</small>}
@@ -186,7 +187,7 @@ export default function AgentBox({ page = "" }) {
                   <li key={r.id}>
                     <button type="button" className={run?.id === r.id ? "active" : ""} onClick={() => go(() => refresh(r.id))}>
                       <span className={`agent-chip s-${r.status}`}>{STATUS[r.status]?.[0] || r.status}</span> {r.text.slice(0, 70)}
-                      <small>{new Date(r.created).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · {r.user}</small>
+                      <small>{new Date(r.created).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · {r.user}{typeof r.costUsd === "number" ? ` · $${r.costUsd.toFixed(2)}` : ""}</small>
                     </button>
                   </li>
                 ))}

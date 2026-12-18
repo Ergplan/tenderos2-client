@@ -45,7 +45,7 @@ same Claude Code session, until the change is previewed.
   repository's checks and tests, read-only git. Anything else is refused, as nobody is there to approve it.
 - **Checks before preview, preview before apply.** A change whose checks fail cannot be previewed;
   a change cannot be applied before it was previewed; the deployer applies only the commit that was previewed.
-- **Limits.** A spend limit for each Claude Code run (`AGENT_MAX_BUDGET_USD`, default 25), 90 minutes
+- **Limits.** A spend limit for each Claude Code run (`AGENT_MAX_BUDGET_USD`, default 5), 90 minutes
   for a run, 40 for the checks, 4 CPUs and 8 GB for the container.
 - **A record.** Every request and action is in the activity log; every change is a git commit on the
   server, with who asked and where.
@@ -64,8 +64,25 @@ sudo bash /opt/tenderos/deploy/agent/install.sh
 Then put the client's own Anthropic API key in `/opt/tenderos/.env` as `AGENT_ANTHROPIC_API_KEY=...`
 and run `cd /opt/tenderos && sudo docker compose up -d agent`. The key is used by the agent only.
 
-Settings, in `/opt/tenderos/.env`: `AGENT_MODEL` (empty: Claude Code's default),
-`AGENT_MAX_BUDGET_USD`, `AGENT_WORK_DIR` (default `/opt/tenderos-agent`).
+Settings, in `/opt/tenderos/.env` (then `sudo docker compose up -d agent`):
+
+| Setting | Default | |
+| --- | --- | --- |
+| `AGENT_MODEL` | `sonnet` | The model Claude Code runs on: an alias (`sonnet`, `opus`, `haiku`) or a model id. The larger the model, the more a request costs |
+| `AGENT_MAX_BUDGET_USD` | `5` | The most one run may spend; Claude Code stops there. A follow-up is a new run |
+| `AGENT_WORK_DIR` | `/opt/tenderos-agent` | |
+
+## What a request costs
+
+The box shows what each request has cost on the Anthropic API, as Claude Code reports it, and the
+list of requests shows it for each. The cost is mostly what the agent reads: the code is large, and
+every file read is paid for again on every later step of the same run. So:
+
+- say where the change is ("on the Peak Solar Bid tab, in the heading..."): the agent then searches less;
+- one change a request: a long request with follow-ups carries everything read so far;
+- start a new request for a new topic rather than a follow-up;
+- keep `AGENT_MODEL` at `sonnet` for wording, layout and small rules; set `opus` for a change to the
+  optimiser or the financial model, and back afterwards.
 
 **Diagnostics**, at the bottom of the box, checks every link now and says what to do where one
 fails: the agent's address and answer, the shared token, the API key (never shown), Claude Code, the

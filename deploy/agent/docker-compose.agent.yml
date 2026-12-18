@@ -10,8 +10,10 @@ services:
       # the client's own Anthropic API key, for the agent only
       ANTHROPIC_API_KEY: ${AGENT_ANTHROPIC_API_KEY:-}
       AGENT_TOKEN: ${AGENT_TOKEN:?run deploy/agent/install.sh}
-      AGENT_MODEL: ${AGENT_MODEL:-}
-      AGENT_MAX_BUDGET_USD: ${AGENT_MAX_BUDGET_USD:-25}
+      # the model Claude Code runs on (an alias such as sonnet, opus or haiku, or a model id) and
+      # the most one run may spend: the two settings that decide what a request costs
+      AGENT_MODEL: ${AGENT_MODEL:-sonnet}
+      AGENT_MAX_BUDGET_USD: ${AGENT_MAX_BUDGET_USD:-5}
     volumes:
       - ./.git:/source/.git:ro
       - ${AGENT_WORK_DIR:-/opt/tenderos-agent}:/work
