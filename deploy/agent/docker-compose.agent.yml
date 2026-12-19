@@ -30,6 +30,8 @@ services:
   web:
     environment:
       AGENT_URL: http://agent:8700
+      # 1 shows the agent box to administrators; without it the service runs but the box is hidden
+      AGENT_BOX: ${AGENT_BOX:-}
       AGENT_TOKEN: ${AGENT_TOKEN:?run deploy/agent/install.sh}
     networks: [default, agent]
 

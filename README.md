@@ -23,8 +23,14 @@ It installs Docker, clones this repository to `/opt/tenderos`, writes `.env` wit
 builds and starts the database, the engine and the web app, creates the administrator, and opens
 the site over HTTPS. Update later with `sudo bash /opt/tenderos/deploy/update.sh`.
 
+## Comments
+
+Any user can click a section of any page and send a comment; it is emailed to the maintainers, who
+then change the application: `docs/COMMENTS.md`.
+
 ## The agent box
 
+Hidden unless `AGENT_BOX=1`. 
 Administrators can change the application from inside it, in English: `docs/AGENT.md`.
 
 ## Documentation
@@ -36,6 +42,8 @@ changed by the agent
 changed by the agent
 
 A line added by the agent.
+changed by the agent
+changed by the agent
 changed by the agent
 changed by the agent
 changed by the agent

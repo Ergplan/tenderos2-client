@@ -56,6 +56,9 @@ bid in the preview before it is applied.
 
 ## Switching it on (once, on the VM)
 
+The box is hidden unless `/opt/tenderos/.env` has `AGENT_BOX=1`: an installation whose changes are
+made by its maintainers uses "Send a comment" instead (`docs/COMMENTS.md`).
+
 ```
 sudo bash /opt/tenderos/deploy/update.sh
 sudo bash /opt/tenderos/deploy/agent/install.sh

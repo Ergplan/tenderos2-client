@@ -17,6 +17,9 @@ export const dynamic = "force-dynamic";
 const AGENT_URL = process.env.AGENT_URL || "";
 const AGENT_TOKEN = process.env.AGENT_TOKEN || "";
 const PREVIEW = process.env.TENDEROS_PREVIEW || null;
+// the box is shown only where the installation switches it on (AGENT_BOX=1): elsewhere changes are
+// asked for with "Send a comment" (docs/COMMENTS.md) and made by the people who maintain it
+const BOX = process.env.AGENT_BOX === "1";
 
 /**
  * One call to the agent service on a connection of its own (no pool: the agent's container is
@@ -63,11 +66,11 @@ async function forward(req, { params }) {
   const { path } = await params;
   const admin = user.role === "admin";
   if (path.length === 1 && path[0] === "status") {
-    return Response.json({ enabled: Boolean(admin && AGENT_URL && AGENT_TOKEN && !PREVIEW), preview: PREVIEW, admin });
+    return Response.json({ enabled: Boolean(admin && BOX && AGENT_URL && AGENT_TOKEN && !PREVIEW), preview: PREVIEW, admin });
   }
   if (!admin) throw new HttpError(403, "Administrator access required.");
   if (path.length === 1 && path[0] === "diagnose" && req.method === "GET" && !PREVIEW) return Response.json(await diagnose());
-  if (!AGENT_URL || !AGENT_TOKEN || PREVIEW) throw new HttpError(404, "The agent box is not switched on in this installation.");
+  if (!BOX || !AGENT_URL || !AGENT_TOKEN || PREVIEW) throw new HttpError(404, "The agent box is not switched on in this installation.");
   if (path[0] !== "runs" || path.length > 3 || !path.every((p) => /^[\w-]+$/.test(p))) throw new HttpError(404, "Not found.");
   let body = null;
   if (req.method === "POST") {

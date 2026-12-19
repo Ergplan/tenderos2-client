@@ -100,13 +100,18 @@ function Sidebar({ activeTab, setActiveTab, user, allowed, team, onInbox, feedba
         </nav>
       </div>
       )}
+      <div className="side-section">
+        <h3>Comments</h3>
+        <nav className="side-nav">
+          <button type="button" className={feedbackOn ? "fb-nav-on" : ""} onClick={onFeedback} data-testid="nav-feedback" aria-pressed={feedbackOn}>
+            <MessageSquarePlus size={15} /><span className="nav-label">{feedbackOn ? "Comments on: click a section" : "Send a comment"}<small>click any section and say what to change</small></span>
+          </button>
+        </nav>
+      </div>
       {!user?.client && (
       <div className="side-section">
         <h3>Feedback</h3>
         <nav className="side-nav">
-          <button type="button" className={feedbackOn ? "fb-nav-on" : ""} onClick={onFeedback} data-testid="nav-feedback" aria-pressed={feedbackOn}>
-            <MessageSquarePlus size={15} /><span className="nav-label">{feedbackOn ? "Feedback on: click a section" : "Give feedback"}<small>comment on any section</small></span>
-          </button>
           <button type="button" className={activeTab === "changeRequests" ? "active" : ""} onClick={() => setActiveTab("changeRequests")} data-testid="nav-change-requests">
             <ClipboardList size={15} /><span className="nav-label">Change requests</span>
             {openRequests > 0 && <span className="side-badge" data-testid="requests-open">{openRequests}</span>}
@@ -186,6 +191,16 @@ export function BetaBar({ user }) {
   );
 }
 
+/** Where "Send a comment" sends: /api/comments (kept, and emailed through Resend). */
+const COMMENTS = {
+  raise: async (body) => {
+    const res = await fetch("/api/comments", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `The comment could not be sent (${res.status}).`);
+    return data.item;
+  },
+};
+
 const MODULE_TAB = { rtc: "rtc", bess: "bessTender", seci: "seciRtc", cfd: "cfd", cfdOwnSolar: "cfdOwnSolar", fdrex: "fdrex", peak: "peak", dmrc: "dmrc" };
 
 export default function App({ user = null, initialScenario = null }) {
@@ -227,8 +242,9 @@ export default function App({ user = null, initialScenario = null }) {
         {activeTab === "teamSetup" && <TeamSetup team={team} />}
         {activeTab === "changeRequests" && <ChangeRequests team={team} requests={requests} onFeedback={() => setFeedbackOn(true)} />}
       </main>
-      <FeedbackMode on={feedbackOn && canView} tab={activeTab} tabLabel={tabLabel} requests={requests} team={team} onOff={() => setFeedbackOn(false)}
-        onSaved={(item) => setNotice(`Recorded as CR-${item.seq} on Change requests.`)} />
+      {/* a comment on any section, from any signed-in user: kept and emailed to the people who maintain this installation (docs/COMMENTS.md) */}
+      <FeedbackMode on={feedbackOn && canView} tab={activeTab} tabLabel={tabLabel} requests={COMMENTS} team={null} onOff={() => setFeedbackOn(false)}
+        onSaved={(item) => setNotice(item.emailed ? `Comment #${item.seq} sent to the TenderOS team. Thank you.` : `Comment #${item.seq} recorded. Thank you.`)} />
       {canView && ALL_TAB_IDS.includes(activeTab) && (
         <FieldPings tab={activeTab} tabLabel={tabLabel} team={team} focus={focus} onFocused={(msg) => { setFocus(null); setNotice(msg || ""); }} />
       )}

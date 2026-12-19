@@ -64,6 +64,10 @@ services:
       MCP_TOKEN: ${MCP_TOKEN:-}
       # team sharing: files people upload (signed copies) and the email that tells them of work
       FILES_DIR: /data/files
+      # comments on any section (docs/COMMENTS.md): emailed through Resend to the maintainers
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      COMMENTS_TO: ${COMMENTS_TO:-}
+      COMMENTS_FROM: ${COMMENTS_FROM:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}
