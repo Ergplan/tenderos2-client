@@ -32,6 +32,8 @@ const fake = path.join(tmp, "claude.mjs");
 fs.writeFileSync(fake, `#!/usr/bin/env node
 import fs from "node:fs";
 const args = process.argv.slice(2);
+// asked only for its version (the service's status): answer and touch nothing
+if (args.includes("--version")) { console.log("0.0.0 (stand-in)"); process.exit(0); }
 const prompt = args[args.indexOf("-p") + 1];
 const resume = args.includes("--resume") ? args[args.indexOf("--resume") + 1] : null;
 fs.appendFileSync(process.env.FAKE_CALLS, JSON.stringify({ cwd: process.cwd(), resume, args: args.filter((a, i) => i !== args.indexOf("-p") + 1), first: prompt.slice(0, 60) }) + "\\n");
