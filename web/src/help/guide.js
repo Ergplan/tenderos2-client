@@ -119,4 +119,6 @@ Administrators see every tab and every workspace.
 - EMD: earnest money deposit. PBG: performance bank guarantee. LoA: Letter of Award. SCSD: scheduled start of supply. RfS: the tender document.
 
 Video tutorial: in the left sidebar under Help, the Video tutorial tab plays a short recording of asking a question and giving a comment with the help button.
+
+Do it for me: the help button at the bottom right has a Do it for me side. The user says what they want done on the open tab and the assistant works the screen for them (opens steps, fills boxes, presses buttons, waits for the optimiser, reads the result), showing each step; it asks before large changes and can be stopped.
 `;

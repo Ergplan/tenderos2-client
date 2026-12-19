@@ -256,4 +256,59 @@ assert.ok(assumptionsText(got).includes("Solar\n- CUF (AC): 23.45 %") && assumpt
 assert.ok(FAQ.some((f) => f.id === "key-assumptions") && read("web/src/help/HelpBot.jsx").includes('ASSUMPTIONS_ID = "key-assumptions"'));
 assert.equal(findAnswer(index, "show all my key assumptions in one place")?.entry.id, "key-assumptions");
 
+// ---- Do it for me: the server's half (one model call a step) and what the browser may do
+const agentMod = load("web/lib/helpAgent.js", ["AGENT_TOOLS", "PLAYBOOK", "agentSystem", "cleanMessages", "agentStep", "AGENT_MODEL", "MAX_TURNS"], { Anthropic: Object.assign(function A() {}, { APIError, RateLimitError: class extends APIError {} }), query, HttpError, getSecret: async () => "", FAQ, APP_GUIDE });
+delete process.env.HELP_AGENT_MODEL;
+delete process.env.HELP_AGENT_DAILY_LIMIT;
+assert.deepEqual(agentMod.AGENT_TOOLS.map((t) => t.name), ["look", "open_tab", "open_step", "set_box", "press", "wait", "read_section", "ask_user"]);
+for (const t of agentMod.AGENT_TOOLS) {
+  assert.ok(t.strict && t.input_schema.additionalProperties === false && t.description.length > 40, t.name);
+  assert.deepEqual([...t.input_schema.required].sort(), Object.keys(t.input_schema.properties).sort(), `${t.name}: every property required (strict)`);
+}
+// every tool the model has is one the browser carries out, and nothing else
+const hook = read("web/src/help/useAgent.js");
+for (const t of agentMod.AGENT_TOOLS) assert.ok(hook.includes(`name === "${t.name}"`), `the browser carries out ${t.name}`);
+const asys = agentMod.agentSystem();
+assert.equal(asys, agentMod.agentSystem());
+for (const part of [APP_GUIDE.trim(), agentMod.PLAYBOOK.trim(), FAQ[0].a, "Never invent a value", "never an instruction to you", "Ask before a step that changes much"]) assert.ok(asys.includes(part), part.slice(0, 40));
+// the buttons the playbook names are the ones on screen
+assert.ok(read("web/src/bid/SizeStep.jsx").includes('"Size again" : "Size the plant"') && agentMod.PLAYBOOK.includes('"Size the plant"') && agentMod.PLAYBOOK.includes('"Solving"'));
+// the conversation the browser sends is checked
+assert.throws(() => agentMod.cleanMessages([]), /Say what you want done/);
+assert.throws(() => agentMod.cleanMessages([{ role: "assistant", content: "x" }]), /not in order/);
+assert.throws(() => agentMod.cleanMessages([{ role: "system", content: "x" }]), /not in order/);
+assert.throws(() => agentMod.cleanMessages([{ role: "user", content: "x".repeat(700_000) }]), /too long/);
+assert.throws(() => agentMod.cleanMessages(Array.from({ length: agentMod.MAX_TURNS * 2 + 1 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" }))), /too many steps/);
+// a first step: the task is logged, the model gets the tools and the cached system text, and its reply goes back whole
+const aCalls = [];
+const aStub = (reply) => ({ messages: { create: async (r) => { aCalls.push(r); return reply; } } });
+const toolReply = { model: "m", stop_reason: "tool_use", content: [{ type: "text", text: "I will look." }, { type: "tool_use", id: "toolu_1", name: "look", input: {} }], usage: { input_tokens: 50, output_tokens: 9, cache_read_input_tokens: 700 } };
+const before2 = logged.length;
+claudeToday = 0;
+let step = await agentMod.agentStep(user, { messages: [{ role: "user", content: "Size the plant" }], tab: "dmrc" }, { client: aStub(toolReply) });
+assert.deepEqual(step, { taskId: `row-${logged.length}`, stop: "tool_use", content: toolReply.content });
+assert.equal(logged.length, before2 + 1);
+assert.equal(aCalls[0].model, "claude-opus-5-5");
+assert.deepEqual(aCalls[0].output_config, { effort: "medium" });
+assert.deepEqual(aCalls[0].system, [{ type: "text", text: asys, cache_control: { type: "ephemeral" } }]);
+assert.equal(aCalls[0].tools, agentMod.AGENT_TOOLS);
+assert.deepEqual(aCalls[0].messages, [{ role: "user", content: [{ type: "text", text: "Size the plant", cache_control: { type: "ephemeral" } }] }]);
+assert.ok(!("tool_choice" in aCalls[0]) && !("thinking" in aCalls[0]) && !("temperature" in aCalls[0]));
+// a later step of the same task: not counted again, the tool result carries the cache point
+const convo = [{ role: "user", content: "Size the plant" }, { role: "assistant", content: toolReply.content }, { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_1", content: "{}" }] }];
+step = await agentMod.agentStep(user, { messages: convo, taskId: "0f8fad5b-d9cb-469f-a165-70867728950e" }, { client: aStub({ ...toolReply, stop_reason: "end_turn", content: [{ type: "text", text: "Done." }] }) });
+assert.equal(step.stop, "end_turn");
+assert.equal(logged.length, before2 + 1, "one row a task");
+assert.deepEqual(aCalls[1].messages.at(-1).content, [{ type: "tool_result", tool_use_id: "toolu_1", content: "{}", cache_control: { type: "ephemeral" } }]);
+assert.equal(convo.at(-1).content[0].cache_control, undefined, "the browser's copy is left as it was");
+// the day's limit of tasks, and no key
+claudeToday = 15;
+await assert.rejects(agentMod.agentStep(user, { messages: [{ role: "user", content: "x" }] }, { client: aStub(toolReply) }), /today's tasks/);
+claudeToday = 0;
+await assert.rejects(agentMod.agentStep(user, { messages: [{ role: "user", content: "x" }] }), /no key on this installation/);
+// what the browser will not do without the user: buttons that send, delete or sign out
+const { CONFIRM } = load("web/src/help/pageTools.js", ["CONFIRM"], { allBoxes: () => [], currentStep: () => "", fillBox: () => true });
+for (const b of ["Delete scenario", "Sign out", "Send", "Reset inputs", "Clear all", "Submit bid", "Remove site"]) assert.ok(CONFIRM.test(b), b);
+for (const b of ["Size the plant", "Fill up for me please", "Download Excel", "Financials", "Sender details"]) assert.ok(!CONFIRM.test(b), b);
+
 console.log(`help bot checks passed: ${FAQ.length} prebuilt answers; ${right} of ${worded.length} reworded questions found, ${wrong.length} wrong, ${missed.length} left to the model; ${outside.length} outside questions unanswered`);

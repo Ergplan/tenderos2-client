@@ -5,6 +5,13 @@
 // Pure data: no imports. Every answer names what is on screen as the code and docs/manual describe it.
 export const FAQ = [
   {
+    id: "do-it-for-me",
+    tabs: [],
+    q: ["Can the assistant do a task for me on the screen?", "can you do it for me", "can the assistant run the optimiser for me", "do this step for me", "take over and fill the inputs", "can the bot operate the screen", "help me run this section", "do something for me", "automate this task on the page"],
+    k: ["do it for me", "take over", "operate", "automate", "assistant", "agent", "on my behalf", "run it", "click for me"],
+    a: "Yes. Open the help button at the bottom right and choose Do it for me. Say what you want done on the open tab, for example: fill the empty inputs with benchmarks and size the plant. The assistant works the screen as you would: it opens steps, fills boxes, presses buttons, waits for the optimiser and reads you the result, showing each step as it goes. It asks before anything that changes a lot, never invents a value for your bid, and you can press Stop at any time. It cannot open other pages (Saved scenarios, Users, Account), upload files or change the application.",
+  },
+  {
     id: "key-assumptions",
     tabs: [],
     q: ["Show my key assumptions", "show all my key assumptions in one place", "what are the inputs of my bid", "list every assumption behind this tariff", "summary of all inputs", "what have I entered so far", "show me capex, CUF, debt and IRR together", "which inputs are still missing", "what did the optimiser size"],

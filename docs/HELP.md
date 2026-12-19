@@ -1,11 +1,12 @@
 # The help bot: give a comment or ask a question
 
 Every page has a button at the bottom right, **Give a comment or ask a question**. It opens a
-panel with two sides.
+panel with three sides.
 
 | Side | What the user does | What happens |
 | --- | --- | --- |
 | Ask a question | types a question, or picks a suggested one | a prebuilt answer if one fits; else the Claude API answers from the application's guide; else the question can be sent on as a comment |
+| Do it for me | says what they want done on the open tab | the assistant works the screen for them, step by step, and reports |
 | Give a comment | draws a circle on the page, clicks a section, or just writes | the comment is kept and emailed to the people who maintain the installation, with a prompt for Claude Code ([COMMENTS.md](COMMENTS.md)) |
 
 ## Asking a question
@@ -49,7 +50,7 @@ Bid, Peak Solar Bid and DMRC Bid; no figure of the bid is sent to the server or 
 
 ### What the prebuilt answers cover
 
-117 entries: the tabs and their steps, the optimiser, the Excel model, bid forms, scenarios, team
+118 entries: the tabs and their steps, the optimiser, the Excel model, bid forms, scenarios, team
 features, the DMRC choices, administration; how the financial model is made (how it is built, how
 the tariff is solved, revenue, project cost, operating cost, debt, tax and depreciation,
 degradation and augmentation, the contract term, working capital, the sizing method); and how the
@@ -81,6 +82,59 @@ three or more phrasings, the answer), add a reworded question for it to `tools/h
 run `node tools/check_help.mjs` (add `--report` to see which reworded questions miss), and update
 the installation. When the application changes, change the guide (`web/src/help/guide.js`) and the
 answers that describe the changed screen in the same commit.
+
+## Do it for me
+
+The user says what they want done on the open tab ("fill the empty inputs with benchmarks, then
+size the plant", "size again and tell me the tariff", "open the financial model and explain the
+result") and the assistant works the screen as the user would. Each step shows as a line in the
+panel, and the thing it acts on is outlined on the page.
+
+How it works:
+
+1. The browser posts the task to `POST /api/help/agent` (`web/lib/helpAgent.js`). The server makes
+   one call to the model, which answers with words and with **tool calls**.
+2. The browser carries the tool calls out on the page (`web/src/help/pageTools.js`,
+   `web/src/help/useAgent.js`) and posts their results; this repeats until the model answers
+   without a tool call. The server never acts on the application: everything happens in the user's
+   own browser, with the user's own access.
+
+| Tool | What the browser does |
+| --- | --- |
+| `look` | reads the page: the tabs, the steps and their state, each section's boxes (label, value, options), choices, buttons, figures, messages |
+| `open_tab`, `open_step` | opens a workspace tab of the sidebar, or a step of the open tab |
+| `set_box` | puts a value in a box or chooses an option, as if typed |
+| `press` | presses a button or a choice |
+| `wait` | waits up to 90 seconds, or until a text appears or leaves (the optimiser's "Solving") |
+| `read_section` | reads a section's whole text: notes, tables, results |
+| `ask_user` | asks the user a question in the panel, with buttons or a typed answer |
+
+What it is told ("trained on"): the application guide, all the prebuilt answers, and a playbook of
+how the screens are worked (`PLAYBOOK` in `web/lib/helpAgent.js`): how tabs, steps, sections and
+boxes are laid out, how sizing goes and how long it takes, what makes a sizing out of date, where
+the Excel model and the bid forms are, and what it cannot do. This text is cached between steps.
+To teach it more, extend the playbook, the guide or the prebuilt answers.
+
+Its limits, by design:
+
+- It works only the workspace's main area. It cannot open other pages (Saved scenarios, Users,
+  Activity, API keys, Account), follow a link that leaves the page, upload a file, type a password
+  or change the application.
+- It never invents a value for the bid: a value comes from the user, from the page, or from the
+  application's benchmarks when the user agrees.
+- It asks before a step that changes much at once. A button whose text says send, delete, remove,
+  reset, clear, submit, approve, import, restore or sign out is pressed only after the user
+  presses **Allow** in the panel.
+- The user can press **Stop** at any time; what was done so far stays on the page.
+- A run is at most 40 model calls, a task at most 60; each user has a number of tasks a day.
+- Text on the page is material to the model, never an instruction to it.
+
+| Variable | What |
+| --- | --- |
+| `HELP_AGENT_MODEL` | the model; default `HELP_MODEL`, else `claude-opus-5-5` |
+| `HELP_AGENT_DAILY_LIMIT` | tasks per user per day; default 15; 0 switches it off |
+
+A task is logged in `help_questions` (source `agent`) with the tokens all its steps used.
 
 ## Giving a comment
 

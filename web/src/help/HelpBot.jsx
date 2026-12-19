@@ -4,18 +4,23 @@
 // none fits, answered by the Claude API from the application's guide. It is a conversation: when
 // several prebuilt answers are near, the bot asks which is meant; after an answer it asks whether
 // it helped, and goes on when it did not; a question with no answer can be sent on as a comment.
+// Do it for me: the assistant works the open tab for the user, step by step (src/help/useAgent.js).
 // "Show my key assumptions" lists the open bid's inputs in one place (src/help/assumptions.js). Comment: click a section, draw a circle on the page, or just write;
 // each is kept and emailed to the people who maintain this installation (docs/COMMENTS.md).
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { CircleHelp, MessageSquarePlus, MousePointerClick, PenLine, Send, X } from "lucide-react";
+import { CircleHelp, MessageSquarePlus, MousePointerClick, PenLine, Send, Sparkles, Square, X } from "lucide-react";
 import DrawMode from "./DrawMode";
 import { COMMENTS, ask, sentNotice } from "./api";
 import { FAQ, SUGGESTED } from "./faq";
 import { BID_STORAGE, keyAssumptions, readState } from "./assumptions";
+import useAgent from "./useAgent";
 import "./help.css";
 
 const byId = new Map(FAQ.map((f) => [f.id, f]));
 const ASSUMPTIONS_ID = "key-assumptions"; // the prebuilt entry that is answered with the open bid's own figures
+// what "Do it for me" offers to start with, on a bid tab and elsewhere
+const TASKS_BID = ["Tell me which inputs are still missing on this tab and take me to them", "Fill the empty inputs with benchmarks, then size the plant", "Size the plant again and tell me the tariff", "Open the financial model and explain the result"];
+const TASKS_OTHER = ["Show me what this tab does, step by step", "Take me to the DMRC Bid tab and tell me where the bid stands"];
 const SOURCE = { faq: "From the TenderOS guide", claude: "Answered by Claude from the TenderOS guide: check it against the screen", none: "" };
 
 /**
@@ -33,8 +38,11 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [note, setNote] = useState("");
+  const agent = useAgent({ tab, tabLabel });
+  const [task, setTask] = useState("");
+  const [reply, setReply] = useState("");
   const end = useRef(null);
-  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [chat, busy]);
+  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [chat, busy, agent.log, agent.pending, mode]);
   const say = (text) => { if (onNotice) onNotice(text); else setNote(text); };
   const suggested = useMemo(() => [...new Set([...(SUGGESTED[tab] || []), ...(SUGGESTED.general || [])])].map((id) => byId.get(id)).filter(Boolean).slice(0, 6), [tab]);
 
@@ -95,6 +103,7 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
               <button type="button" className="help-x" onClick={() => setOpen(false)} title="Close" data-testid="help-close"><X size={15} /></button>
               <div className="help-modes" role="tablist">
                 <button type="button" role="tab" aria-selected={mode === "ask"} className={mode === "ask" ? "on" : ""} onClick={() => { setMode("ask"); setErr(""); }} data-testid="help-mode-ask">Ask a question</button>
+                {tab && <button type="button" role="tab" aria-selected={mode === "do"} className={mode === "do" ? "on" : ""} onClick={() => { setMode("do"); setErr(""); }} data-testid="help-mode-do">Do it for me</button>}
                 <button type="button" role="tab" aria-selected={mode === "comment"} className={mode === "comment" ? "on" : ""} onClick={() => { setMode("comment"); setErr(""); }} data-testid="help-mode-comment">Give a comment</button>
               </div>
             </header>
@@ -143,6 +152,9 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
                         </div>
                       )}
                       {m.rated === "yes" && <small>Good. Ask anything else.</small>}
+                      {m.who === "bot" && (m.source === "faq" || m.source === "claude") && tab && (
+                        <button type="button" className="help-link" onClick={() => { setMode("do"); setTask(`Help me do this on the screen: ${m.question}`); }} data-testid="help-do-this">Want me to do it for you?</button>
+                      )}
                       {m.who === "bot" && m.related?.length > 0 && m.rated !== "no" && (
                         <div className="help-chips">{m.related.map((r) => <button key={r.id} type="button" onClick={() => put(r.q)}>{r.q}</button>)}</div>
                       )}
@@ -158,6 +170,45 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
                   <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type a question" maxLength={600} data-testid="help-question" data-no-ping />
                   <button type="submit" className="primary" disabled={busy || !q.trim()} title="Ask" data-testid="help-ask"><Send size={13} /></button>
                 </form>
+              </>
+            )}
+
+            {mode === "do" && (
+              <>
+                <div className="help-chat" data-testid="help-do">
+                  <div className="help-msg bot"><p>Tell me what you want done{tab && tabLabel ? ` on ${tabLabel}` : ""} and I will work the screen for you: open the steps, fill what you give me, run the optimiser, read you the result. I ask before anything that changes a lot, and you can stop me at any time.</p></div>
+                  {agent.log.length === 0 && (
+                    <div className="help-chips">
+                      {(BID_STORAGE[tab] ? TASKS_BID : TASKS_OTHER).map((t) => <button key={t} type="button" onClick={() => agent.send(t)} disabled={agent.running}>{t}</button>)}
+                    </div>
+                  )}
+                  {agent.log.map((m, i) => (m.kind === "act" || m.kind === "err"
+                    ? <div key={i} className={`help-step ${m.kind}`} data-testid={`help-step-${m.kind}`}>{m.kind === "err" ? "✕ " : "› "}{m.text.length > 200 ? `${m.text.slice(0, 200)}…` : m.text}</div>
+                    : <div key={i} className={`help-msg ${m.kind === "you" ? "you" : "bot"}`} data-testid={`help-do-${m.kind}`}><p>{m.text}</p></div>))}
+                  {agent.pending && (
+                    <div className="help-msg bot help-pending" data-testid="help-pending">
+                      <p>{agent.pending.question}</p>
+                      <div className="help-chips help-options">
+                        {agent.pending.options.map((o) => <button key={o} type="button" onClick={() => agent.pending.resolve(o)}>{o}</button>)}
+                      </div>
+                      {agent.pending.kind === "ask" && (
+                        <form className="help-ask help-reply" onSubmit={(e) => { e.preventDefault(); if (reply.trim()) { agent.pending.resolve(reply.trim()); setReply(""); } }}>
+                          <input value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Type your answer" maxLength={400} data-testid="help-reply" data-no-ping />
+                          <button type="submit" className="primary" disabled={!reply.trim()} title="Answer"><Send size={13} /></button>
+                        </form>
+                      )}
+                    </div>
+                  )}
+                  {agent.running && !agent.pending && <div className="help-msg bot"><p className="help-wait">Working…</p></div>}
+                  <div ref={end} />
+                </div>
+                <form className="help-ask" onSubmit={(e) => { e.preventDefault(); if (task.trim() && !agent.running) { agent.send(task); setTask(""); } }}>
+                  <input value={task} onChange={(e) => setTask(e.target.value)} placeholder={agent.log.length ? "Say what to do next" : "What should I do for you?"} maxLength={600} disabled={agent.running} data-testid="help-task" data-no-ping />
+                  {agent.running
+                    ? <button type="button" className="secondary help-stop" onClick={agent.halt} title="Stop" data-testid="help-stop"><Square size={12} /> Stop</button>
+                    : <button type="submit" className="primary" disabled={!task.trim()} title="Do it" data-testid="help-do-send"><Sparkles size={13} /></button>}
+                </form>
+                {agent.log.length > 0 && !agent.running && <button type="button" className="help-link help-new" onClick={agent.reset} data-testid="help-do-new">Start a new task</button>}
               </>
             )}
 

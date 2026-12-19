@@ -69,3 +69,13 @@ body:has(.help-bot) .team-notice { bottom: 74px; }
 .help-assume td:last-child { text-align: right; padding-left: 10px; font-variant-numeric: tabular-nums; }
 .help-assume tr.miss td:last-child { color: #ff8a5e; }
 .help-assume em { color: var(--muted, #86867f); font-style: normal; font-size: 10px; }
+
+/* Do it for me: the assistant's steps, its questions, and the element it is acting on */
+.help-modes button { white-space: nowrap; }
+.help-step { font: 11.5px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--muted, #86867f); padding: 0 4px; overflow-wrap: anywhere; }
+.help-step.err { color: #ff8a5e; }
+.help-pending { border-color: var(--signal, #d4ff3f); max-width: 100%; }
+.help-reply { padding: 8px 0 0; border-top: 0; }
+.help-stop { min-height: 34px; padding: 0 12px; display: inline-flex; gap: 6px; align-items: center; }
+.help-new { margin: 0 12px 10px; }
+.help-acted { outline: 2px solid var(--signal, #d4ff3f) !important; outline-offset: 3px; transition: outline-color 0.3s; }
