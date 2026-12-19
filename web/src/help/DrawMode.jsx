@@ -20,7 +20,8 @@ const boundsOf = (pts) => {
   const top = Math.min(...ys);
   return { left, top, right: Math.max(...xs), bottom: Math.max(...ys), width: Math.max(...xs) - left, height: Math.max(...ys) - top };
 };
-const holds = (r, b, slack = 6) => r.left - slack <= b.left && r.top - slack <= b.top && r.right + slack >= b.right && r.bottom + slack >= b.bottom;
+// a line drawn by hand strays a little past the thing it goes round
+const holds = (r, b, slack = 40) => r.left - slack <= b.left && r.top - slack <= b.top && r.right + slack >= b.right && r.bottom + slack >= b.bottom;
 
 /** What lies under a drawn line: the node to picture, the section and the elements inside the line. */
 export function underLine(box, tab, tabLabel) {

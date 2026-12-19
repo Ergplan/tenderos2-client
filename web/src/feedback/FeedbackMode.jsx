@@ -68,14 +68,17 @@ export function Composer({ info, anchor, onSend, onClose, busy, err, teams, myTe
   const [forTeam, setForTeam] = useState(myTeam || Object.keys(teams || {})[0] || "");
   const ref = useRef(null);
   const [pos, setPos] = useState({ left: anchor.x, top: anchor.y });
+  const [shown, setShown] = useState(0); // the picture has loaded: place the note again
   useLayoutEffect(() => {
     const w = ref.current?.offsetWidth || 420;
     const h = ref.current?.offsetHeight || 260;
     const left = Math.max(12, Math.min(anchor.x - 40, window.innerWidth - w - 12));
-    const top = anchor.y + 12 + h > window.innerHeight - 12 ? Math.max(12, anchor.y - h - 12) : anchor.y + 12;
+    // below the place when it fits, else above it, and always whole inside the window (the picture makes the note taller once it loads)
+    const want = anchor.y + 12 + h > window.innerHeight - 12 ? anchor.y - h - 12 : anchor.y + 12;
+    const top = Math.max(12, Math.min(want, window.innerHeight - h - 12));
     setPos({ left, top });
-    ref.current?.querySelector("textarea")?.focus();
-  }, [anchor.x, anchor.y]);
+    if (!shown) ref.current?.querySelector("textarea")?.focus();
+  }, [anchor.x, anchor.y, image, shown]);
   useEffect(() => {
     const esc = (e) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", esc);
@@ -90,7 +93,7 @@ export function Composer({ info, anchor, onSend, onClose, busy, err, teams, myTe
         </div>
         <button type="button" className="rtc-icon-btn" onClick={onClose} title="Close"><X size={14} /></button>
       </header>
-      {image && <img className="fb-shot" src={image} alt="The part of the page you circled" data-testid="fb-shot" />}
+      {image && <img className="fb-shot" src={image} alt="The part of the page you circled" data-testid="fb-shot" onLoad={() => setShown((n) => n + 1)} />}
       <textarea rows={4} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="What should change here? Say what you see, what you expect and why." data-testid="fb-text"
         onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && comment.trim()) onSend(comment.trim(), forTeam); }} />
       {Object.keys(teams || {}).length > 0 && <label className="fb-for">

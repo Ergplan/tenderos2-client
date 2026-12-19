@@ -85,3 +85,9 @@ beyond a small allowance, and questions outside the set find none; the request t
 cached system text, the model, the effort, the earlier turns) and what becomes of "no answer", a
 refusal, a failed call, the day's limit and a missing key; the Claude Code prompt, the picture and
 the attachments Resend gets.
+
+## Video tutorial
+
+`docs/manual/help-bot-tutorial.mp4` (about two minutes, no sound, captions on screen) shows a user
+asking questions (a suggested one, a typed one, one answered by Claude, one sent on to the team)
+and giving a comment in each of the three ways. It was recorded on a test installation.
