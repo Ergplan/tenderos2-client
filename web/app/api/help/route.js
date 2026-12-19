@@ -1,0 +1,21 @@
+// The help bot's answers (docs/HELP.md).
+//   POST /api/help   any signed-in user: { question, tab, tabLabel, history } → { source, answer, related }
+//   GET  /api/help   administrators: the latest questions, with where each answer came from
+import { currentUserWithAccess, handler, HttpError } from "@/lib/auth";
+import { answerQuestion, listQuestions } from "@/lib/help";
+
+export const dynamic = "force-dynamic";
+
+export const POST = handler(async (req) => {
+  const user = await currentUserWithAccess();
+  if (!user) throw new HttpError(401, "Sign in required.");
+  const body = (await req.json().catch(() => ({}))) || {};
+  return Response.json(await answerQuestion(user, body));
+});
+
+export const GET = handler(async () => {
+  const user = await currentUserWithAccess();
+  if (!user) throw new HttpError(401, "Sign in required.");
+  if (user.role !== "admin") throw new HttpError(403, "Administrator access required.");
+  return Response.json(await listQuestions());
+});

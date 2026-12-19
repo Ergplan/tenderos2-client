@@ -65,7 +65,8 @@ assert.deepEqual(await sendViaResend(mail, down), { sent: false, error: "Resend 
 
 // ---- the wiring: every signed-in user, the settings reach the web app, the agent box is off by default
 const main = readFileSync(new URL("../web/src/main.jsx", import.meta.url), "utf8");
-assert.ok(main.includes('fetch("/api/comments"') && main.includes("requests={COMMENTS}"), "the comment mode sends to /api/comments");
+const api = readFileSync(new URL("../web/src/help/api.js", import.meta.url), "utf8");
+assert.ok(api.includes('post("/api/comments"') && main.includes('import { COMMENTS, sentNotice } from "./help/api"') && main.includes("requests={COMMENTS}"), "the comment mode sends to /api/comments");
 const route = readFileSync(new URL("../web/app/api/comments/route.js", import.meta.url), "utf8");
 assert.ok(/POST = handler\(async \(req\) => \{\s+const user = await currentUserWithAccess\(\);\s+if \(!user\) throw new HttpError\(401/.test(route), "any signed-in user may comment");
 const compose = readFileSync(new URL("../docker-compose.yml", import.meta.url), "utf8");

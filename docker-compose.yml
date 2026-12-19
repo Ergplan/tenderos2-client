@@ -68,6 +68,12 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       COMMENTS_TO: ${COMMENTS_TO:-}
       COMMENTS_FROM: ${COMMENTS_FROM:-}
+      COMMENTS_REPO: ${COMMENTS_REPO:-}
+      # the help bot (docs/HELP.md): the model answers what the prebuilt answers do not; the key is
+      # ANTHROPIC_API_KEY, else one for the help bot alone, else the agent box's
+      HELP_ANTHROPIC_API_KEY: ${HELP_ANTHROPIC_API_KEY:-${AGENT_ANTHROPIC_API_KEY:-}}
+      HELP_MODEL: ${HELP_MODEL:-}
+      HELP_DAILY_LIMIT: ${HELP_DAILY_LIMIT:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}

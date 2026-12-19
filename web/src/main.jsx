@@ -33,6 +33,8 @@ import FeedbackMode from "./feedback/FeedbackMode";
 import ChangeRequests from "./feedback/ChangeRequests";
 import useChangeRequests from "./feedback/useChangeRequests";
 import AgentBox from "./agent/AgentBox";
+import HelpBot from "./help/HelpBot";
+import { COMMENTS, sentNotice } from "./help/api";
 
 const TABS = [
   ["tenderBid", Gavel, "Tender to Bid"],
@@ -191,16 +193,6 @@ export function BetaBar({ user }) {
   );
 }
 
-/** Where "Send a comment" sends: /api/comments (kept, and emailed through Resend). */
-const COMMENTS = {
-  raise: async (body) => {
-    const res = await fetch("/api/comments", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `The comment could not be sent (${res.status}).`);
-    return data.item;
-  },
-};
-
 const MODULE_TAB = { rtc: "rtc", bess: "bessTender", seci: "seciRtc", cfd: "cfd", cfdOwnSolar: "cfdOwnSolar", fdrex: "fdrex", peak: "peak", dmrc: "dmrc" };
 
 export default function App({ user = null, initialScenario = null }) {
@@ -244,7 +236,7 @@ export default function App({ user = null, initialScenario = null }) {
       </main>
       {/* a comment on any section, from any signed-in user: kept and emailed to the people who maintain this installation (docs/COMMENTS.md) */}
       <FeedbackMode on={feedbackOn && canView} tab={activeTab} tabLabel={tabLabel} requests={COMMENTS} team={null} onOff={() => setFeedbackOn(false)}
-        onSaved={(item) => setNotice(item.emailed ? `Comment #${item.seq} sent to the TenderOS team. Thank you.` : `Comment #${item.seq} recorded. Thank you.`)} />
+        note="Sent to the TenderOS team." onSaved={(item) => setNotice(sentNotice(item))} />
       {canView && ALL_TAB_IDS.includes(activeTab) && (
         <FieldPings tab={activeTab} tabLabel={tabLabel} team={team} focus={focus} onFocused={(msg) => { setFocus(null); setNotice(msg || ""); }} />
       )}
@@ -255,6 +247,8 @@ export default function App({ user = null, initialScenario = null }) {
           onOpen={(n) => { setInboxOpen(false); if (allowed.has(n.tab)) { setActiveTab(n.tab); setFocus({ tab: n.tab, key: n.thread_key, step: n.step, place: n.place }); } else setNotice(`You have no access to ${n.place || n.tab}.`); }} />
       )}
       {notice && <div className="alert page-alert team-notice" role="status" onClick={() => setNotice("")}>{notice}</div>}
+      {/* the help bot: ask a question, or give a comment by clicking a section, drawing a circle or writing (docs/HELP.md) */}
+      <HelpBot tab={activeTab} tabLabel={tabLabel} onPick={canView ? () => setFeedbackOn(true) : null} onNotice={setNotice} />
       <AgentBox page={tabLabel} />
     </div>
   );

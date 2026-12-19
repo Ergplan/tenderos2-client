@@ -28,6 +28,12 @@ the site over HTTPS. Update later with `sudo bash /opt/tenderos/deploy/update.sh
 Any user can click a section of any page and send a comment; it is emailed to the maintainers, who
 then change the application: `docs/COMMENTS.md`.
 
+## Help bot
+
+The button at the bottom right of every page, **Give a comment or ask a question**: a question gets
+a prebuilt answer, or one from the Claude API when none fits; a comment can be given by drawing a
+circle on the page, and its email carries a prompt for Claude Code: `docs/HELP.md`.
+
 ## The agent box
 
 Hidden unless `AGENT_BOX=1`. 
@@ -42,6 +48,8 @@ changed by the agent
 changed by the agent
 
 A line added by the agent.
+changed by the agent
+changed by the agent
 changed by the agent
 changed by the agent
 changed by the agent

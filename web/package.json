@@ -13,6 +13,7 @@
     "echarts": "^6.1.0",
     "energy-flow-chart": "file:vendor/energy-flow-chart",
     "exceljs": "^4.4.0",
+    "html-to-image": "^1.11.13",
     "jose": "^6.2.12",
     "jszip": "^3.10.2",
     "lucide-react": "^0.468.0",

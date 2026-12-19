@@ -12,9 +12,9 @@ import { MessageSquarePlus, Send, X } from "lucide-react";
 import { boxInfo } from "../team/fields";
 import "./feedback.css";
 
-const TARGETS = "section.rtc-section, section.story-hero, nav.bid-steps, section.optimize-bar, .whatif-group, .chapter-group, .whatif-verdict, .whatif-seeded, .team-setup .rtc-section";
+export const TARGETS = "section.rtc-section, section.story-hero, nav.bid-steps, section.optimize-bar, .whatif-group, .chapter-group, .whatif-verdict, .whatif-seeded, .team-setup .rtc-section";
 // the element-level targets, innermost first: a box (its field wrapper), a stat, a step chip, a cell, a button, a link, a choice
-const ELEMENTS = ".rtc-field, .rtc-stat, .bid-step, td, th, button, a[href], [role=radio], [role=tab], summary";
+export const ELEMENTS = ".rtc-field, .rtc-stat, .bid-step, td, th, button, a[href], [role=radio], [role=tab], summary";
 const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 const text = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
 
@@ -62,7 +62,8 @@ export function sectionInfo(el, tab, tabLabel) {
   return { tab, tabLabel, step, stepLabel, sectionIndex: index, sectionTitle: title, sectionKey: `${tab}:${step || "page"}:${slug(index ? `${index} ${title}` : title)}`, boxes };
 }
 
-function Composer({ info, anchor, onSend, onClose, busy, err, teams, myTeam }) {
+/** The note a comment is written in. image: a picture of the place (a data URL) shown above the words; note: the line beside Send. */
+export function Composer({ info, anchor, onSend, onClose, busy, err, teams, myTeam, image = "", note = "" }) {
   const [comment, setComment] = useState("");
   const [forTeam, setForTeam] = useState(myTeam || Object.keys(teams || {})[0] || "");
   const ref = useRef(null);
@@ -89,18 +90,19 @@ function Composer({ info, anchor, onSend, onClose, busy, err, teams, myTeam }) {
         </div>
         <button type="button" className="rtc-icon-btn" onClick={onClose} title="Close"><X size={14} /></button>
       </header>
+      {image && <img className="fb-shot" src={image} alt="The part of the page you circled" data-testid="fb-shot" />}
       <textarea rows={4} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="What should change here? Say what you see, what you expect and why." data-testid="fb-text"
         onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && comment.trim()) onSend(comment.trim(), forTeam); }} />
-      <label className="fb-for">
+      {Object.keys(teams || {}).length > 0 && <label className="fb-for">
         <span>Department that needs this change</span>
         <select value={forTeam} onChange={(e) => setForTeam(e.target.value)} data-testid="fb-for-team" data-no-ping>
           {Object.entries(teams || {}).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
-      </label>
+      </label>}
       {info.boxes.length > 0 && <small className="fb-boxes">In this section: {info.boxes.slice(0, 8).join(" · ")}{info.boxes.length > 8 ? " · …" : ""}</small>}
       {err && <p className="seci-flag">{err}</p>}
       <footer>
-        <small>Saved as a change request; the super admin approves and exports it for jouleWise.</small>
+        <small>{note || "Saved as a change request; the super admin approves and exports it for jouleWise."}</small>
         <button type="button" className="primary" disabled={busy || !comment.trim()} onClick={() => onSend(comment.trim(), forTeam)} data-testid="fb-send"><Send size={12} /> Send</button>
       </footer>
     </div>
@@ -111,7 +113,7 @@ function Composer({ info, anchor, onSend, onClose, busy, err, teams, myTeam }) {
  * on: feedback switched on; tab / tabLabel: the open tab; requests: useChangeRequests (raise);
  * onOff: switch it off; onSaved(item): a request was raised.
  */
-export default function FeedbackMode({ on, tab, tabLabel, requests, team, onOff, onSaved }) {
+export default function FeedbackMode({ on, tab, tabLabel, requests, team, onOff, onSaved, note = "" }) {
   const [hover, setHover] = useState(null); // { el: DOMRect of the element under the mouse, sec: its section's }
   const [open, setOpen] = useState(null); // { info, anchor }
   const [busy, setBusy] = useState(false);
@@ -120,8 +122,8 @@ export default function FeedbackMode({ on, tab, tabLabel, requests, team, onOff,
   useEffect(() => { if (!on) { setHover(null); close(); } }, [on, close]);
   useEffect(() => {
     if (!on) return undefined;
-    const target = (e) => (e.target.closest?.(".fb-pop, .fb-banner, aside.sidebar") ? null : e.target.closest?.(TARGETS));
-    const inner = (e) => (e.target.closest?.(".fb-pop, .fb-banner, aside.sidebar") ? null : e.target.closest?.(ELEMENTS));
+    const target = (e) => (e.target.closest?.(".fb-pop, .fb-banner, aside.sidebar, .help-bot") ? null : e.target.closest?.(TARGETS));
+    const inner = (e) => (e.target.closest?.(".fb-pop, .fb-banner, aside.sidebar, .help-bot") ? null : e.target.closest?.(ELEMENTS));
     const move = (e) => {
       if (open) return;
       const el = target(e);
@@ -129,7 +131,7 @@ export default function FeedbackMode({ on, tab, tabLabel, requests, team, onOff,
       setHover(el ? { sec: el.getBoundingClientRect(), el: item && el.contains(item) ? item.getBoundingClientRect() : null } : null);
     };
     const click = (e) => {
-      if (e.target.closest?.(".fb-pop, .fb-banner, aside.sidebar")) return;
+      if (e.target.closest?.(".fb-pop, .fb-banner, aside.sidebar, .help-bot")) return;
       const el = target(e);
       e.preventDefault();
       e.stopPropagation();
@@ -167,7 +169,7 @@ export default function FeedbackMode({ on, tab, tabLabel, requests, team, onOff,
       </div>
       {hover && !open && <div className="fb-outline fb-outline-section" style={{ left: hover.sec.left - 4, top: hover.sec.top - 4, width: hover.sec.width + 8, height: hover.sec.height + 8 }} />}
       {hover?.el && !open && <div className="fb-outline fb-outline-el" style={{ left: hover.el.left - 3, top: hover.el.top - 3, width: hover.el.width + 6, height: hover.el.height + 6 }} />}
-      {open && <Composer info={open.info} anchor={open.anchor} onSend={send} onClose={close} busy={busy} err={err} teams={team?.teams} myTeam={team?.me?.team} />}
+      {open && <Composer info={open.info} anchor={open.anchor} onSend={send} onClose={close} busy={busy} err={err} teams={team?.teams} myTeam={team?.me?.team} note={note} />}
     </>,
     document.body,
   );
