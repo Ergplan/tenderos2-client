@@ -23,7 +23,7 @@ export const FAQ = [
     tabs: [],
     q: ["Is there a video tutorial?", "where is the video tutorial", "show me a video of how to use the help button", "tutorial video for questions and comments", "how do I learn to use TenderOS", "is there a demo recording I can watch", "training video"],
     k: ["tutorial", "video", "recording", "watch", "walkthrough", "walk-through", "training", "learn", "play"],
-    a: "Yes. In the left sidebar, under Help, open Video tutorial. It plays a short recording, with a spoken commentary and captions, of asking a question and of giving a comment by drawing a circle, by clicking a section and by writing.",
+    a: "Yes. In the left sidebar, under Help, open Video tutorial. It plays a short recording, with a spoken commentary and captions, of asking a question, of Do it for me filling the inputs and sizing a plant, of the key assumptions in one place, and of giving a comment by drawing a circle or by writing.",
   },
   // ---- signing in, account, licence -------------------------------------------------------
   {

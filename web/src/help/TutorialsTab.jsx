@@ -8,15 +8,15 @@ import "./help.css";
 export const TUTORIALS = [
   {
     id: "help-bot",
-    title: "Asking a question and giving a comment",
-    length: "about 2 minutes, with a spoken commentary and captions",
+    title: "The help button: ask, do it for me, comment",
+    length: "about 3 minutes, with a spoken commentary and captions",
     src: "/tutorials/help-bot-tutorial.mp4",
     covers: [
-      "The button at the bottom right of every page",
-      "Asking: a suggested question, your own question, an answer by Claude, a question sent on to the TenderOS team",
-      "Commenting by drawing a circle on the page",
-      "Commenting by clicking a section",
-      "Commenting by just writing in the panel",
+      "The button at the bottom right of every page, and the panel's three sides",
+      "Asking: a ready answer, “did this answer your question?”, choosing what you mean, an answer by Claude, a question sent on to the TenderOS team",
+      "Do it for me: the assistant fills the empty inputs with benchmarks and sizes the plant, step by step",
+      "Your key assumptions in one place",
+      "Commenting by drawing a circle on the page, by clicking a section, or by just writing",
     ],
   },
 ];

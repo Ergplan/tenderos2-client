@@ -176,9 +176,12 @@ the attachments Resend gets.
 ## Video tutorial
 
 The left sidebar has a **Video tutorial** tab under *Help* (`web/src/help/TutorialsTab.jsx`), open
-to every signed-in user. It plays `web/public/tutorials/help-bot-tutorial.mp4` (about two and a
-half minutes, a spoken commentary and captions on screen): asking questions (a suggested one, a
-typed one, one answered by Claude, one sent on to the team) and giving a comment in each of the
-three ways. The file is served only to signed-in users. It was recorded on a test installation; the
+to every signed-in user. It plays `web/public/tutorials/help-bot-tutorial.mp4` (about three
+minutes, a spoken commentary and captions on screen): asking questions (a ready answer and "did
+this answer", choosing what is meant, an answer by Claude, a question sent on to the team); *Do it
+for me* filling the empty inputs with benchmarks and sizing the DMRC plant; the key assumptions in
+one place; and a comment given by drawing a circle and by writing. The wait while the optimiser
+runs is shown twelve times faster, and says so. The file is served only to signed-in users. It was recorded on a test installation, where the
+model's part was played by a scripted stand-in (the sizing and its figures are real); the
 commentary is a synthetic voice (OpenAI text to speech). To add a recording, put the file in `web/public/tutorials` and add
 an entry to `TUTORIALS` in that component.
