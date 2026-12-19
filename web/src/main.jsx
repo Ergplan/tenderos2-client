@@ -4,7 +4,7 @@
 // signs out. The legacy FDRE tabs (yield assessment, EYA report, custom dispatch and the
 // rest) are not part of this application.
 import React, { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowLeftRight, BatteryCharging, Clock3, FileStack, FlaskConical, FolderOpen, Gavel, Inbox as InboxIcon, KeyRound, Newspaper, Lock, LogOut, Radar, Scale, Sun, SunMoon, MoonStar, UserRound, UserCog, Users, ClipboardList, MessageSquarePlus, TrainFront } from "lucide-react";
+import { Activity, ArrowLeftRight, BatteryCharging, Clock3, FileStack, FlaskConical, FolderOpen, Gavel, Inbox as InboxIcon, KeyRound, Newspaper, Lock, LogOut, Radar, Scale, Sun, SunMoon, MoonStar, UserRound, UserCog, Users, ClipboardList, MessageSquarePlus, TrainFront, CirclePlay } from "lucide-react";
 import { flushActivity, startActivityTracker, trackEvent } from "./activity";
 import "./styles.css";
 import "./chartTheme";
@@ -34,6 +34,7 @@ import ChangeRequests from "./feedback/ChangeRequests";
 import useChangeRequests from "./feedback/useChangeRequests";
 import AgentBox from "./agent/AgentBox";
 import HelpBot from "./help/HelpBot";
+import TutorialsTab from "./help/TutorialsTab";
 import { COMMENTS, sentNotice } from "./help/api";
 
 const TABS = [
@@ -107,6 +108,14 @@ function Sidebar({ activeTab, setActiveTab, user, allowed, team, onInbox, feedba
         <nav className="side-nav">
           <button type="button" className={feedbackOn ? "fb-nav-on" : ""} onClick={onFeedback} data-testid="nav-feedback" aria-pressed={feedbackOn}>
             <MessageSquarePlus size={15} /><span className="nav-label">{feedbackOn ? "Comments on: click a section" : "Send a comment"}<small>click any section and say what to change</small></span>
+          </button>
+        </nav>
+      </div>
+      <div className="side-section">
+        <h3>Help</h3>
+        <nav className="side-nav">
+          <button type="button" className={activeTab === "tutorials" ? "active" : ""} onClick={() => setActiveTab("tutorials")} data-testid="nav-tutorials">
+            <CirclePlay size={15} /><span className="nav-label">Video tutorial</span>
           </button>
         </nav>
       </div>
@@ -201,13 +210,13 @@ export default function App({ user = null, initialScenario = null }) {
   const [activeTab, setActiveTab] = useState(() => MODULE_TAB[initialScenario?.scenario?.module] || firstAllowed);
   useEffect(() => { startActivityTracker(); }, []);
   useEffect(() => { if (allowed.has(activeTab)) trackEvent("tab", { tab: activeTab }); }, [activeTab, allowed]);
-  const canView = activeTab === "teamSetup" || activeTab === "changeRequests" || allowed.has(activeTab);
+  const canView = activeTab === "teamSetup" || activeTab === "changeRequests" || activeTab === "tutorials" || allowed.has(activeTab);
   // team mode: pings on every input box, the Messages drawer and Team setup
   const team = useTeamModeState(ALL_TAB_IDS.includes(activeTab) ? activeTab : null);
   const [inboxOpen, setInboxOpen] = useState(false);
   const [focus, setFocus] = useState(null);
   const [notice, setNotice] = useState("");
-  const tabLabel = TABS.find((t) => t[0] === activeTab)?.[2] || (activeTab === "teamSetup" ? "Team setup" : activeTab === "changeRequests" ? "Change requests" : "");
+  const tabLabel = TABS.find((t) => t[0] === activeTab)?.[2] || (activeTab === "teamSetup" ? "Team setup" : activeTab === "changeRequests" ? "Change requests" : activeTab === "tutorials" ? "Video tutorial" : "");
   // feedback on any section: the change requests, and whether feedback mode is on
   const requests = useChangeRequests(Boolean(team?.me));
   const [feedbackOn, setFeedbackOn] = useState(false);
@@ -232,6 +241,7 @@ export default function App({ user = null, initialScenario = null }) {
         {canView && activeTab === "newTenders" && <NewTendersTab />}
         {canView && activeTab === "recentTenders" && <RecentTendersTab />}
         {activeTab === "teamSetup" && <TeamSetup team={team} />}
+        {activeTab === "tutorials" && <TutorialsTab />}
         {activeTab === "changeRequests" && <ChangeRequests team={team} requests={requests} onFeedback={() => setFeedbackOn(true)} />}
       </main>
       {/* a comment on any section, from any signed-in user: kept and emailed to the people who maintain this installation (docs/COMMENTS.md) */}

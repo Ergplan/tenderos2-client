@@ -47,3 +47,10 @@ body:has(.agent-fab) .help-bot { bottom: 66px; }
 @media print { .help-bot, .draw-layer { display: none; } }
 /* the line that confirms a comment sits above the help button, not on it */
 body:has(.help-bot) .team-notice { bottom: 74px; }
+
+/* the Video tutorial tab (src/help/TutorialsTab.jsx) */
+.tut-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr); gap: 20px; align-items: start; margin-top: 14px; }
+.tut-video { width: 100%; aspect-ratio: 16 / 10; background: #000; border: 1px solid var(--line-2, #333); }
+.tut-covers { font-size: 13px; line-height: 1.5; color: var(--ink, #f4f4f1); }
+.tut-covers ol { margin: 8px 0 0; padding-left: 18px; color: var(--muted, #86867f); display: grid; gap: 6px; }
+@media (max-width: 900px) { .tut-body { grid-template-columns: 1fr; } }

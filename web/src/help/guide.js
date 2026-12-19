@@ -118,4 +118,5 @@ Administrators see every tab and every workspace.
 - Equity IRR: return on equity after debt. Project IRR: return before debt. DSCR: cash available over debt service in a year.
 - EMD: earnest money deposit. PBG: performance bank guarantee. LoA: Letter of Award. SCSD: scheduled start of supply. RfS: the tender document.
 
+Video tutorial: in the left sidebar under Help, the Video tutorial tab plays a short recording of asking a question and giving a comment with the help button.
 `;
