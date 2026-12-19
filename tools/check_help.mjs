@@ -87,13 +87,15 @@ class HttpError extends Error { constructor(status, message) { super(message); t
 class APIError extends Error { constructor(status, message) { super(message); this.status = status; } }
 const Anthropic = Object.assign(function Anthropic() {}, { APIError });
 const logged = [];
+const rated = [];
 let claudeToday = 0;
 const query = async (sql, params) => {
   if (/count\(\*\)/.test(sql)) return { rows: [{ n: claudeToday }] };
-  if (/INSERT INTO help_questions/.test(sql)) { logged.push(params); return { rows: [] }; }
+  if (/INSERT INTO help_questions/.test(sql)) { logged.push(params); return { rows: [{ id: `row-${logged.length}` }] }; }
+  if (/UPDATE help_questions SET helpful/.test(sql)) { rated.push(params); return { rows: [] }; }
   return { rows: [] };
 };
-const help = load("web/lib/help.js", ["helpSystem", "askClaude", "answerQuestion", "HELP_MODEL"], { Anthropic, query, HttpError, getSecret: async () => "", FAQ, APP_GUIDE, buildIndex, findAnswer });
+const help = load("web/lib/help.js", ["helpSystem", "askClaude", "answerQuestion", "rateAnswer", "HELP_MODEL"], { Anthropic, query, HttpError, getSecret: async () => "", FAQ, APP_GUIDE, buildIndex, findAnswer, rank });
 delete process.env.HELP_MODEL;
 delete process.env.HELP_DAILY_LIMIT;
 delete process.env.HELP_ANTHROPIC_API_KEY;
@@ -116,7 +118,7 @@ assert.equal(logged.at(-1)[5], FAQ[0].id);
 
 // no prebuilt answer: the model is asked, with the cached system text, the tab and the earlier turns
 out = await help.answerQuestion(user, { question: OUTSIDE, tab: "dmrc", tabLabel: "DMRC Bid", history: [{ who: "bot", text: "dropped: a conversation starts with the user" }, { who: "you", text: "earlier question" }, { who: "bot", text: "earlier answer" }] }, { client: stub(said("Open the DMRC Bid tab.")) });
-assert.deepEqual(out, { source: "claude", answer: "Open the DMRC Bid tab.", related: [] });
+assert.deepEqual(out, { id: `row-${logged.length}`, source: "claude", answer: "Open the DMRC Bid tab.", faqId: "", related: [], options: [] });
 const req = calls.at(-1);
 assert.equal(req.model, "claude-opus-5-5");
 assert.deepEqual(req.output_config, { effort: "low" });
@@ -129,6 +131,32 @@ process.env.HELP_MODEL = "another-model";
 await help.answerQuestion(user, { question: OUTSIDE }, { client: stub(said("x")) });
 assert.equal(calls.at(-1).model, "another-model");
 delete process.env.HELP_MODEL;
+
+// ---- the conversation
+// several entries are near and none leads: they are offered as a choice, and the model is not asked
+const unsure = cases.filter((c) => c.id).map((c) => c.ask).find((ask) => !findAnswer(index, ask) && rank(index, ask)[0]?.score >= 0.35);
+assert.ok(unsure, "a reworded question that no entry clearly leads");
+let n = calls.length;
+out = await help.answerQuestion(user, { question: unsure }, { client: stub(said("never")) });
+assert.equal(out.source, "choose");
+assert.ok(out.options.length >= 1 && out.options.length <= 3 && out.options.every((o) => FAQ.some((f) => f.id === o.id && f.q[0] === o.q)));
+assert.equal(calls.length, n, "a choice costs no call to the model");
+assert.equal(logged.at(-1)[4], "choose");
+// the user picks one: that entry's answer
+out = await help.answerQuestion(user, { question: out.options[0].q, faqId: out.options[0].id }, { client: stub(said("never")) });
+assert.equal(out.source, "faq");
+assert.equal(out.answer, FAQ.find((f) => f.id === out.faqId).a);
+assert.equal(calls.length, n);
+// "none of these", or "no" to a prebuilt answer: the model is asked, the prebuilt set is passed over
+out = await help.answerQuestion(user, { question: FAQ[0].q[0], skipFaq: true }, { client: stub(said("Another way to put it.")) });
+assert.equal(out.source, "claude");
+assert.equal(calls.length, n + 1);
+assert.ok(help.helpSystem().includes("ask one short question to find out which"), "the model may ask back");
+// whether an answer helped is kept with the question, for the user who asked it only
+await help.rateAnswer(user, { id: "0f8fad5b-d9cb-469f-a165-70867728950e", helpful: false });
+assert.deepEqual(rated.at(-1), ["0f8fad5b-d9cb-469f-a165-70867728950e", "u1", false]);
+await assert.rejects(help.rateAnswer(user, { id: "x", helpful: true }), /Say which answer/);
+await assert.rejects(help.rateAnswer(user, { id: "0f8fad5b-d9cb-469f-a165-70867728950e" }), /Say which answer/);
 
 // the model has no answer, declines, or fails: the user is offered to send the question on
 for (const reply of [said("NO_ANSWER"), said("", { stop_reason: "refusal", content: [] }), new APIError(529, "overloaded")]) {
@@ -188,5 +216,44 @@ const res = await comments.sendViaResend({ ...mail, replyTo: row.by_email }, asy
 assert.deepEqual(res, { sent: true, error: "" });
 assert.deepEqual(sent.attachments, mail.attachments);
 assert.equal(sent.reply_to, "asha@client.example");
+
+// ---- the key assumptions of the open bid, in one place
+const { keyAssumptions, assumptionsText, BID_STORAGE } = await import("../web/src/help/assumptions.js");
+const { defaultDmrcBidState } = await import("../web/src/dmrc/bidState.js");
+const { dmrcTerms } = await import("../web/src/dmrc/bidTerms.js");
+const { fillBenchmarks, defaultBidState } = await import("../web/src/bid/model.js");
+assert.deepEqual(Object.keys(BID_STORAGE).sort(), ["dmrc", "fdrex", "peak", "seciRtc", "tenderBid"]);
+for (const [tab, file, key] of [["tenderBid", "bid/BidTab.jsx", "fdre.bid.v4"], ["seciRtc", "seci/SeciTab.jsx", "tenderos.seci.v1"], ["fdrex", "fdrex/FdrexBidTab.jsx", "tenderos.fdrex.bid.v2"], ["peak", "peak/PeakBidTab.jsx", "tenderos.peak.bid.v1"], ["dmrc", "dmrc/DmrcBidTab.jsx", "tenderos.dmrc.bid.v1"]]) {
+  assert.equal(BID_STORAGE[tab], key);
+  assert.ok(read(`web/src/${file}`).includes(`STORAGE_KEY = "${key}"`), `${tab} keeps its bid under ${key}`);
+}
+assert.equal(keyAssumptions(null), null);
+assert.equal(keyAssumptions({ something: "else" }), null);
+// an empty bid: everything asked for is listed as not entered
+const empty = keyAssumptions(defaultBidState(), "tenderBid");
+assert.deepEqual(empty.groups.map((g) => g.title), ["What is built", "Solar", "Biomass", "Battery storage", "Financing", "Project costs"]);
+assert.ok(empty.missing > 10 && !empty.sized);
+assert.deepEqual(empty.groups[1].rows[0], { label: "CUF (AC)", value: "not entered", missing: true });
+// a DMRC bid with the benchmarks filled and a sizing: values with units, benchmarks marked, the tab's choices, the result
+const dm = defaultDmrcBidState();
+const filled = { ...fillBenchmarks(dm, dmrcTerms(dm.dmrc)), dmrc: { ...dm.dmrc, excess: "firstRight", split: true, splitShare: 0.6 } };
+filled.src.solar.cuf = 0.2345;
+filled.filled = { ...filled.filled, "solar.cuf": false };
+filled.lp = { sizes: { solarMw: 412.4, bessMw: 150, bessMwh: 742 }, tariff: 6.1134 };
+filled.quoteTariff = 6.2;
+const got = keyAssumptions(filled, "dmrc");
+const rowOf = (title, label) => got.groups.find((g) => g.title === title)?.rows.find((r) => r.label === label);
+assert.equal(got.missing, 0, JSON.stringify(got.groups.flatMap((g) => g.rows.filter((r) => r.missing))));
+assert.ok(got.sized);
+assert.deepEqual(rowOf("Solar", "CUF (AC)"), { label: "CUF (AC)", value: "23.45 %" });
+assert.equal(rowOf("Solar", "Capex per MWac").note, "benchmark");
+assert.match(rowOf("Financing", "Target equity IRR").value, /^\d+(\.\d+)? %$/);
+assert.equal(rowOf("DMRC choices", "Energy DMRC does not take").value, "DMRC's first right at 60% of the tariff");
+assert.equal(rowOf("DMRC choices", "Locations").value, "two, 60 % at the first");
+assert.deepEqual(got.groups.at(-1), { title: "Last sizing", rows: [{ label: "Solar", value: "412.4 MW" }, { label: "Battery", value: "150 MW / 742 MWh" }, { label: "Sizing tariff", value: "₹6.113/kWh" }, { label: "Tariff you will quote", value: "₹6.2/kWh" }] });
+assert.ok(assumptionsText(got).includes("Solar\n- CUF (AC): 23.45 %") && assumptionsText(got).includes("(benchmark)"));
+// the prebuilt entry the panel answers with those figures
+assert.ok(FAQ.some((f) => f.id === "key-assumptions") && read("web/src/help/HelpBot.jsx").includes('ASSUMPTIONS_ID = "key-assumptions"'));
+assert.equal(findAnswer(index, "show all my key assumptions in one place")?.entry.id, "key-assumptions");
 
 console.log(`help bot checks passed: ${FAQ.length} prebuilt answers; ${right} of ${worded.length} reworded questions found, ${wrong.length} wrong, ${missed.length} left to the model; ${outside.length} outside questions unanswered`);

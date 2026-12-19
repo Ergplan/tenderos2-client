@@ -25,6 +25,39 @@ panel with two sides.
 4. Every question is kept in `help_questions` with where its answer came from (`faq`, `claude` or
    `none`), the entry and its score, the model and the tokens it used.
 
+### It is a conversation
+
+- **Which one do you mean?** When several prebuilt answers are near the question and none clearly
+  leads, the bot offers up to three of them as buttons, with *None of these*. Picking one gives
+  that answer; *None of these* sends the question to the model. No model call is made to ask.
+- **Did this answer your question?** Every answer carries *Yes* and *No*. The reply is kept with
+  the question (`help_questions.helpful`). On *No* to a prebuilt answer the model is asked, with
+  the conversation so far; on *No* to the model's answer the bot asks what the user is trying to do
+  and sees on screen, and offers to send the question to the TenderOS team.
+- **The model may ask back.** It is told to ask one short question when a question could mean two
+  things, and to explain another way when an answer did not help. The last ten turns go with each
+  question.
+
+### Key assumptions in one place
+
+*Show my key assumptions* (a button on the bid tabs, or typed in any words) lists the bid of the
+open tab in the panel: what is built, each source's operation and cost inputs, the financing, the
+project costs, the tab's own choices (DMRC) and the last sizing with its tariff. Benchmark values
+are marked, and inputs not entered yet are shown as such, with a count. It reads the bid the tab
+keeps in this browser (`web/src/help/assumptions.js`), on Tender to Bid, SECI RTC tender, FDRE-X
+Bid, Peak Solar Bid and DMRC Bid; no figure of the bid is sent to the server or to the model.
+
+### What the prebuilt answers cover
+
+117 entries: the tabs and their steps, the optimiser, the Excel model, bid forms, scenarios, team
+features, the DMRC choices, administration; how the financial model is made (how it is built, how
+the tariff is solved, revenue, project cost, operating cost, debt, tax and depreciation,
+degradation and augmentation, the contract term, working capital, the sizing method); and how the
+user is assured of the results (the formula workbook that equals the screen, the optimiser's
+proven lower bound, the tender's page citations, the conditions checked, the 15-minute re-check,
+the automated checks, the model's limits, how to verify a result yourself, what to do when a
+number looks wrong).
+
 Without a key only the prebuilt answers are given. Each user gets a number of model answers a day
 (`HELP_DAILY_LIMIT`, default 30); prebuilt answers are not counted.
 

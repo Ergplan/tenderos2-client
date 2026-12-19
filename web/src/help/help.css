@@ -54,3 +54,18 @@ body:has(.help-bot) .team-notice { bottom: 74px; }
 .tut-covers { font-size: 13px; line-height: 1.5; color: var(--ink, #f4f4f1); }
 .tut-covers ol { margin: 8px 0 0; padding-left: 18px; color: var(--muted, #86867f); display: grid; gap: 6px; }
 @media (max-width: 900px) { .tut-body { grid-template-columns: 1fr; } }
+
+/* the conversation: a choice of entries, "did this answer", the key assumptions */
+.help-options button { border-color: var(--signal, #d4ff3f); }
+.help-chips .help-none, .help-chips .help-chip-own { border-style: dashed; }
+.help-chips .help-chip-own { border-color: var(--signal, #d4ff3f); font-weight: 600; }
+.help-rate { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--muted, #86867f); }
+.help-rate button { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-2, #333); background: none; color: var(--ink, #f4f4f1); font: 600 11px/1.2 var(--font-sans); cursor: pointer; }
+.help-rate button:hover { border-color: var(--signal, #d4ff3f); }
+.help-assume { max-width: 100%; }
+.help-assume table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11.5px; }
+.help-assume th { text-align: left; padding: 4px 0; font: 600 10px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #86867f); border-bottom: 1px solid var(--line-2, #333); }
+.help-assume td { padding: 3px 0; border-bottom: 1px solid var(--line, #242424); vertical-align: top; }
+.help-assume td:last-child { text-align: right; padding-left: 10px; font-variant-numeric: tabular-nums; }
+.help-assume tr.miss td:last-child { color: #ff8a5e; }
+.help-assume em { color: var(--muted, #86867f); font-style: normal; font-size: 10px; }
