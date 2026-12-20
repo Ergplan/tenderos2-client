@@ -105,7 +105,7 @@ How it works:
 | `open_tab`, `open_step` | opens a workspace tab of the sidebar, or a step of the open tab |
 | `set_box` | puts a value in a box or chooses an option, as if typed |
 | `press` | presses a button or a choice |
-| `wait` | waits up to 90 seconds, or until a text appears or leaves (the optimiser's "Solving") |
+| `wait` | waits up to 90 seconds: until the application has finished working (its spinner has gone), or until a text appears or leaves |
 | `read_section` | reads a section's whole text: notes, tables, results |
 | `ask_user` | asks the user a question in the panel, with buttons or a typed answer |
 
@@ -176,7 +176,15 @@ the attachments Resend gets.
 ## Video tutorial
 
 The left sidebar has a **Video tutorial** tab under *Help* (`web/src/help/TutorialsTab.jsx`), open
-to every signed-in user. It plays `web/public/tutorials/help-bot-tutorial.mp4` (about three
+to every signed-in user, with two recordings.
+
+**From tender to bid** (`web/public/tutorials/tender-to-bid-tutorial.mp4`, about three minutes):
+the sidebar and the steps, the tender and its conditions, Bid inputs with the step at a glance,
+Design and Finance inputs with benchmarks and a typed value, the optimiser and its result, the
+financial model and its Excel workbook, the bid forms, and saving. Nothing in it is scripted: the
+sizing and every figure are the application's own, on the DMRC tender.
+
+**The help button** plays `web/public/tutorials/help-bot-tutorial.mp4` (about three
 minutes, a spoken commentary and captions on screen): asking questions (a ready answer and "did
 this answer", choosing what is meant, an answer by Claude, a question sent on to the team); *Do it
 for me* filling the empty inputs with benchmarks and sizing the DMRC plant; the key assumptions in

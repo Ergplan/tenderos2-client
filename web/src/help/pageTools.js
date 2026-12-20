@@ -83,6 +83,7 @@ export function observe({ tab = "", tabLabel = "" } = {}) {
     steps: stepsOf().map((s) => ({ name: s.name, ...(s.note ? { note: s.note } : {}), ...(s.open ? { open: true } : {}), ...(s.done ? { done: true } : {}) })),
     heading: clip(root.querySelector("h1")?.textContent, 100) || undefined,
     sections: sections.filter((s) => s.boxes || s.choices || s.buttons || s.figures).slice(0, 30),
+    ...(working() ? { working: true } : {}),
     ...(alerts.length ? { messages: alerts } : {}),
     ...(cut ? { cut: `${cut} more items not listed; read_section shows a section in full` } : {}),
   };
@@ -145,17 +146,26 @@ export async function press({ label, section = "" }, ctx = {}) {
   return { ok: `Pressed “${item.name}”.` };
 }
 
-/** Wait, at most 90 seconds, or until a text is on the page (until) or gone from it (untilGone). */
+/** Whether the application is working: a spinner shows in the main area (the optimiser, a download, a reading). */
+export const working = () => [...main().querySelectorAll(".spin")].some(visible);
+
+/**
+ * Wait, at most 90 seconds: until a text is on the page (until), or gone from it (untilGone), or,
+ * with neither, until the application has finished working (it returns at once when it is not).
+ */
 export async function waitFor({ seconds = 5, until = "", untilGone = "" } = {}, ctx = {}) {
+  const began = Date.now();
   const end = Date.now() + Math.min(90, Math.max(1, Number(seconds) || 5)) * 1000;
   const has = (t) => main().innerText.toLowerCase().includes(String(t).toLowerCase());
   while (Date.now() < end) {
     if (ctx.stopped?.()) return { error: "Stopped by the user." };
     if (until && has(until)) return { ok: `“${until}” is on the page.` };
     if (untilGone && !has(untilGone)) return { ok: `“${untilGone}” is no longer on the page.` };
+    // a moment first: the spinner shows a little after the button is pressed
+    if (!until && !untilGone && Date.now() - began > 1500 && !working()) return { ok: "The application has finished working." };
     await settle(500);
   }
-  return { ok: until ? `Waited; “${until}” is not on the page yet.` : untilGone ? `Waited; “${untilGone}” is still on the page.` : "Waited." };
+  return { ok: until ? `Waited; “${until}” is not on the page yet.` : untilGone ? `Waited; “${untilGone}” is still on the page.` : "Waited; the application is still working. Wait again." };
 }
 
 /** The text of a section, as on screen. */

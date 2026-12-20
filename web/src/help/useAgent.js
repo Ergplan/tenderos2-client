@@ -23,7 +23,7 @@ export function describe(name, input = {}) {
   if (name === "open_step") return `Opening the step ${input.name}`;
   if (name === "set_box") return `Setting “${input.label}” to ${input.value}`;
   if (name === "press") return `Pressing “${input.label}”`;
-  if (name === "wait") return input.until ? `Waiting for “${input.until}”` : input.until_gone ? `Waiting for “${input.until_gone}” to finish` : `Waiting ${input.seconds || 5} s`;
+  if (name === "wait") return input.until ? `Waiting for “${input.until}”` : input.until_gone ? `Waiting for “${input.until_gone}” to finish` : "Waiting for the application to finish";
   if (name === "read_section") return `Reading “${input.title}”`;
   if (name === "ask_user") return "Asking you";
   return name;

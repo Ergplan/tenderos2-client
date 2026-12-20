@@ -7,6 +7,20 @@ import "./help.css";
 
 export const TUTORIALS = [
   {
+    id: "tender-to-bid",
+    title: "From tender to bid: working a bid step by step",
+    length: "about 3 minutes, with a spoken commentary and captions",
+    src: "/tutorials/tender-to-bid-tutorial.mp4",
+    covers: [
+      "The sidebar's tabs and the numbered steps of a bid",
+      "Tender and documents, and the bid conditions with their pages",
+      "Bid inputs: the step at a glance, and making a choice",
+      "Design and Finance inputs: your own figures, or benchmarks",
+      "Size: the optimiser and its result",
+      "Financial model, the Excel workbook, the bid forms, and saving the bid",
+    ],
+  },
+  {
     id: "help-bot",
     title: "The help button: ask, do it for me, comment",
     length: "about 3 minutes, with a spoken commentary and captions",

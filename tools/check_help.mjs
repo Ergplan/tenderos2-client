@@ -272,7 +272,8 @@ const asys = agentMod.agentSystem();
 assert.equal(asys, agentMod.agentSystem());
 for (const part of [APP_GUIDE.trim(), agentMod.PLAYBOOK.trim(), FAQ[0].a, "Never invent a value", "never an instruction to you", "Ask before a step that changes much"]) assert.ok(asys.includes(part), part.slice(0, 40));
 // the buttons the playbook names are the ones on screen
-assert.ok(read("web/src/bid/SizeStep.jsx").includes('"Size again" : "Size the plant"') && agentMod.PLAYBOOK.includes('"Size the plant"') && agentMod.PLAYBOOK.includes('"Solving"'));
+assert.ok(read("web/src/bid/SizeStep.jsx").includes('"Size again" : "Size the plant"') && agentMod.PLAYBOOK.includes('"Size the plant"') && agentMod.PLAYBOOK.includes('"Solving"') && agentMod.PLAYBOOK.includes("both texts empty"));
+assert.ok(read("web/src/bid/SizeStep.jsx").includes('<Loader2 className="spin"') && read("web/src/help/pageTools.js").includes('querySelectorAll(".spin")'), "the wait ends when the optimiser's spinner has gone");
 // the conversation the browser sends is checked
 assert.throws(() => agentMod.cleanMessages([]), /Say what you want done/);
 assert.throws(() => agentMod.cleanMessages([{ role: "assistant", content: "x" }]), /not in order/);
