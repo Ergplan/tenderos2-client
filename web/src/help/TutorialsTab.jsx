@@ -21,6 +21,20 @@ export const TUTORIALS = [
     ],
   },
   {
+    id: "fdrex-arena",
+    title: "FDRE-X bid and the Arena",
+    length: "about 4 minutes, with a spoken commentary and captions",
+    src: "/tutorials/fdrex-arena-tutorial.mp4",
+    covers: [
+      "The FDRE-X Bid tab's ten steps: the tender, the conditions, Bid inputs, Design and Finance inputs",
+      "Size: the optimiser sizing solar, wind and battery, and its result",
+      "The Arena: the four questions, the sites, the scenarios and the tariff bands",
+      "The race: riders, callouts and the commentary",
+      "The results: each band and site, a plan in words, opening it in the bid, the Excel download",
+      "Bid forms",
+    ],
+  },
+  {
     id: "help-bot",
     title: "The help button: ask, do it for me, comment",
     length: "about 3 minutes, with a spoken commentary and captions",

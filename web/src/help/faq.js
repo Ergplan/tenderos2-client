@@ -23,7 +23,7 @@ export const FAQ = [
     tabs: [],
     q: ["Is there a video tutorial?", "where is the video tutorial", "show me a video of how to use the help button", "tutorial video for questions and comments", "how do I learn to use TenderOS", "is there a demo recording I can watch", "training video"],
     k: ["tutorial", "video", "recording", "watch", "walkthrough", "walk-through", "training", "learn", "play"],
-    a: "Yes. In the left sidebar, under Help, open Video tutorial. It plays two short recordings with a spoken commentary and captions: From tender to bid, which works a bid step by step from the tender to the bid forms; and The help button, a recording of asking a question, of Do it for me filling the inputs and sizing a plant, of the key assumptions in one place, and of giving a comment by drawing a circle or by writing.",
+    a: "Yes. In the left sidebar, under Help, open Video tutorial. It plays three short recordings with a spoken commentary and captions: From tender to bid, which works a bid step by step from the tender to the bid forms; FDRE-X bid and the Arena, which works the FDRE-X bid and then races many bids at once in the Arena; and The help button, a recording of asking a question, of Do it for me filling the inputs and sizing a plant, of the key assumptions in one place, and of giving a comment by drawing a circle or by writing.",
   },
   // ---- signing in, account, licence -------------------------------------------------------
   {

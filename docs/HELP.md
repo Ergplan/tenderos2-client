@@ -176,13 +176,20 @@ the attachments Resend gets.
 ## Video tutorial
 
 The left sidebar has a **Video tutorial** tab under *Help* (`web/src/help/TutorialsTab.jsx`), open
-to every signed-in user, with two recordings.
+to every signed-in user, with three recordings.
 
 **From tender to bid** (`web/public/tutorials/tender-to-bid-tutorial.mp4`, about three minutes):
 the sidebar and the steps, the tender and its conditions, Bid inputs with the step at a glance,
 Design and Finance inputs with benchmarks and a typed value, the optimiser and its result, the
 financial model and its Excel workbook, the bid forms, and saving. Nothing in it is scripted: the
 sizing and every figure are the application's own, on the DMRC tender.
+
+**FDRE-X bid and the Arena** (`web/public/tutorials/fdrex-arena-tutorial.mp4`, about four
+minutes): the FDRE-X Bid tab's steps up to a sizing, then the Arena: its four questions, the sites,
+scenarios and bands, a race of twelve riders, the results by band and site, a plan in words and the
+Excel download; then the bid forms. Nothing is scripted: the sizing and the race are real, on the
+tab's benchmarks. The sizing is shown ten times faster and the race sixty times faster, and each
+stretch says so.
 
 **The help button** plays `web/public/tutorials/help-bot-tutorial.mp4` (about three
 minutes, a spoken commentary and captions on screen): asking questions (a ready answer and "did
