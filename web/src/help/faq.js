@@ -530,8 +530,8 @@ export const FAQ = [
     id: "dmrc-locations",
     tabs: ["dmrc"],
     q: ["Can I bid with two locations?", "one or two locations", "split the plant between two sites", "second location CUF", "40 to 60 percent share", "The project is on one location or two", "plant on two different sites for Delhi Metro", "Capacity at the first location", "second location's connection", "share between two substations"],
-    k: ["second site", "connection cost", "3.4.1", "two plants", "40%"],
-    a: "DMRC Bid › Bid inputs › 3.4.1 Locations › The project is on: one location or two. With two you enter the capacity at the first location (40% to 60%), the solar CUF at the second location and the second location's connection cost; the table shows the solar and battery at each once sized. The two locations are dispatched as one plant, with the solar and the battery split in the same shares.",
+    k: ["second site", "connection cost", "3.5", "two plants", "40%"],
+    a: "DMRC Bid › Bid inputs › 3.5 Locations › The project is on: one location or two. With two you enter the capacity at the first location (40% to 60%), the solar CUF at the second location and the second location's connection cost; the table shows the solar and battery at each once sized. The two locations are dispatched as one plant, with the solar and the battery split in the same shares.",
   },
   {
     id: "dmrc-load-cases",
@@ -558,8 +558,8 @@ export const FAQ = [
     id: "dmrc-loa-date",
     tabs: ["dmrc"],
     q: ["Why is there a warning about the start of supply?", "letter of award date", "supply starts after 30.06.2028", "0.85 per kWh cut", "dates of the dmrc bid", "Letter of Award (assumed)", "warning about a late start", "SCSD 15 months after the award", "PBG and PPA deadlines", "tariff reduction for a late start"],
-    k: ["LoA", "timeline", "milestones", "deadline", "3.5", "ISTS date"],
-    a: "DMRC Bid › Bid inputs › 3.5 Dates: enter the Letter of Award date you expect and every later date follows from it (PBG, PPA, connectivity, approvals, and the start of supply 15 months after it). If the Letter of Award is after 30.03.2027 the start of supply falls after 30.06.2028 and the tab warns you: a start after that date can cost ₹0.85/kWh of tariff for the whole term.",
+    k: ["LoA", "timeline", "milestones", "deadline", "3.6", "ISTS date"],
+    a: "DMRC Bid › Bid inputs › 3.6 Dates: enter the Letter of Award date you expect and every later date follows from it (PBG, PPA, connectivity, approvals, and the start of supply 15 months after it). If the Letter of Award is after 30.03.2027 the start of supply falls after 30.06.2028 and the tab warns you: a start after that date can cost ₹0.85/kWh of tariff for the whole term.",
   },
   {
     id: "dmrc-tariff-boq",

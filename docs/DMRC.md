@@ -33,7 +33,14 @@ contracted MW.
    steps, the 25 formats of Section 9 with their pages, and 12 points to raise with DMRC.
 2. **Bid conditions** (`ConditionsStep.jsx`, `terms.js`): 113 conditions in 9 groups, each quoted
    word for word with its clause and a link to its page.
-3. **Bid inputs** (`BidInputs.jsx`, `bidTerms.js`): the choices the sizing and the model work to:
+3. **Bid inputs** (`BidInputs.jsx`, `bidTerms.js`). The step opens with **the step at a glance**:
+   one card a section, in order, with its icon, whether it is a choice of the bidder's or a figure
+   to read, and what is chosen now; a card opens its section. Below, the sections run in four
+   parts: **A What the tender buys** (3 What you bid); **B Plan the energy** (3.1 the load in the
+   solar hours, 3.2 the battery's hours, with the day hour by hour behind a fold, 3.3 the
+   shortfall, 3.4 the energy DMRC does not take); **C Where and when** (3.5 locations, 3.6 dates);
+   **D Guarantees and money** (3.7 the bank guarantees' commission, 3.8 the money at stake).
+   These are the choices the sizing and the model work to:
    - which figure of Annexure F's ranges the solar-hour load follows (lower, middle or upper);
    - the solar-hour energy the revenue is planned on (250 MU, or the 200 MU DMRC guarantees);
    - how the battery's 685 MWh is placed (four shapes);

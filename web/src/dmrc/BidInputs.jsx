@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { BatteryCharging, CalendarDays, ChevronRight, IndianRupee, Landmark, MapPin, Store, Sun, Target, TriangleAlert } from "lucide-react";
 import { Field, Section, Stat, nf, pf } from "../rtc/ui";
 import { blendedSolarCuf } from "../bid/model";
 import { Choice } from "../seci/BidStep";
@@ -11,6 +12,34 @@ const fmtDate = (iso) => (iso ? iso.split("-").reverse().join(".") : "–");
 const cr = (rs) => (rs == null ? "–" : `₹${nf(rs / 1e7, 2)} cr`);
 const hh = (h) => `${String(h).padStart(2, "0")}:00`;
 const yesNo = { yes: { label: "Yes", detail: "" }, no: { label: "No", detail: "" } };
+
+/** A section's title with its icon. */
+const T = ({ icon: Icon, children }) => <span className="dmrc-title"><Icon size={15} aria-hidden="true" />{children}</span>;
+
+/** A heading between groups of sections: the part of the step, and what is done in it. */
+function Part({ letter, title, note }) {
+  return <div className="dmrc-part" data-testid={`dmrc-part-${letter}`}><span>{letter}</span><strong>{title}</strong><em>{note}</em></div>;
+}
+
+/**
+ * The step at a glance, at its top: every section in order with its icon, whether it is a choice of
+ * the bidder's or a figure to read, and what is chosen now. A card opens its section.
+ */
+function StepMap({ items }) {
+  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  return (
+    <nav className="dmrc-map" aria-label="This step at a glance" data-testid="dmrc-map" data-no-ping>
+      {items.map(({ id, index, icon: Icon, title, now, choice }) => (
+        <button key={id} type="button" className={choice ? "choice" : "read"} onClick={() => go(id)} data-testid={`dmrc-map-${id}`}>
+          <span className="dmrc-map-top"><Icon size={15} aria-hidden="true" /><i>{index}</i><b>{choice ? "Your choice" : "To read"}</b></span>
+          <strong>{title}</strong>
+          <small>{now}</small>
+          <ChevronRight size={13} className="dmrc-map-go" aria-hidden="true" />
+        </button>
+      ))}
+    </nav>
+  );
+}
 
 function YesNo({ value, onChange, yes, no, testid }) {
   return <Choice options={{ yes: { ...yesNo.yes, detail: yes }, no: { ...yesNo.no, detail: no } }} value={value ? "yes" : "no"} onChange={(v) => onChange(v === "yes")} testid={testid} />;
@@ -58,7 +87,10 @@ function LoadDay({ settings }) {
 }
 
 /**
- * Step 3 of the DMRC Bid tab: what the tender buys and the choices that shape the sizing and the
+ * Step 3 of the DMRC Bid tab, in four parts with the step at a glance on top (StepMap): A what the
+ * tender buys; B the energy plan (the solar-hour load, the battery's hours, the shortfall, the
+ * surplus); C where and when (locations, dates); D guarantees and money. In words:
+ * what the tender buys and the choices that shape the sizing and the
  * model: which figure of Annexure F's ranges the solar-hour load follows, the solar-hour energy the
  * revenue is planned on, how the battery's 685 MWh a day is placed, the shortfall plan, the sale of
  * what DMRC does not take, the dates from the Letter of Award, and the money at stake. Every choice
@@ -78,7 +110,21 @@ export default function BidInputs({ state, setState, terms }) {
   const loadHref = `${PACK.folder}RfS.pdf#page=${LOAD_PAGE}`;
   return (
     <>
-      <Section index="3" title="What you bid" note="One fixed tariff in ₹/kWh for 25 years; the lowest tariff of the e-reverse auction wins the whole contract">
+      <StepMap items={[
+        { id: "dmrc-s-what", index: "3", icon: Target, title: "What you bid", now: `${TENDER.aeoMu} MU a year, one tariff for 25 years` },
+        { id: "dmrc-s-load", index: "3.1", icon: Sun, title: "Load in the solar hours", now: `${LOAD_CASES[fx.loadCase].label} · ${OFFTAKES[fx.offtake].label}`, choice: true },
+        { id: "dmrc-s-battery", index: "3.2", icon: BatteryCharging, title: "The battery's hours", now: NIGHT_PLANS[fx.nightPlan].label, choice: true },
+        { id: "dmrc-s-shortfall", index: "3.3", icon: TriangleAlert, title: "Shortfall", now: `${SHORTFALL_MODES[fx.shortfall].label} · ${fx.gstOnPenalty ? "with GST" : "without GST"}`, choice: true },
+        { id: "dmrc-s-surplus", index: "3.4", icon: Store, title: "Energy DMRC does not take", now: EXCESS[fx.excess].label, choice: true },
+        { id: "dmrc-s-locations", index: "3.5", icon: MapPin, title: "Locations", now: fx.split ? `Two, ${Math.round(fx.splitShare * 100)}% at the first` : "One location", choice: true },
+        { id: "dmrc-s-dates", index: "3.6", icon: CalendarDays, title: "Dates", now: fx.loaDate ? `Letter of Award ${fmtDate(fx.loaDate)}` : "Letter of Award not entered", choice: true },
+        { id: "dmrc-s-bg", index: "3.7", icon: Landmark, title: "Bank guarantees' commission", now: fx.bgCommission ? `Carried, ${nf(fx.bgRatePct, 2)}% a year` : "Not carried", choice: true },
+        { id: "dmrc-s-money", index: "3.8", icon: IndianRupee, title: "Money at stake", now: `EMD ${cr(money.emdRs)} · PBG ${cr(money.pbgRs)}` },
+      ]} />
+
+      <Part letter="A" title="What the tender buys" note="Fixed by the RfS: read it first" />
+      <div id="dmrc-s-what" className="dmrc-anchor">
+      <Section index="3" title={<T icon={Target}>What you bid</T>} note="One fixed tariff in ₹/kWh for 25 years; the lowest tariff of the e-reverse auction wins the whole contract">
         <div className="rtc-grid rtc-grid-4" data-testid="dmrc-what">
           <Stat label="Energy to DMRC" value={`${TENDER.aeoMu} MU a year`} detail={<>250 MU in the solar hours, 250 MU through the battery <Cite id="aeo" compact /></>} />
           <Stat label="You guarantee" value={`${TENDER.aggMu} MU a year`} detail={<>225 MU solar hours + 250 MU non-solar; short of it, 1.5 × tariff <Cite id="agg" compact /></>} />
@@ -90,8 +136,11 @@ export default function BidInputs({ state, setState, terms }) {
           {" "}<Cite id="quantum" compact /> <Cite id="atDelivery" compact /> <Cite id="winner" compact /> <Cite id="fixed25" compact />
         </p>
       </Section>
+      </div>
 
-      <Section index="3.1" title="DMRC's load in the solar hours" note={`Annexure F gives each hour's load as a range; the model takes the solar hours as ${hh(SOLAR_HOURS.start)} to ${hh(SOLAR_HOURS.end)}`}>
+      <Part letter="B" title="Plan the energy" note="Four choices that set what the plant is sized for and what it earns" />
+      <div id="dmrc-s-load" className="dmrc-anchor">
+      <Section index="3.1" title={<T icon={Sun}>DMRC's load in the solar hours</T>} note={`Annexure F gives each hour's load as a range; the model takes the solar hours as ${hh(SOLAR_HOURS.start)} to ${hh(SOLAR_HOURS.end)}`}>
         <div className="rtc-field" data-testid="dmrc-loadcase-field">
           <div className="rtc-field-top"><span>Which figure of each range the load follows</span></div>
           <Choice options={LOAD_CASES} value={fx.loadCase} onChange={(v) => setFx({ loadCase: v })} testid="dmrc-loadcase" />
@@ -106,17 +155,24 @@ export default function BidInputs({ state, setState, terms }) {
           {" "}<a className="seci-link" href={loadHref} target="_blank" rel="noreferrer">Annexure F, p. {LOAD_PAGE}</a> <Cite id="solarLoad" compact /> <Cite id="loadLower" compact /> <Cite id="offtakeLimit" compact />
         </p>
       </Section>
+      </div>
 
-      <Section index="3.2" title="The battery's hours" note="685 MWh a day after 17:00, in one discharge; DMRC names the hours day by day">
+      <div id="dmrc-s-battery" className="dmrc-anchor">
+      <Section index="3.2" title={<T icon={BatteryCharging}>The battery's hours</T>} note="685 MWh a day after 17:00, in one discharge; DMRC names the hours day by day">
         <Choice options={NIGHT_PLANS} value={fx.nightPlan} onChange={(v) => setFx({ nightPlan: v })} testid="dmrc-nightplan" />
         <p className="rtc-note">
           {nf(load.nightMwh / 1000, 1)} MU a year. The battery charges from the project's solar only, and the RfS asks for it to be full by 17:00; the sizing charges it whenever the solar allows and checks the energy, not the hour.
           {" "}<Cite id="bessDaily" compact /> <Cite id="bessProportion" compact /> <Cite id="charged17" compact /> <Cite id="chargeSolarHours" compact /> <Cite id="dailyHours" compact /> <Cite id="bessLosses" compact />
         </p>
-        <LoadDay settings={fx} />
+        <details className="dmrc-more" data-testid="dmrc-load-more">
+          <summary>See a day hour by hour: the load the plant is sized for, by month</summary>
+          <LoadDay settings={fx} />
+        </details>
       </Section>
+      </div>
 
-      <Section index="3.3" title="Shortfall in the non-solar hours" note="The developer guarantees the whole 250 MU; what falls short costs 1.5 × the tariff">
+      <div id="dmrc-s-shortfall" className="dmrc-anchor">
+      <Section index="3.3" title={<T icon={TriangleAlert}>Shortfall in the non-solar hours</T>} note="The developer guarantees the whole 250 MU; what falls short costs 1.5 × the tariff">
         <Choice options={SHORTFALL_MODES} value={fx.shortfall} onChange={(v) => setFx({ shortfall: v })} testid="dmrc-shortfall" />
         <div className="rtc-field" data-testid="dmrc-gst">
           <div className="rtc-field-top"><span>GST on the penalty</span></div>
@@ -130,8 +186,10 @@ export default function BidInputs({ state, setState, terms }) {
           {" "}<Cite id="shortfall" compact /> <Cite id="shortfallRate" compact /> <Cite id="separate" compact /> <Cite id="outages" compact /> <Cite id="grid" compact />
         </p>
       </Section>
+      </div>
 
-      <Section index="3.4" title="Energy DMRC does not take" note="What the load and the battery leave over, within the 150 MW of connectivity; DMRC has the first right to it at 60% of the tariff">
+      <div id="dmrc-s-surplus" className="dmrc-anchor">
+      <Section index="3.4" title={<T icon={Store}>Energy DMRC does not take</T>} note="What the load and the battery leave over, within the 150 MW of connectivity; DMRC has the first right to it at 60% of the tariff">
         <div className="rtc-field" data-testid="dmrc-excess-field">
           <div className="rtc-field-top"><span>What happens to the surplus</span></div>
           <Choice options={EXCESS} value={fx.excess} onChange={(v) => setFx({ excess: v })} testid="dmrc-excess" />
@@ -157,8 +215,11 @@ export default function BidInputs({ state, setState, terms }) {
           {" "}<Cite id="excess" compact /> <Cite id="allRe" compact /> <Cite id="istsAfterCod" compact />
         </p>
       </Section>
+      </div>
 
-      <Section index="3.4.1" title="Locations" note="Anywhere in India, on one location or two; with two, each holds 40% to 60% of the solar and battery capacity">
+      <Part letter="C" title="Where and when" note="The sites and the dates the bid counts from" />
+      <div id="dmrc-s-locations" className="dmrc-anchor">
+      <Section index="3.5" title={<T icon={MapPin}>Locations</T>} note="Anywhere in India, on one location or two; with two, each holds 40% to 60% of the solar and battery capacity">
         <div className="rtc-field" data-testid="dmrc-split">
           <div className="rtc-field-top"><span>The project is on</span></div>
           <Choice value={fx.split ? "two" : "one"} onChange={(v) => setFx({ split: v === "two" })} testid="dmrc-split-choice"
@@ -200,8 +261,10 @@ export default function BidInputs({ state, setState, terms }) {
           <Cite id="locations" compact /> <Cite id="locationShare" compact /> <Cite id="voltage" compact /> <Cite id="colocated" compact /> <Cite id="locationChange" compact />
         </p>
       </Section>
+      </div>
 
-      <Section index="3.5" title="Dates" note="Every date counts from the Letter of Award; supply starts 15 months after it">
+      <div id="dmrc-s-dates" className="dmrc-anchor">
+      <Section index="3.6" title={<T icon={CalendarDays}>Dates</T>} note="Every date counts from the Letter of Award; supply starts 15 months after it">
         <div className="rtc-grid rtc-grid-4">
           <label className="rtc-field">
             <div className="rtc-field-top"><span>Letter of Award (assumed)</span></div>
@@ -226,21 +289,11 @@ export default function BidInputs({ state, setState, terms }) {
           {" "}<Cite id="milestonePenalty" compact /> <Cite id="delayPenalty" compact /> <Cite id="delayBeyond" compact /> <Cite id="tariffCut" compact /> <Cite id="substationDate" compact /> <Cite id="term" compact />
         </p>
       </Section>
+      </div>
 
-      <Section index="3.6" title="Money at stake" note={tariff ? `Fixed by the RfS, but for the Contract Bank Guarantee and the delay penalty, here at ₹${nf(tariff, 2)}/kWh` : "Fixed by the RfS; the Contract Bank Guarantee and the delay penalty follow the tariff: size the plant to see them"}>
-        <div className="rtc-grid rtc-grid-4" data-testid="dmrc-money">
-          <Stat label="EMD, with the bid" value={cr(money.emdRs)} detail={<Cite id="emd" compact />} />
-          <Stat label="PBG, before the PPA" value={cr(money.pbgRs)} detail={<Cite id="pbg" compact />} />
-          <Stat label="Contract Bank Guarantee" value={cr(money.cbgRs)} detail={<>450 MU × the tariff, for the 25 years <Cite id="cbgAmount" compact /></>} />
-          <Stat label="Each day supply starts late" value={cr(money.delayPerDayRs)} detail={<>with GST; × 1.50 more beyond 30.06.2028 <Cite id="delayPenalty" compact /></>} />
-          <Stat label="Net worth to show" value={cr(money.netWorthRs)} detail={<Cite id="netWorth" compact />} />
-          <Stat label="Liquidity: one of" value="₹137.33 cr turnover" detail={<>or ₹27.47 cr PBDIT, or a ₹34.33 cr line of credit <Cite id="turnover" compact /></>} />
-          <Stat label="Experience" value="20 MWp solar or 20 MWh BESS" detail={<>one project in the last 7 years <Cite id="technicalBess" compact /></>} />
-          <Stat label="Tender fee with GST" value={`₹${nf(money.tenderFeeRs, 0)}`} detail={<Cite id="tenderFee" compact />} />
-        </div>
-      </Section>
-
-      <Section index="3.7" title="Bank guarantees' commission" note="The EMD, the PBG and the Contract Bank Guarantee, when they are bank guarantees the project pays for">
+      <Part letter="D" title="Guarantees and money" note="What the guarantees cost the project, and the sums the RfS fixes" />
+      <div id="dmrc-s-bg" className="dmrc-anchor">
+      <Section index="3.7" title={<T icon={Landmark}>Bank guarantees' commission</T>} note="The EMD, the PBG and the Contract Bank Guarantee, when they are bank guarantees the project pays for">
         <div className="rtc-grid rtc-grid-2">
           <div className="rtc-field" data-testid="dmrc-bg">
             <div className="rtc-field-top"><span>Carry the commission in the project</span></div>
@@ -263,6 +316,22 @@ export default function BidInputs({ state, setState, terms }) {
         )}
         <p className="rtc-note"><Cite id="emdValidity" compact /> <Cite id="pbg" compact /> <Cite id="cbg" compact /> <Cite id="cbgAmount" compact /> <Cite id="cbgValidity" compact /></p>
       </Section>
+      </div>
+
+      <div id="dmrc-s-money" className="dmrc-anchor">
+      <Section index="3.8" title={<T icon={IndianRupee}>Money at stake</T>} note={tariff ? `Fixed by the RfS, but for the Contract Bank Guarantee and the delay penalty, here at ₹${nf(tariff, 2)}/kWh` : "Fixed by the RfS; the Contract Bank Guarantee and the delay penalty follow the tariff: size the plant to see them"}>
+        <div className="rtc-grid rtc-grid-4" data-testid="dmrc-money">
+          <Stat label="EMD, with the bid" value={cr(money.emdRs)} detail={<Cite id="emd" compact />} />
+          <Stat label="PBG, before the PPA" value={cr(money.pbgRs)} detail={<Cite id="pbg" compact />} />
+          <Stat label="Contract Bank Guarantee" value={cr(money.cbgRs)} detail={<>450 MU × the tariff, for the 25 years <Cite id="cbgAmount" compact /></>} />
+          <Stat label="Each day supply starts late" value={cr(money.delayPerDayRs)} detail={<>with GST; × 1.50 more beyond 30.06.2028 <Cite id="delayPenalty" compact /></>} />
+          <Stat label="Net worth to show" value={cr(money.netWorthRs)} detail={<Cite id="netWorth" compact />} />
+          <Stat label="Liquidity: one of" value="₹137.33 cr turnover" detail={<>or ₹27.47 cr PBDIT, or a ₹34.33 cr line of credit <Cite id="turnover" compact /></>} />
+          <Stat label="Experience" value="20 MWp solar or 20 MWh BESS" detail={<>one project in the last 7 years <Cite id="technicalBess" compact /></>} />
+          <Stat label="Tender fee with GST" value={`₹${nf(money.tenderFeeRs, 0)}`} detail={<Cite id="tenderFee" compact />} />
+        </div>
+      </Section>
+      </div>
     </>
   );
 }

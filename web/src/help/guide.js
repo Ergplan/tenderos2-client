@@ -96,8 +96,8 @@ Any signed-in user can comment on any part of any page. Press Send a comment in 
 - 3.2 The battery's hours: the 685 MWh a day after 17:00 in one of four shapes (150 MW × 4 h then 85 MW × 1 h; the same with the 85 MW hour first; 130 MW × 4 h + 82.5 MW × 2 h; spread over 17:00–24:00 by the load).
 - 3.3 Shortfall: Pay the penalty on what falls short (1.5 × the tariff) or Supply the battery's hours in full. GST on the penalty: Yes counts it at 1.77 × the tariff, No at 1.5 ×.
 - 3.4 What happens to the surplus: Sold on the exchange; DMRC's first right at 60% of the tariff (each hour earns the lower of that and the exchange's price); All to DMRC at 60% of the tariff; Not sold.
-- 3.4.1 Locations: one or two; with two, the share at the first (40% to 60%), the second's solar CUF and connection cost. They run as one plant.
-- 3.5 Dates: the Letter of Award date assumed; every later date follows. After 30.03.2027 the start of supply falls after 30.06.2028 and the tab warns that this can cost ₹0.85/kWh of tariff for the whole term.
+- 3.5 Locations: one or two; with two, the share at the first (40% to 60%), the second's solar CUF and connection cost. They run as one plant.
+- 3.6 Dates: the Letter of Award date assumed; every later date follows. After 30.03.2027 the start of supply falls after 30.06.2028 and the tab warns that this can cost ₹0.85/kWh of tariff for the whole term.
 - 3.7 Bank guarantees' commission: Yes carries it at the rate entered: the EMD's and PBG's in the project cost, the Contract Bank Guarantee's every year.
 The tariff to quote is entered under Bid forms › Your particulars and goes only in the BOQ on the tender portal; the BOQ and the PPA are separate documents, not in the tab.
 

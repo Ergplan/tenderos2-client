@@ -183,4 +183,13 @@ near(m.delayPerDayRs, (450e6 / 365) * 5 * 1.25 * 1.18, 1, "a day's guaranteed of
 assert.equal(m.tenderFeeRs, 23600);
 assert.equal(moneyAtStake(null).cbgRs, null);
 
+// ---- the Bid inputs step: the sections in order, each with its card in the step at a glance
+const stepSrc = readFileSync(new URL("../web/src/dmrc/BidInputs.jsx", import.meta.url), "utf8");
+const order = [...stepSrc.matchAll(/<Section index="([\d.]+)" title=\{<T icon=\{(\w+)\}>([^<]+)<\/T>\}/g)].map((m) => `${m[1]} ${m[3]}`);
+assert.deepEqual(order, ["3 What you bid", "3.1 DMRC's load in the solar hours", "3.2 The battery's hours", "3.3 Shortfall in the non-solar hours", "3.4 Energy DMRC does not take", "3.5 Locations", "3.6 Dates", "3.7 Bank guarantees' commission", "3.8 Money at stake"]);
+const cards = [...stepSrc.matchAll(/\{ id: "(dmrc-s-\w+)", index: "([\d.]+)"/g)].map((m) => `${m[2]} ${m[1]}`);
+assert.deepEqual(cards.map((c) => c.split(" ")[0]), order.map((o) => o.split(" ")[0]), "one card a section, in the sections' order");
+for (const c of cards) assert.ok(stepSrc.includes(`<div id="${c.split(" ")[1]}" className="dmrc-anchor">`), `the card ${c} opens a section that is there`);
+assert.deepEqual([...stepSrc.matchAll(/<Part letter="(\w)" title="([^"]+)"/g)].map((m) => `${m[1]} ${m[2]}`), ["A What the tender buys", "B Plan the energy", "C Where and when", "D Guarantees and money"]);
+
 console.log("ok: DMRC terms, demand, state, sizing request, dates, money, the surplus, GST, guarantee commission and two locations");
