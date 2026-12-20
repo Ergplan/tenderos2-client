@@ -12,6 +12,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { query } from "./db";
 import { HttpError } from "./httpError";
 import { getSecret } from "./secrets";
+import { TAB_CATALOG } from "./tabs";
 import { FAQ } from "../src/help/faq";
 import { APP_GUIDE } from "../src/help/guide";
 import { buildIndex, findAnswer, rank } from "../src/help/match";
@@ -23,6 +24,16 @@ const NO_ANSWER = "NO_ANSWER";
 const CHOOSE_TEXT = "I am not sure which of these you mean. Pick one, or choose “None of these” and I will look further.";
 const CHOOSE_FROM = 0.35; // an entry is offered as a choice from this score
 const NONE_TEXT = "I do not have an answer to that. Send it to the TenderOS team with the button below and they will reply.";
+
+/** The tabs of a user's licence, by name (every tab when the user carries no list). */
+export const tabNames = (user) => TAB_CATALOG.filter((t) => !Array.isArray(user?.allowedTabs) || user.allowedTabs.includes(t.id)).map((t) => t.label);
+/** What is added to a prebuilt answer about a tab the user's licence does not open. */
+export function licenceNote(user, entry) {
+  const tabs = entry?.tabs || [];
+  if (!tabs.length || !Array.isArray(user?.allowedTabs) || tabs.some((id) => user.allowedTabs.includes(id))) return "";
+  const names = TAB_CATALOG.filter((t) => tabs.includes(t.id)).map((t) => t.label).join(", ");
+  return `\n\nNote: ${names} is not among the tabs of your licence, so it shows locked in the sidebar. Your administrator can add it.`;
+}
 
 let index = null;
 const faqIndex = () => (index ||= buildIndex(FAQ));
@@ -50,7 +61,7 @@ async function helpKey() {
 }
 
 /** The model's answer: { answer, model, usage } or { answer: "" } when it has none. Throws on a failed call. */
-export async function askClaude(client, { question, tabLabel = "", history = [] }) {
+export async function askClaude(client, { question, tabLabel = "", history = [], tabs = [] }) {
   const earlier = history.filter((m) => m.text).map((m) => ({ role: m.who === "you" ? "user" : "assistant", content: str(m.text, 1500) }));
   while (earlier.length && earlier[0].role !== "user") earlier.shift();
   const message = await client.messages.create({
@@ -58,7 +69,7 @@ export async function askClaude(client, { question, tabLabel = "", history = [] 
     max_tokens: 4000,
     output_config: { effort: "low" },
     system: [{ type: "text", text: helpSystem(), cache_control: { type: "ephemeral" } }],
-    messages: [...earlier, { role: "user", content: `${tabLabel ? `(I am on the ${tabLabel} tab.)\n` : ""}${question}` }],
+    messages: [...earlier, { role: "user", content: `${tabLabel ? `(I am on the ${tabLabel} tab.)\n` : ""}${tabs.length && tabs.length < TAB_CATALOG.length ? `(My licence opens these tabs only: ${tabs.join(", ")}. Do not send me to another tab; say it is not in my licence.)\n` : ""}${question}` }],
   });
   const text = message.stop_reason === "refusal" ? "" : message.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
   const answer = !text || text.includes(NO_ANSWER) ? "" : text;
@@ -83,11 +94,11 @@ export async function answerQuestion(user, body, { client = null } = {}) {
   const hit = picked || body.skipFaq ? null : findAnswer(faqIndex(), question, { tab });
   const near = picked || hit || body.skipFaq ? [] : rank(faqIndex(), question, { tab }).filter((r) => r.score >= CHOOSE_FROM).slice(0, 3);
   if (picked) {
-    Object.assign(out, { source: "faq", answer: picked.a, faqId: picked.id, score: 1 });
+    Object.assign(out, { source: "faq", answer: picked.a + licenceNote(user, picked), faqId: picked.id, score: 1 });
   } else if (near.length) {
     Object.assign(out, { source: "choose", answer: CHOOSE_TEXT, score: near[0].score, options: near.map((r) => ({ id: r.entry.id, q: r.entry.q[0] })) });
   } else if (hit) {
-    Object.assign(out, { source: "faq", answer: hit.entry.a, faqId: hit.entry.id, score: hit.score, related: hit.related.map((f) => ({ id: f.id, q: f.q[0] })) });
+    Object.assign(out, { source: "faq", answer: hit.entry.a + licenceNote(user, hit.entry), faqId: hit.entry.id, score: hit.score, related: hit.related.map((f) => ({ id: f.id, q: f.q[0] })) });
   } else {
     const key = client ? "given" : await helpKey();
     if (!key) out.error = "no key";
@@ -97,7 +108,7 @@ export async function answerQuestion(user, body, { client = null } = {}) {
       else {
         try {
           const api = client || new Anthropic({ apiKey: key, ...(process.env.ANTHROPIC_BASE_URL ? { baseURL: process.env.ANTHROPIC_BASE_URL } : {}) });
-          const got = await askClaude(api, { question, tabLabel, history });
+          const got = await askClaude(api, { question, tabLabel, history, tabs: tabNames(user) });
           out.model = got.model || HELP_MODEL();
           out.usage = got.usage;
           if (got.answer) Object.assign(out, { source: "claude", answer: got.answer });

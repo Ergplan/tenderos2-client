@@ -173,6 +173,19 @@ cached system text, the model, the effort, the earlier turns) and what becomes o
 refusal, a failed call, the day's limit and a missing key; the Claude Code prompt, the picture and
 the attachments Resend gets.
 
+## For an account with a licence for some tabs
+
+Every signed-in account has the help button, the sidebar's *Send a comment* and the *Video
+tutorial* tab; none of them is one of the tabs a licence lists. They keep to the licence:
+
+- the Video tutorial tab shows the recordings made on a tab the account can open, and the general
+  ones (`tutorialsFor` in `web/src/help/tutorials.js`), and says how many more there are;
+- a prebuilt answer about a tab outside the licence ends with a note that the tab is not in the
+  licence and that the administrator can add it; the model is told the licence's tabs with every
+  question;
+- *Do it for me* sees and opens only the tabs the sidebar offers, and is told the licence's tabs
+  with the task.
+
 ## Video tutorial
 
 The left sidebar has a **Video tutorial** tab under *Help* (`web/src/help/TutorialsTab.jsx`), open

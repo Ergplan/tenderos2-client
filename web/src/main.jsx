@@ -241,7 +241,7 @@ export default function App({ user = null, initialScenario = null }) {
         {canView && activeTab === "newTenders" && <NewTendersTab />}
         {canView && activeTab === "recentTenders" && <RecentTendersTab />}
         {activeTab === "teamSetup" && <TeamSetup team={team} />}
-        {activeTab === "tutorials" && <TutorialsTab />}
+        {activeTab === "tutorials" && <TutorialsTab allowed={allowed} />}
         {activeTab === "changeRequests" && <ChangeRequests team={team} requests={requests} onFeedback={() => setFeedbackOn(true)} />}
       </main>
       {/* a comment on any section, from any signed-in user: kept and emailed to the people who maintain this installation (docs/COMMENTS.md) */}

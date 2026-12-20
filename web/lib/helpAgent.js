@@ -12,6 +12,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { query } from "./db";
 import { HttpError } from "./httpError";
 import { getSecret } from "./secrets";
+import { TAB_CATALOG } from "./tabs";
 import { FAQ } from "../src/help/faq";
 import { APP_GUIDE } from "../src/help/guide";
 
@@ -100,6 +101,19 @@ export function cleanMessages(messages) {
   return out;
 }
 
+/**
+ * The task with the tabs of the user's licence stated after it, the same at every step (so the
+ * cached conversation still matches): the assistant works those tabs only.
+ */
+export function withLicence(messages, user) {
+  if (!Array.isArray(user?.allowedTabs) || user.allowedTabs.length >= TAB_CATALOG.length) return messages;
+  const names = TAB_CATALOG.filter((t) => user.allowedTabs.includes(t.id)).map((t) => t.label).join(", ");
+  const note = `\n(The user's licence opens these tabs only: ${names || "none"}. Work in those; if the task needs another tab, say it is not in their licence and that their administrator can add it.)`;
+  const first = messages[0];
+  const content = typeof first.content === "string" ? first.content + note : [...first.content, { type: "text", text: note.trim() }];
+  return [{ role: "user", content }, ...messages.slice(1)];
+}
+
 /** The last user turn's last block marked as a cache point, so each step reads the earlier ones from cache. */
 function withCachePoint(messages) {
   const last = messages.at(-1);
@@ -137,7 +151,7 @@ export async function agentStep(user, body, { client = null } = {}) {
       output_config: { effort: "medium" },
       system: [{ type: "text", text: agentSystem(), cache_control: { type: "ephemeral" } }],
       tools: AGENT_TOOLS,
-      messages: withCachePoint(messages),
+      messages: withCachePoint(withLicence(messages, user)),
     });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) throw new HttpError(429, "The assistant is busy. Try again in a minute.");

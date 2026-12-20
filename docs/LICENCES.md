@@ -53,6 +53,13 @@ request. Every licence given or changed is in **Activity**.
 ## What a client sees
 
 * Its tabs; the others locked.
+* **Comments** in the sidebar (*Send a comment*), and the help button at the bottom right of every
+  page with its three sides: *Ask a question*, *Do it for me* and *Give a comment*
+  (`docs/HELP.md`, `docs/COMMENTS.md`). The answers and the assistant keep to the licence's tabs:
+  an answer about a tab outside it says the tab is not in the licence, and the assistant works
+  only the tabs the account can open.
+* **Video tutorial** in the sidebar, with the recordings made on the licence's tabs and the general
+  ones; it says how many more there are for tabs outside the licence.
 * Its company and the licence's end under its name in the sidebar, and over every screen the bar
   "Beta version for demo" with the disclaimer and the trial period: from the account's creation to
   its end, with the days left (red in the last three days). Every account sees the disclaimer;

@@ -5,7 +5,7 @@
 // prompt and the picture in a comment's email. No network and no database: both are stand-ins.
 // Run from the repository root:   node tools/check_help.mjs
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const load = (p, names, scope = {}) => {
@@ -95,7 +95,7 @@ const query = async (sql, params) => {
   if (/UPDATE help_questions SET helpful/.test(sql)) { rated.push(params); return { rows: [] }; }
   return { rows: [] };
 };
-const help = load("web/lib/help.js", ["helpSystem", "askClaude", "answerQuestion", "rateAnswer", "HELP_MODEL"], { Anthropic, query, HttpError, getSecret: async () => "", FAQ, APP_GUIDE, buildIndex, findAnswer, rank });
+const help = load("web/lib/help.js", ["helpSystem", "askClaude", "answerQuestion", "rateAnswer", "HELP_MODEL", "tabNames", "licenceNote"], { Anthropic, query, HttpError, getSecret: async () => "", FAQ, APP_GUIDE, buildIndex, findAnswer, rank, TAB_CATALOG });
 delete process.env.HELP_MODEL;
 delete process.env.HELP_DAILY_LIMIT;
 delete process.env.HELP_ANTHROPIC_API_KEY;
@@ -257,7 +257,7 @@ assert.ok(FAQ.some((f) => f.id === "key-assumptions") && read("web/src/help/Help
 assert.equal(findAnswer(index, "show all my key assumptions in one place")?.entry.id, "key-assumptions");
 
 // ---- Do it for me: the server's half (one model call a step) and what the browser may do
-const agentMod = load("web/lib/helpAgent.js", ["AGENT_TOOLS", "PLAYBOOK", "agentSystem", "cleanMessages", "agentStep", "AGENT_MODEL", "MAX_TURNS"], { Anthropic: Object.assign(function A() {}, { APIError, RateLimitError: class extends APIError {} }), query, HttpError, getSecret: async () => "", FAQ, APP_GUIDE });
+const agentMod = load("web/lib/helpAgent.js", ["AGENT_TOOLS", "PLAYBOOK", "agentSystem", "cleanMessages", "agentStep", "withLicence", "AGENT_MODEL", "MAX_TURNS"], { Anthropic: Object.assign(function A() {}, { APIError, RateLimitError: class extends APIError {} }), query, HttpError, getSecret: async () => "", FAQ, APP_GUIDE, TAB_CATALOG });
 delete process.env.HELP_AGENT_MODEL;
 delete process.env.HELP_AGENT_DAILY_LIMIT;
 assert.deepEqual(agentMod.AGENT_TOOLS.map((t) => t.name), ["look", "open_tab", "open_step", "set_box", "press", "wait", "read_section", "ask_user"]);
@@ -311,5 +311,52 @@ await assert.rejects(agentMod.agentStep(user, { messages: [{ role: "user", conte
 const { CONFIRM } = load("web/src/help/pageTools.js", ["CONFIRM"], { allBoxes: () => [], currentStep: () => "", fillBox: () => true });
 for (const b of ["Delete scenario", "Sign out", "Send", "Reset inputs", "Clear all", "Submit bid", "Remove site"]) assert.ok(CONFIRM.test(b), b);
 for (const b of ["Size the plant", "Fill up for me please", "Download Excel", "Financials", "Sender details"]) assert.ok(!CONFIRM.test(b), b);
+
+// ---- a licence that opens some tabs only: the tutorials, the answers and the assistant keep to them
+const licensed = { id: "u2", email: "client@buyer.example", allowedTabs: ["dmrc", "whatIf"] };
+const { TUTORIALS, tutorialsFor } = load("web/src/help/tutorials.js", ["TUTORIALS", "tutorialsFor"]);
+for (const t of TUTORIALS) {
+  assert.ok(Array.isArray(t.tabs) && t.tabs.every((id) => tabIds.has(id)), `${t.id}: the tabs it was made on`);
+  assert.ok(existsSync(new URL(`../web/public${t.src}`, import.meta.url)), `${t.id}: its file is there`);
+}
+assert.deepEqual(tutorialsFor(new Set(["dmrc", "whatIf"])).map((t) => t.id), ["tender-to-bid", "help-bot"]);
+assert.deepEqual(tutorialsFor(new Set(["fdrex"])).map((t) => t.id), ["fdrex-arena", "help-bot"]);
+assert.deepEqual(tutorialsFor(new Set(["rtc"])).map((t) => t.id), ["help-bot"]);
+assert.equal(tutorialsFor(null).length, TUTORIALS.length);
+assert.ok(read("web/src/main.jsx").includes("<TutorialsTab allowed={allowed} />"));
+assert.deepEqual(help.tabNames(licensed), ["DMRC Bid", "What-if analysis"]);
+assert.equal(help.tabNames(user).length, TAB_CATALOG.length);
+// a prebuilt answer about a tab outside the licence says so; one about a tab inside it, or about no tab, does not
+const fxTab = FAQ.find((f) => f.id === "tab-fdrex");
+const dmTab = FAQ.find((f) => f.id === "tab-dmrc");
+assert.match(help.licenceNote(licensed, fxTab), /FDRE-X Bid is not among the tabs of your licence/);
+assert.equal(help.licenceNote(licensed, dmTab), "");
+assert.equal(help.licenceNote(licensed, FAQ.find((f) => !f.tabs.length)), "");
+assert.equal(help.licenceNote(user, fxTab), "");
+out = await help.answerQuestion(licensed, { question: fxTab.q[0] }, { client: stub(said("never")) });
+assert.equal(out.answer, fxTab.a + help.licenceNote(licensed, fxTab));
+// the model is told the tabs of the licence
+await help.answerQuestion(licensed, { question: OUTSIDE, tabLabel: "DMRC Bid" }, { client: stub(said("x")) });
+assert.equal(calls.at(-1).messages.at(-1).content, `(I am on the DMRC Bid tab.)\n(My licence opens these tabs only: DMRC Bid, What-if analysis. Do not send me to another tab; say it is not in my licence.)\n${OUTSIDE}`);
+// the assistant too, in the same words at every step
+const task = [{ role: "user", content: "Size the plant" }];
+const told = agentMod.withLicence(task, licensed);
+assert.match(told[0].content, /^Size the plant\n\(The user's licence opens these tabs only: DMRC Bid, What-if analysis\./);
+assert.equal(task[0].content, "Size the plant");
+assert.deepEqual(agentMod.withLicence(convo, licensed)[0], told[0], "the same first turn at a later step");
+assert.equal(agentMod.withLicence(task, user), task);
+await agentMod.agentStep(licensed, { messages: task }, { client: aStub(toolReply) });
+assert.match(aCalls.at(-1).messages[0].content[0].text, /licence opens these tabs only: DMRC Bid, What-if analysis/);
+// every signed-in user has the comments, the tutorials and the help bot: none is behind the team's or the administrator's switch
+const mainSrc = read("web/src/main.jsx");
+for (const id of ["nav-feedback", "nav-tutorials"]) {
+  const at = mainSrc.indexOf(`data-testid="${id}"`);
+  const block = mainSrc.slice(mainSrc.lastIndexOf('<div className="side-section">', at), at);
+  assert.ok(at > 0 && !mainSrc.slice(mainSrc.lastIndexOf("\n", mainSrc.lastIndexOf('<div className="side-section">', at) - 2), at).includes("user?.client") && block.length > 0, `${id} shows for a client's licence`);
+}
+assert.ok(/<HelpBot tab=\{activeTab\}/.test(mainSrc) && !/user\?\.client[^\n]*<HelpBot/.test(mainSrc));
+for (const route of ["web/app/api/help/route.js", "web/app/api/help/agent/route.js", "web/app/api/comments/route.js"]) {
+  assert.ok(/POST = handler\(async \(req\) => \{\s+const user = await currentUserWithAccess\(\);\s+if \(!user\) throw new HttpError\(401/.test(read(route)), `${route}: any signed-in user`);
+}
 
 console.log(`help bot checks passed: ${FAQ.length} prebuilt answers; ${right} of ${worded.length} reworded questions found, ${wrong.length} wrong, ${missed.length} left to the model; ${outside.length} outside questions unanswered`);
