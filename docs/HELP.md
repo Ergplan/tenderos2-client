@@ -175,8 +175,12 @@ the attachments Resend gets.
 
 ## For an account with a licence for some tabs
 
-Every signed-in account has the help button, the sidebar's *Send a comment* and the *Video
-tutorial* tab; none of them is one of the tabs a licence lists. They keep to the licence:
+The Video tutorial tab, the comments and the help bot's two sides are things a licence lists,
+beside the workspace tabs (`FEATURE_CATALOG` in `web/lib/tabs.js`: `tutorials`, `comments`,
+`helpAsk`, `helpAgent`). The administrator ticks them under **Tabs they can open** when giving a
+licence (all four are ticked to start with) and in the table of tabs per account. Without one, the
+account does not see it and its route answers 403; administrators have all four. What an account
+has keeps to its licence's tabs:
 
 - the Video tutorial tab shows every recording to every account; one made on a tab outside the
   licence carries a line saying so (`outsideLicence` in `web/src/help/tutorials.js`);

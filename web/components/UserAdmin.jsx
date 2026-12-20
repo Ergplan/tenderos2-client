@@ -6,7 +6,7 @@ import { useState } from "react";
 import { CalendarPlus, Check, Copy, KeyRound, Mail, Power, Trash2, UserPlus, X } from "lucide-react";
 import { when } from "./ScenarioLibrary";
 import TabAccess from "./TabAccess";
-import { TAB_CATALOG } from "@/lib/tabs";
+import { ACCESS_CATALOG } from "@/lib/tabs";
 
 async function call(path, method, body) {
   const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined });
@@ -17,12 +17,12 @@ async function call(path, method, body) {
 
 const DURATIONS = [["7", "7 days"], ["14", "14 days"], ["30", "30 days"], ["60", "60 days"], ["90", "90 days"], ["date", "Until a date"], ["none", "No end date"]];
 const day = (iso) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-const tabName = (id) => TAB_CATALOG.find((t) => t.id === id)?.label || id;
+const tabName = (id) => ACCESS_CATALOG.find((t) => t.id === id)?.label || id;
 const tabsOf = (u) => {
   if (u.role === "admin") return "Every tab";
   if (!Array.isArray(u.tab_access)) return "The default tabs";
   if (!u.tab_access.length) return "None";
-  return u.tab_access.length === TAB_CATALOG.length ? "Every tab" : u.tab_access.map(tabName).join(", ");
+  return u.tab_access.length === ACCESS_CATALOG.length ? "Every tab" : u.tab_access.map(tabName).join(", ");
 };
 
 /** The licence's state: { cls, text }. */
@@ -76,7 +76,7 @@ function Credentials({ creds, onClose, signInPath }) {
   );
 }
 
-const EMPTY = { email: "", name: "", org: "", internal: false, role: "user", duration: "30", until: "", tabs: ["fdrex"], note: "" };
+const EMPTY = { email: "", name: "", org: "", internal: false, role: "user", duration: "30", until: "", tabs: ["fdrex", "tutorials", "comments", "helpAsk", "helpAgent"], note: "" };
 
 /** signInPath: where the details send a client (SIGN_IN_PATH; past the chooser on the shared VM). */
 export default function UserAdmin({ me, initial, defaultTabs, signInPath = "/login" }) {
@@ -105,7 +105,7 @@ export default function UserAdmin({ me, initial, defaultTabs, signInPath = "/log
     setBusy(true);
     await run(async () => {
       const admin = form.role === "admin";
-      if (!admin && !form.tabs.length) throw new Error("Choose at least one tab.");
+      if (!admin && !form.tabs.some((t) => !ACCESS_CATALOG.find((c) => c.id === t)?.feature)) throw new Error("Choose at least one tab.");
       const body = {
         email: form.email, name: form.name, role: form.role, note: form.note,
         org: admin || form.internal ? "" : form.org, internal: form.internal,
@@ -121,7 +121,7 @@ export default function UserAdmin({ me, initial, defaultTabs, signInPath = "/log
     setBusy(false);
   }
 
-  const toggleTab = (id) => set({ tabs: form.tabs.includes(id) ? form.tabs.filter((t) => t !== id) : TAB_CATALOG.map((t) => t.id).filter((t) => t === id || form.tabs.includes(t)) });
+  const toggleTab = (id) => set({ tabs: form.tabs.includes(id) ? form.tabs.filter((t) => t !== id) : ACCESS_CATALOG.map((t) => t.id).filter((t) => t === id || form.tabs.includes(t)) });
   const admin = form.role === "admin";
 
   return (
@@ -148,9 +148,9 @@ export default function UserAdmin({ me, initial, defaultTabs, signInPath = "/log
         </div>
         {!admin && (
           <fieldset className="licence-tabs" data-testid="licence-tabs">
-            <legend>Tabs they can open <button type="button" className="rtc-link" onClick={() => set({ tabs: TAB_CATALOG.map((t) => t.id) })}>all</button> <button type="button" className="rtc-link" onClick={() => set({ tabs: [] })}>none</button></legend>
-            {TAB_CATALOG.map((t) => (
-              <label key={t.id} className={form.tabs.includes(t.id) ? "on" : ""}>
+            <legend>Tabs they can open <button type="button" className="rtc-link" onClick={() => set({ tabs: ACCESS_CATALOG.map((t) => t.id) })}>all</button> <button type="button" className="rtc-link" onClick={() => set({ tabs: [] })}>none</button></legend>
+            {ACCESS_CATALOG.map((t) => (
+              <label key={t.id} className={`${form.tabs.includes(t.id) ? "on" : ""} ${t.feature ? "feature" : ""}`}>
                 <input type="checkbox" checked={form.tabs.includes(t.id)} onChange={() => toggleTab(t.id)} data-testid={`licence-tab-${t.id}`} /> {t.label}
               </label>
             ))}

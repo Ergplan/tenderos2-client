@@ -42,7 +42,8 @@ export default function PageShell({ user, active, title, eyebrow, actions, child
         </div>
         {children}
       </main>
-      {user && <HelpBot tabLabel={typeof title === "string" ? title : ""} />}
+      {user && <HelpBot tabLabel={typeof title === "string" ? title : ""}
+        can={{ ask: !user.allowedTabs || user.allowedTabs.includes("helpAsk"), act: false, comment: !user.allowedTabs || user.allowedTabs.includes("comments") }} />}
       {user && <AgentBox page={title} />}
       <footer className="page-foot"><img src="/brand/tenderos-mark.png" alt="" width={18} height={18} /> TenderOS</footer>
     </div>

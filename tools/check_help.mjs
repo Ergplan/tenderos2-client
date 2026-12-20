@@ -360,4 +360,27 @@ for (const route of ["web/app/api/help/route.js", "web/app/api/help/agent/route.
   assert.ok(/POST = handler\(async \(req\) => \{\s+const user = await currentUserWithAccess\(\);\s+if \(!user\) throw new HttpError\(401/.test(read(route)), `${route}: any signed-in user`);
 }
 
+// ---- the tutorial tab, the comments and the help bot's two sides are things a licence lists
+const tabsMod = load("web/lib/tabs.js", ["TAB_CATALOG", "FEATURE_CATALOG", "ACCESS_CATALOG", "ALL_ACCESS_IDS", "cleanTabList", "resolveTabs", "mayCallEngine"]);
+assert.deepEqual(tabsMod.FEATURE_CATALOG.map((f) => f.id), ["tutorials", "comments", "helpAsk", "helpAgent"]);
+assert.equal(tabsMod.ACCESS_CATALOG.length, tabsMod.TAB_CATALOG.length + 4);
+assert.deepEqual(tabsMod.cleanTabList(["helpAsk", "dmrc", "nonsense", "tutorials"]), ["dmrc", "tutorials", "helpAsk"]);
+assert.deepEqual(tabsMod.resolveTabs({ role: "admin" }, null), tabsMod.ALL_ACCESS_IDS);
+assert.deepEqual(tabsMod.resolveTabs({ role: "user", tab_access: ["dmrc", "comments"] }, null), ["dmrc", "comments"]);
+assert.deepEqual(tabsMod.resolveTabs({ role: "user", tab_access: null }, null), tabsMod.ALL_ACCESS_IDS);
+assert.ok(!tabsMod.mayCallEngine(["tutorials", "comments", "helpAsk", "helpAgent"], "rtc"), "a feature opens no engine route");
+// the licence form and the tabs table offer them; a licence still needs a workspace tab
+const adminSrc = read("web/components/UserAdmin.jsx");
+assert.ok(adminSrc.includes("{ACCESS_CATALOG.map((t) => (") && adminSrc.includes("data-testid={`licence-tab-${t.id}`}") && read("web/components/TabAccess.jsx").includes("{ACCESS_CATALOG.map((t) => ("));
+assert.ok(adminSrc.includes('tabs: ["fdrex", "tutorials", "comments", "helpAsk", "helpAgent"]'), "a new licence starts with the four ticked");
+// the server refuses what a licence does not list; the page does not offer it
+for (const [route, feature] of [["web/app/api/comments/route.js", "comments"], ["web/app/api/help/route.js", "helpAsk"], ["web/app/api/help/agent/route.js", "helpAgent"]]) {
+  assert.ok(read(route).includes(`if (!mayUse(user, "${feature}")) throw new HttpError(403`), `${route} asks for ${feature}`);
+}
+for (const part of ['{allowed.has("comments") && (', '{allowed.has("tutorials") && (', 'can={{ ask: allowed.has("helpAsk"), act: allowed.has("helpAgent"), comment: allowed.has("comments") }}']) assert.ok(mainSrc.includes(part), part);
+assert.ok(!mainSrc.includes('activeTab === "tutorials" || allowed.has(activeTab)'), "the Video tutorial tab is opened only with its licence");
+// accounts from before keep all four
+const mig = read("web/db/migrations/027_access_features.sql");
+assert.ok(mig.includes(`tab_access || '["tutorials","comments","helpAsk","helpAgent"]'::jsonb`) && mig.includes("key = 'default_tabs'"));
+
 console.log(`help bot checks passed: ${FAQ.length} prebuilt answers; ${right} of ${worded.length} reworded questions found, ${wrong.length} wrong, ${missed.length} left to the model; ${outside.length} outside questions unanswered`);

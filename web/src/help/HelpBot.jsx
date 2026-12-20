@@ -28,9 +28,10 @@ const SOURCE = { faq: "From the TenderOS guide", claude: "Answered by Claude fro
  * dashboard has it; without it the choice is not offered); onNotice(text): say something to the
  * user outside the panel.
  */
-export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNotice = null }) {
+/** can: what the account's licence lists: { ask, act, comment } (all three when not given). */
+export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNotice = null, can = { ask: true, act: true, comment: true } }) {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState("ask");
+  const [mode, setMode] = useState(can.ask ? "ask" : can.act && tab ? "do" : "comment");
   const [drawing, setDrawing] = useState(false);
   const [chat, setChat] = useState([]); // { who: "you" | "bot", text, id, source, faqId, related, options, question, kind, data, rated, chose, sent }
   const [q, setQ] = useState("");
@@ -93,6 +94,8 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
     if (item) setChat((c) => c.map((x, j) => (j === i ? { ...x, sent: item.seq } : x)));
   };
 
+  const label = [can.comment && "Give a comment", can.ask && "ask a question", !can.ask && can.act && tab && "have it done for you"].filter(Boolean).join(" or ");
+  if (!can.ask && !can.comment && !(can.act && tab)) return null; // nothing of the help bot is in this licence
   return (
     <>
       <div className="help-bot" data-no-ping>
@@ -102,9 +105,9 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
               <strong><CircleHelp size={15} /> TenderOS help</strong>
               <button type="button" className="help-x" onClick={() => setOpen(false)} title="Close" data-testid="help-close"><X size={15} /></button>
               <div className="help-modes" role="tablist">
-                <button type="button" role="tab" aria-selected={mode === "ask"} className={mode === "ask" ? "on" : ""} onClick={() => { setMode("ask"); setErr(""); }} data-testid="help-mode-ask">Ask a question</button>
-                {tab && <button type="button" role="tab" aria-selected={mode === "do"} className={mode === "do" ? "on" : ""} onClick={() => { setMode("do"); setErr(""); }} data-testid="help-mode-do">Do it for me</button>}
-                <button type="button" role="tab" aria-selected={mode === "comment"} className={mode === "comment" ? "on" : ""} onClick={() => { setMode("comment"); setErr(""); }} data-testid="help-mode-comment">Give a comment</button>
+                {can.ask && <button type="button" role="tab" aria-selected={mode === "ask"} className={mode === "ask" ? "on" : ""} onClick={() => { setMode("ask"); setErr(""); }} data-testid="help-mode-ask">Ask a question</button>}
+                {tab && can.act && <button type="button" role="tab" aria-selected={mode === "do"} className={mode === "do" ? "on" : ""} onClick={() => { setMode("do"); setErr(""); }} data-testid="help-mode-do">Do it for me</button>}
+                {can.comment && <button type="button" role="tab" aria-selected={mode === "comment"} className={mode === "comment" ? "on" : ""} onClick={() => { setMode("comment"); setErr(""); }} data-testid="help-mode-comment">Give a comment</button>}
               </div>
             </header>
 
@@ -152,13 +155,13 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
                         </div>
                       )}
                       {m.rated === "yes" && <small>Good. Ask anything else.</small>}
-                      {m.who === "bot" && (m.source === "faq" || m.source === "claude") && tab && (
+                      {m.who === "bot" && (m.source === "faq" || m.source === "claude") && tab && can.act && (
                         <button type="button" className="help-link" onClick={() => { setMode("do"); setTask(`Help me do this on the screen: ${m.question}`); }} data-testid="help-do-this">Want me to do it for you?</button>
                       )}
                       {m.who === "bot" && m.related?.length > 0 && m.rated !== "no" && (
                         <div className="help-chips">{m.related.map((r) => <button key={r.id} type="button" onClick={() => put(r.q)}>{r.q}</button>)}</div>
                       )}
-                      {m.who === "bot" && (m.source === "none" || m.kind === "more") && (m.sent
+                      {m.who === "bot" && can.comment && (m.source === "none" || m.kind === "more") && (m.sent
                         ? <small>Sent to the TenderOS team as comment #{m.sent}.</small>
                         : <button type="button" className="help-link" onClick={() => forward(m, i)} disabled={busy} data-testid="help-forward">Send this question to the TenderOS team</button>)}
                     </div>
@@ -235,7 +238,7 @@ export default function HelpBot({ tab = "", tabLabel = "", onPick = null, onNoti
           </section>
         )}
         <button type="button" className={`help-fab ${open ? "open" : ""}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} data-testid="help-fab">
-          <MessageSquarePlus size={16} /> <span>Give a comment or ask a question</span>
+          <MessageSquarePlus size={16} /> <span>{label.charAt(0).toUpperCase() + label.slice(1)}</span>
         </button>
       </div>
       <DrawMode on={drawing} tab={tab} tabLabel={tabLabel} comments={COMMENTS} onOff={() => setDrawing(false)} onSaved={(item) => say(sentNotice(item))} />

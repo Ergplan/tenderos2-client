@@ -106,8 +106,9 @@ export function cleanMessages(messages) {
  * cached conversation still matches): the assistant works those tabs only.
  */
 export function withLicence(messages, user) {
-  if (!Array.isArray(user?.allowedTabs) || user.allowedTabs.length >= TAB_CATALOG.length) return messages;
-  const names = TAB_CATALOG.filter((t) => user.allowedTabs.includes(t.id)).map((t) => t.label).join(", ");
+  const mine = Array.isArray(user?.allowedTabs) ? TAB_CATALOG.filter((t) => user.allowedTabs.includes(t.id)) : TAB_CATALOG;
+  if (mine.length >= TAB_CATALOG.length) return messages;
+  const names = mine.map((t) => t.label).join(", ");
   const note = `\n(The user's licence opens these tabs only: ${names || "none"}. Work in those; if the task needs another tab, say it is not in their licence and that their administrator can add it.)`;
   const first = messages[0];
   const content = typeof first.content === "string" ? first.content + note : [...first.content, { type: "text", text: note.trim() }];

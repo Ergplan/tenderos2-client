@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { query } from "./db";
 import { SESSION_COOKIE, verifySession } from "./session";
 import { getSetting } from "./settings";
-import { ALL_TAB_IDS, resolveTabs } from "./tabs";
+import { ALL_ACCESS_IDS, resolveTabs } from "./tabs";
 import { APP_SWITCH_URL, DEMO_EMAIL, DEMO_MODE } from "./demo";
 import { isClient, licenceProblem } from "./workspace";
 import { HttpError } from "./httpError";
@@ -56,7 +56,7 @@ export async function currentUserWithAccess() {
   return {
     ...rest,
     // the shared demo user opens every tab, including tabs added after it was created
-    allowedTabs: DEMO_MODE && user.email === DEMO_EMAIL ? [...ALL_TAB_IDS] : resolveTabs(user, defaults),
+    allowedTabs: DEMO_MODE && user.email === DEMO_EMAIL ? [...ALL_ACCESS_IDS] : resolveTabs(user, defaults),
     adminContacts: admins.rows.map((a) => ({ name: a.name, email: a.email })),
     client: isClient(user), // a client's demo licence: its own workspace, no tender team
     demo: DEMO_MODE,
@@ -66,6 +66,9 @@ export async function currentUserWithAccess() {
     demo1Url: user.role === "admin" ? process.env.DEMO1_URL || null : null,
   };
 }
+
+/** Whether a user's licence lists a feature (web/lib/tabs.js FEATURE_CATALOG); administrators have every one. */
+export const mayUse = (user, feature) => user?.role === "admin" || Boolean(user?.allowedTabs?.includes(feature));
 
 export async function userCount() {
   const { rows } = await query("SELECT count(*)::int AS n FROM users");

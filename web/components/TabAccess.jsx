@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { ALL_TAB_IDS, TAB_CATALOG } from "@/lib/tabs";
+import { ALL_ACCESS_IDS, ACCESS_CATALOG } from "@/lib/tabs";
 
 async function call(path, method, body) {
   const res = await fetch(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -37,7 +37,7 @@ export default function TabAccess({ users, setUsers, initialDefault }) {
 
   const toggleDefault = (id) => {
     const next = defaults.includes(id) ? defaults.filter((t) => t !== id) : [...defaults, id];
-    const ordered = ALL_TAB_IDS.filter((t) => next.includes(t));
+    const ordered = ALL_ACCESS_IDS.filter((t) => next.includes(t));
     setDefaults(ordered);
     run("default", () => call("/api/settings/tabs", "PUT", { defaultTabs: ordered }));
   };
@@ -80,7 +80,7 @@ export default function TabAccess({ users, setUsers, initialDefault }) {
             </tr>
           </thead>
           <tbody>
-            {TAB_CATALOG.map((t) => (
+            {ACCESS_CATALOG.map((t) => (
               <tr key={t.id}>
                 <td>{t.label}{t.engine ? "" : <small className="tag">browser only</small>}</td>
                 <td className="access-default">
@@ -96,7 +96,7 @@ export default function TabAccess({ users, setUsers, initialDefault }) {
                         checked={list.includes(t.id)}
                         disabled={!custom}
                         title={custom ? undefined : "Follows the default column. Switch to Custom to change."}
-                        onChange={() => setUserTabs(u, list.includes(t.id) ? list.filter((x) => x !== t.id) : ALL_TAB_IDS.filter((x) => x === t.id || list.includes(x)))}
+                        onChange={() => setUserTabs(u, list.includes(t.id) ? list.filter((x) => x !== t.id) : ALL_ACCESS_IDS.filter((x) => x === t.id || list.includes(x)))}
                         aria-label={`${u.email} access to ${t.label}`}
                       />
                     </td>

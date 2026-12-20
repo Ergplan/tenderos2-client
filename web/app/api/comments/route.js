@@ -2,7 +2,7 @@
 //   POST /api/comments            any signed-in user: keep the comment and email it (Resend)
 //   GET  /api/comments            administrators: the latest comments and whether each email went
 //   POST /api/comments?resend=1   administrators: send again the ones whose email did not go
-import { currentUserWithAccess, handler, HttpError } from "@/lib/auth";
+import { currentUserWithAccess, handler, HttpError, mayUse } from "@/lib/auth";
 import { addComment, commentsMail, listComments, resendFailed } from "@/lib/comments";
 import { logEvent } from "@/lib/activity";
 
@@ -16,6 +16,7 @@ export const POST = handler(async (req) => {
     if (user.role !== "admin") throw new HttpError(403, "Administrator access required.");
     return Response.json(await resendFailed({ site: siteOf(req) }));
   }
+  if (!mayUse(user, "comments")) throw new HttpError(403, "Comments are not part of your licence. Ask your administrator.");
   const body = (await req.json().catch(() => ({}))) || {};
   const out = await addComment(user, body, { site: siteOf(req) });
   await logEvent({ user, kind: "comment", detail: { seq: out.seq, tab: String(body.tab || "").slice(0, 40), emailed: out.emailed }, req });

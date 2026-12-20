@@ -26,7 +26,7 @@ only.
 | Role | User; or Administrator (every tab, every workspace, this screen) |
 | Valid for | 7, 14, 30, 60 or 90 days, until a date (the end of that day, India time), or no end date |
 | Note | For us: the deal, the contact |
-| Tabs they can open | The tabs of the workspace; the others show locked, with whom to contact |
+| Tabs they can open | The tabs of the workspace; the others show locked, with whom to contact. The same list ends with four things that are not workspace tabs, ticked to start with: **Video tutorial**, **Comments (send a comment)**, **Help bot: ask a question** and **Help bot: do it for me**. Untick one and the account does not see it, and the server refuses it. A licence needs at least one workspace tab |
 
 **Give the licence** generates the password (four groups of five letters and digits, no look-alike
 characters) and shows a card with the address, the email, the password, the tabs and the end date:
@@ -53,13 +53,18 @@ request. Every licence given or changed is in **Activity**.
 ## What a client sees
 
 * Its tabs; the others locked.
-* **Comments** in the sidebar (*Send a comment*), and the help button at the bottom right of every
-  page with its three sides: *Ask a question*, *Do it for me* and *Give a comment*
-  (`docs/HELP.md`, `docs/COMMENTS.md`). The answers and the assistant keep to the licence's tabs:
+* When its licence lists them (they are ticked to start with): **Comments** in the sidebar (*Send
+  a comment*), and the help button at the bottom right of every page with the sides the licence
+  lists: *Ask a question*, *Do it for me* and *Give a comment* (`docs/HELP.md`,
+  `docs/COMMENTS.md`). The answers and the assistant keep to the licence's tabs:
   an answer about a tab outside it says the tab is not in the licence, and the assistant works
   only the tabs the account can open.
-* **Video tutorial** in the sidebar, with every recording; one about a tab outside the licence
-  says so.
+* **Video tutorial** in the sidebar when the licence lists it, with every recording; one about a
+  tab outside the licence says so.
+
+Accounts and the default list from before these four existed were given all four
+(`web/db/migrations/027_access_features.sql`), so nobody lost anything; untick what an account
+should not have under *Change the tabs of an account*.
 * Its company and the licence's end under its name in the sidebar, and over every screen the bar
   "Beta version for demo" with the disclaimer and the trial period: from the account's creation to
   its end, with the days left (red in the last three days). Every account sees the disclaimer;

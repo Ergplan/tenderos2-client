@@ -21,7 +21,7 @@ import RecentTendersTab from "./market/RecentTendersTab";
 import NewTendersTab from "./market/NewTendersTab.jsx";
 import Brand from "./Brand";
 import ThemeToggle from "./ThemeToggle";
-import { ALL_TAB_IDS } from "../lib/tabs";
+import { ALL_ACCESS_IDS, ALL_TAB_IDS } from "../lib/tabs";
 import { authApi } from "./scenarios/client";
 import useTeamModeState from "./team/useTeamMode";
 import FieldPings from "./team/FieldPings";
@@ -103,6 +103,7 @@ function Sidebar({ activeTab, setActiveTab, user, allowed, team, onInbox, feedba
         </nav>
       </div>
       )}
+      {allowed.has("comments") && (
       <div className="side-section">
         <h3>Comments</h3>
         <nav className="side-nav">
@@ -111,6 +112,8 @@ function Sidebar({ activeTab, setActiveTab, user, allowed, team, onInbox, feedba
           </button>
         </nav>
       </div>
+      )}
+      {allowed.has("tutorials") && (
       <div className="side-section">
         <h3>Help</h3>
         <nav className="side-nav">
@@ -119,6 +122,7 @@ function Sidebar({ activeTab, setActiveTab, user, allowed, team, onInbox, feedba
           </button>
         </nav>
       </div>
+      )}
       {!user?.client && (
       <div className="side-section">
         <h3>Feedback</h3>
@@ -205,12 +209,12 @@ export function BetaBar({ user }) {
 const MODULE_TAB = { rtc: "rtc", bess: "bessTender", seci: "seciRtc", cfd: "cfd", cfdOwnSolar: "cfdOwnSolar", fdrex: "fdrex", peak: "peak", dmrc: "dmrc" };
 
 export default function App({ user = null, initialScenario = null }) {
-  const allowed = useMemo(() => new Set(user?.allowedTabs ?? ALL_TAB_IDS), [user]);
+  const allowed = useMemo(() => new Set(user?.allowedTabs ?? ALL_ACCESS_IDS), [user]);
   const firstAllowed = TABS.map((t) => t[0]).find((id) => allowed.has(id)) || "tenderBid";
   const [activeTab, setActiveTab] = useState(() => MODULE_TAB[initialScenario?.scenario?.module] || firstAllowed);
   useEffect(() => { startActivityTracker(); }, []);
   useEffect(() => { if (allowed.has(activeTab)) trackEvent("tab", { tab: activeTab }); }, [activeTab, allowed]);
-  const canView = activeTab === "teamSetup" || activeTab === "changeRequests" || activeTab === "tutorials" || allowed.has(activeTab);
+  const canView = activeTab === "teamSetup" || activeTab === "changeRequests" || allowed.has(activeTab);
   // team mode: pings on every input box, the Messages drawer and Team setup
   const team = useTeamModeState(ALL_TAB_IDS.includes(activeTab) ? activeTab : null);
   const [inboxOpen, setInboxOpen] = useState(false);
@@ -245,7 +249,7 @@ export default function App({ user = null, initialScenario = null }) {
         {activeTab === "changeRequests" && <ChangeRequests team={team} requests={requests} onFeedback={() => setFeedbackOn(true)} />}
       </main>
       {/* a comment on any section, from any signed-in user: kept and emailed to the people who maintain this installation (docs/COMMENTS.md) */}
-      <FeedbackMode on={feedbackOn && canView} tab={activeTab} tabLabel={tabLabel} requests={COMMENTS} team={null} onOff={() => setFeedbackOn(false)}
+      <FeedbackMode on={feedbackOn && canView && allowed.has("comments")} tab={activeTab} tabLabel={tabLabel} requests={COMMENTS} team={null} onOff={() => setFeedbackOn(false)}
         note="Sent to the TenderOS team." onSaved={(item) => setNotice(sentNotice(item))} />
       {canView && ALL_TAB_IDS.includes(activeTab) && (
         <FieldPings tab={activeTab} tabLabel={tabLabel} team={team} focus={focus} onFocused={(msg) => { setFocus(null); setNotice(msg || ""); }} />
@@ -258,7 +262,8 @@ export default function App({ user = null, initialScenario = null }) {
       )}
       {notice && <div className="alert page-alert team-notice" role="status" onClick={() => setNotice("")}>{notice}</div>}
       {/* the help bot: ask a question, or give a comment by clicking a section, drawing a circle or writing (docs/HELP.md) */}
-      <HelpBot tab={activeTab} tabLabel={tabLabel} onPick={canView ? () => setFeedbackOn(true) : null} onNotice={setNotice} />
+      <HelpBot tab={activeTab} tabLabel={tabLabel} onPick={canView ? () => setFeedbackOn(true) : null} onNotice={setNotice}
+        can={{ ask: allowed.has("helpAsk"), act: allowed.has("helpAgent"), comment: allowed.has("comments") }} />
       <AgentBox page={tabLabel} />
     </div>
   );

@@ -1,11 +1,11 @@
 import { handler, HttpError, requireUser } from "@/lib/auth";
 import { getSetting, setSetting } from "@/lib/settings";
-import { ALL_TAB_IDS, cleanTabList } from "@/lib/tabs";
+import { ALL_ACCESS_IDS, cleanTabList } from "@/lib/tabs";
 
 // Default dashboard tabs for users without their own tab list.
 export const GET = handler(async () => {
   await requireUser({ admin: true });
-  return Response.json({ defaultTabs: cleanTabList(await getSetting("default_tabs", null)) ?? ALL_TAB_IDS });
+  return Response.json({ defaultTabs: cleanTabList(await getSetting("default_tabs", null)) ?? ALL_ACCESS_IDS });
 });
 
 export const PUT = handler(async (req) => {
