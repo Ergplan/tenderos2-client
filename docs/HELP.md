@@ -178,8 +178,8 @@ the attachments Resend gets.
 Every signed-in account has the help button, the sidebar's *Send a comment* and the *Video
 tutorial* tab; none of them is one of the tabs a licence lists. They keep to the licence:
 
-- the Video tutorial tab shows the recordings made on a tab the account can open, and the general
-  ones (`tutorialsFor` in `web/src/help/tutorials.js`), and says how many more there are;
+- the Video tutorial tab shows every recording to every account; one made on a tab outside the
+  licence carries a line saying so (`outsideLicence` in `web/src/help/tutorials.js`);
 - a prebuilt answer about a tab outside the licence ends with a note that the tab is not in the
   licence and that the administrator can add it; the model is told the licence's tabs with every
   question;

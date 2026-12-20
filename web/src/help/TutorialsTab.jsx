@@ -1,16 +1,14 @@
 "use client";
-// The Video tutorial tab (docs/HELP.md): the recorded walk-throughs, played in the page. A user
-// sees the general recordings and those made on a tab of their licence (tutorialsFor). The
+// The Video tutorial tab (docs/HELP.md): the recorded walk-throughs, played in the page. Every
+// user sees every recording; one about a tab outside the user's licence says so. The
 // files are in web/public/tutorials and are served to signed-in users only.
 import React from "react";
 import { CirclePlay } from "lucide-react";
-import { TUTORIALS, tutorialsFor } from "./tutorials.js";
+import { TUTORIALS, outsideLicence } from "./tutorials.js";
 import "./help.css";
 
-/** allowed: the tabs the user may open (a Set of tab ids); without it every recording shows. */
+/** allowed: the tabs the user may open (a Set of tab ids). Every recording shows; one about a tab outside them says so. */
 export default function TutorialsTab({ allowed = null }) {
-  const shown = tutorialsFor(allowed);
-  const hidden = TUTORIALS.length - shown.length;
   return (
     <>
       <section className="story-hero">
@@ -20,9 +18,10 @@ export default function TutorialsTab({ allowed = null }) {
           <p>Short recordings of how to use TenderOS. Press play; the full-screen button is at the bottom right of the player.</p>
         </div>
       </section>
-      {shown.map((t, i) => (
+      {TUTORIALS.map((t, i) => (
         <section className="rtc-section tut-section" key={t.id}>
           <header><div><span className="rtc-index">{i + 1}</span><h2>{t.title}</h2></div><p>{t.length}</p></header>
+          {outsideLicence(t, allowed) && <p className="rtc-note" data-testid={`tutorial-outside-${t.id}`}>This recording is about a tab that is not part of your licence. You can watch it; your administrator can add the tab.</p>}
           <div className="tut-body">
             <video className="tut-video" controls preload="metadata" data-testid={`tutorial-${t.id}`}>
               <source src={t.src} type="video/mp4" />
@@ -35,7 +34,6 @@ export default function TutorialsTab({ allowed = null }) {
           </div>
         </section>
       ))}
-      {hidden > 0 && <p className="rtc-note" data-testid="tutorials-more">{hidden === 1 ? "One more recording is" : `${hidden} more recordings are`} about tabs that are not part of your licence. Your administrator can add a tab.</p>}
     </>
   );
 }

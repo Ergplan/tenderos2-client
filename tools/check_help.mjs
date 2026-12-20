@@ -314,15 +314,16 @@ for (const b of ["Size the plant", "Fill up for me please", "Download Excel", "F
 
 // ---- a licence that opens some tabs only: the tutorials, the answers and the assistant keep to them
 const licensed = { id: "u2", email: "client@buyer.example", allowedTabs: ["dmrc", "whatIf"] };
-const { TUTORIALS, tutorialsFor } = load("web/src/help/tutorials.js", ["TUTORIALS", "tutorialsFor"]);
+const { TUTORIALS, outsideLicence } = load("web/src/help/tutorials.js", ["TUTORIALS", "outsideLicence"]);
 for (const t of TUTORIALS) {
   assert.ok(Array.isArray(t.tabs) && t.tabs.every((id) => tabIds.has(id)), `${t.id}: the tabs it was made on`);
   assert.ok(existsSync(new URL(`../web/public${t.src}`, import.meta.url)), `${t.id}: its file is there`);
 }
-assert.deepEqual(tutorialsFor(new Set(["dmrc", "whatIf"])).map((t) => t.id), ["tender-to-bid", "help-bot"]);
-assert.deepEqual(tutorialsFor(new Set(["fdrex"])).map((t) => t.id), ["fdrex-arena", "help-bot"]);
-assert.deepEqual(tutorialsFor(new Set(["rtc"])).map((t) => t.id), ["help-bot"]);
-assert.equal(tutorialsFor(null).length, TUTORIALS.length);
+// every recording shows to every user; one about a tab outside the licence is marked
+assert.deepEqual(TUTORIALS.filter((t) => outsideLicence(t, new Set(["dmrc", "whatIf"]))).map((t) => t.id), ["fdrex-arena"]);
+assert.deepEqual(TUTORIALS.filter((t) => outsideLicence(t, new Set(["rtc"]))).map((t) => t.id), ["tender-to-bid", "fdrex-arena"]);
+assert.equal(TUTORIALS.filter((t) => outsideLicence(t, null)).length, 0);
+assert.ok(read("web/src/help/TutorialsTab.jsx").includes("{TUTORIALS.map((t, i) => ("), "the tab lists every recording");
 assert.ok(read("web/src/main.jsx").includes("<TutorialsTab allowed={allowed} />"));
 assert.deepEqual(help.tabNames(licensed), ["DMRC Bid", "What-if analysis"]);
 assert.equal(help.tabNames(user).length, TAB_CATALOG.length);

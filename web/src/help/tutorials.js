@@ -1,6 +1,6 @@
 // The recorded walk-throughs of the Video tutorial tab (docs/HELP.md): each with the tabs it was
-// made on, so a user sees the general ones and those of a tab of their licence. Pure: the Node
-// check shares it. The files are in web/public/tutorials.
+// made on. Every user sees every recording; one made on a tab outside the user's licence says so
+// (outsideLicence). Pure: the Node check shares it. The files are in web/public/tutorials.
 export const TUTORIALS = [
   {
     id: "tender-to-bid",
@@ -48,5 +48,5 @@ export const TUTORIALS = [
   },
 ];
 
-/** The recordings a user sees: the general ones, and those made on a tab the user may open. */
-export const tutorialsFor = (allowed) => TUTORIALS.filter((t) => !t.tabs.length || !allowed || t.tabs.some((id) => allowed.has(id)));
+/** Whether a recording was made on tabs the user cannot open (allowed: a Set of tab ids, or null for every tab). */
+export const outsideLicence = (t, allowed) => Boolean(allowed) && t.tabs.length > 0 && !t.tabs.some((id) => allowed.has(id));
