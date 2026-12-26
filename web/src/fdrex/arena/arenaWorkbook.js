@@ -144,7 +144,7 @@ export function buildArenaWorkbook(ExcelJS, { race, riders, progress, writtenAt 
   line("What the agents could change", LEVERS[race.levers] || race.levers);
   if (allowFinancing) line("Financing limits", `Debt up to ${(race.limits.debtFraction * 100).toFixed(0)}%, loan up to ${race.limits.tenorYears} years, interest down to ${(race.limits.interestRate * 100).toFixed(2)}%`, { valueFont: INPUT });
   line("Tariff bands", rows.map((x) => bandLabel(x.band)).join(", ") + " (₹/kWh)", { valueFont: INPUT });
-  line("Riders", `${riders.length}: ${race.sites.length} site(s) × ${race.scenarios.length} scenario(s)`);
+  line("Riders", race.mode === "agentic" ? `${riders.length} agents: the best of ${race.screened} combinations of a site, a design, prices and financing by their screened chance of ₹${Number(race.target).toFixed(2)}` : `${riders.length}: ${race.sites.length} site(s) × ${race.scenarios.length} scenario(s)`);
   line("HiGHS runs", `${done} optimised plant(s) back of ${runs.length} submitted`);
   const bid = race.bid || {};
   if (bid.bid?.baseMw) line("Contracted capacity", `${bid.bid.baseMw} MW${bid.bid.greenshoe ? " plus greenshoe" : ""}`);

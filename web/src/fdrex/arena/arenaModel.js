@@ -144,6 +144,9 @@ export function defaultArena() {
     bands: { ...DEFAULT_BANDS },
     limits: { ...DEFAULT_LIMITS },
     analystDaysPerRun: 2,
+    // "riders": one rider per site and scenario; "agentic": the agents a screen picks (agentic.js)
+    mode: "riders",
+    agentic: { picks: { site: {}, design: {}, prices: {}, finance: {} }, screen: null, calibration: null },
     race: null,
   };
 }
@@ -157,6 +160,7 @@ export function mergeArena(saved) {
     hurdles: { ...base.hurdles, ...(saved.hurdles || {}) },
     bands: { ...base.bands, ...(saved.bands || {}) },
     limits: { ...base.limits, ...(saved.limits || {}) },
+    agentic: { ...base.agentic, ...(saved.agentic || {}), picks: { ...base.agentic.picks, ...(saved.agentic?.picks || {}) } },
     sites: Array.isArray(saved.sites) && saved.sites.length ? saved.sites : base.sites,
     scenarios: Array.isArray(saved.scenarios) && saved.scenarios.length ? saved.scenarios : base.scenarios,
   };
@@ -168,7 +172,8 @@ export const financingAllowed = (arena) => arena.answers.levers === "financing";
 /** What still stops the race: unanswered questions and inputs out of range. */
 export function arenaIssues(arena) {
   const out = [];
-  for (const q of QUESTIONS) if (!arena.answers[q.id]) out.push(`Answer: ${q.title}`);
+  // agentic bidding asks no question about the levers: the financing is one of each agent's picks
+  for (const q of QUESTIONS) if (!arena.answers[q.id] && !(arena.mode === "agentic" && q.id === "levers")) out.push(`Answer: ${q.title}`);
   const h = hurdlesOf(arena);
   if (!(h.equityIrr > 0.03 && h.equityIrr < 0.4)) out.push("The equity IRR hurdle must be between 3% and 40%");
   if (!(h.minDscr >= 1 && h.minDscr <= 3)) out.push("The DSCR hurdle must be between 1.00 and 3.00");
@@ -182,7 +187,7 @@ export function arenaIssues(arena) {
     }
   }
   if (!arena.scenarios.some((s) => s.on)) out.push("Keep at least one scenario");
-  if (financingAllowed(arena)) {
+  if (financingAllowed(arena) && arena.mode !== "agentic") {
     const L = arena.limits;
     if (!(L.debtFraction > 0.5 && L.debtFraction <= 0.9)) out.push("The debt share limit must be 50–90%");
     if (!(L.tenorYears >= 10 && L.tenorYears <= 24)) out.push("The tenor limit must be 10–24 years");
@@ -198,19 +203,21 @@ export function riderState(bid, terms, site, scenario, hurdles, profiles = {}, f
   const s = fillBenchmarks(bid, terms);
   const optimise = { mode: "optimise", mw: null };
   // a tender that permits no wind (Peak Solar) races solar and storage only
-  const windOn = terms?.permitted?.wind !== false;
+  // an agent's design (agentic.js) may leave out the solar or the wind
+  const windOn = terms?.permitted?.wind !== false && scenario.design !== "sb";
+  const solarOn = scenario.design !== "wb";
   const src = {
     ...s.src,
-    solar: { ...s.src.solar, capacity: optimise, cuf: site.solar.cuf, capex: scenario.solar },
+    solar: { ...s.src.solar, capacity: solarOn ? optimise : { mode: "fixed", mw: 0 }, cuf: site.solar.cuf, capex: scenario.solar },
     wind: windOn ? { ...s.src.wind, capacity: optimise, cuf: Math.min(0.65, site.wind.cuf + (scenario.windCufUplift || 0)), capex: scenario.wind } : { ...s.src.wind, capacity: { mode: "fixed", mw: 0 } },
     bess: { ...s.src.bess, capacity: optimise, capex: scenario.bess },
   };
   const upload = (p, values) => (values ? { id: p.id || p.seedKey, source: "library", name: p.name, values } : null);
   return {
     ...s,
-    sources: { ...s.sources, solar: true, wind: windOn, bess: true, hydro: false, biomass: false, thermal: false },
+    sources: { ...s.sources, solar: solarOn, wind: windOn, bess: true, hydro: false, biomass: false, thermal: false },
     src,
-    solarUpload: site.solar.source === "library" ? upload(site.solar, profiles.solar) : null,
+    solarUpload: solarOn && site.solar.source === "library" ? upload(site.solar, profiles.solar) : null,
     windUpload: windOn && site.wind?.source === "library" ? upload(site.wind, profiles.wind) : null,
     solarMonthScale: new Array(12).fill(1),
     windMonthScale: new Array(12).fill(1),
@@ -375,6 +382,8 @@ export const riderId = (site, scenario) => `${site.id}:${scenario.id}`;
 
 /** The riders: every site with every scenario switched on. */
 export function ridersOf(arena) {
+  // an agentic race carries its own riders: the agents its screen picked (agentic.js)
+  if (Array.isArray(arena.riders)) return arena.riders;
   const out = [];
   for (const site of arena.sites.filter((s) => s.on !== false)) {
     for (const sc of arena.scenarios.filter((s) => s.on)) out.push({ id: riderId(site, sc), site, scenario: sc });
@@ -384,6 +393,7 @@ export function ridersOf(arena) {
 
 /** The most HiGHS runs a race can take: one per rider, and one per rider and band with financing. */
 export function maxRuns(arena) {
+  if (Array.isArray(arena.riders)) return arena.riders.length;
   const riders = ridersOf(arena).length;
   return riders + (financingAllowed(arena) ? riders * bandsOf(arena.bands).length : 0);
 }

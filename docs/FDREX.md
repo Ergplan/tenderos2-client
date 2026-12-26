@@ -287,6 +287,42 @@ entered); and what the agents may change (the plant design only, or also the fin
   needs and why) and Assumptions (each rider's profiles, CUFs, prices and lending terms, in blue).
   Values, not formulas; landscape print with headings repeated. No bidder name in the file name.
 
+### Agentic bidding (`arena/agentic.js`)
+
+A second way to make the riders, chosen at the top of the setup (FDRE-X only; a tender without
+wind keeps the one way). Every combination of a **site**, a **design** (solar + wind + battery,
+wind + battery, solar + battery: which sources the plant may have, each sized by the optimiser),
+a set of **prices** and a set of **financing** terms is an agent: one bid to try. The prices and
+the financing are the scenarios' two halves, so an agent may take Market prices with Base
+financing. On the defaults that is 3 × 3 × 4 × 4 = 144 agents, more than HiGHS should size, so:
+
+1. **The screen** (`screenGroup`, run in `screen.worker.js`, about 75 s for 144 agents). For each
+   site and design, every plant of the What-if's grid on the Base terms with the instant model
+   (`../whatif/model.js`: a rule-based dispatch of every year and the full financial model); the
+   four cheapest that meet the tender are then priced on every set of prices and financing. Each
+   agent gets its instant tariff. No optimiser runs.
+2. **The chance** (`chanceOf`). The probability that HiGHS's tariff for the agent is at or under
+   the target (the bottom of the cheapest band): a normal distribution about the instant tariff
+   plus a bias, with a spread. The default, bias ₹0.30 and spread ₹0.13, was measured on
+   23 December 2026 with `tools/calibrate_agentic.mjs`: seven agents with wind on the benchmark
+   bid at the high-wind site, HiGHS above the instant model by ₹0.11 to ₹0.52 (the instant model
+   does not test the lenders' DSCR, and the gap is widest where the debt is highest). Solar and
+   battery alone is outside it (the instant model came out ₹1.2 above HiGHS there).
+3. **The pick** (`rankAgents`). The 15 (`AGENTS`) with the best chance become the race's riders;
+   the rest are listed, not raced. A change to the setup or the bid makes the screen stale
+   (`screenKey`) and the race waits for a new one.
+4. **The race** is the Arena's own, one HiGHS run an agent, design only (the financing is one of
+   each agent's picks). The race keeps its riders (`race.riders`), and `ridersOf` returns them.
+5. **The screen against the optimiser** (`ScreenCheck` in `ArenaStep.jsx`): for each agent the
+   instant tariff, the chance it was given, what HiGHS needs and whether it reached the target.
+   When the race finishes, the difference on its own agents replaces the calibration for the next
+   screen (`calibrationFrom`; four pairs or more also set the spread).
+
+The screen is an estimate and the step says so; every tariff, IRR and DSCR in the results is
+HiGHS's and the Financial model's, and each plan opens in the bid as before. Checks:
+`tools/check_fdrex_agentic.mjs` (the pool, an agent's bid, the chance and its calibration, a real
+screen of one site, the ranking, the riders, the stale key; about half a minute).
+
 The setup and the race are kept in this browser (`tenderos.fdrex.arena.v1`), apart from the bid;
 library profile values are fetched again when needed. Checks: `tools/check_fdrex_arena.mjs` (the
 model on a fixed plant) and `tests/engine/test_arena.py` (the queue and its routes, one real FDRE-X
@@ -332,6 +368,8 @@ modules behind them (`model.js`, `finance.js`, `agent.js`, `upside.js`, `review.
   within 5% and priced; no sale in the solar hours and nothing bought resold; the monthly tolerance
   and penalty (the penalised MWh equal the energy short beyond 90%, and the free tenth can only
   lower the tariff); dear power not bought.
+* `tools/check_fdrex_agentic.mjs`: agentic bidding: the pool of agents, an agent's bid, the chance
+  and its calibration, a screen of one site with the instant model, the 15 picked, the stale key.
 * `tools/check_fdrex_arena.mjs`: the Arena's bands, the questions gating the race, a rider's bid,
   the required tariff against both hurdles, the stretch scale, the financing search within the
   limits, a rider's way through the bands with and without financing, the standings and the words, that the returns at a quote equal the Finance step's quote check, the effort words and the results workbook (its five sheets, every plan and miss, formats, cautions, no formulas).

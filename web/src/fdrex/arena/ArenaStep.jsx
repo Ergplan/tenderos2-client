@@ -8,9 +8,10 @@
 // and site, the most feasible plan first, with its explanation built from its numbers
 // (arenaModel.js), and any plan opens in the bid.
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, Download, Flag, Loader2, Play, Plus, RotateCcw, Square, Timer, Trash2, Trophy, Users, Wrench, X } from "lucide-react";
+import { ArrowRight, Check, Download, Flag, Loader2, Play, Plus, RotateCcw, ScanSearch, Sparkles, Square, Timer, Trash2, Trophy, Users, Wrench, X } from "lucide-react";
 import { Section, nf } from "../../rtc/ui";
 import * as A from "./arenaModel.js";
+import * as G from "./agentic.js";
 import { listProfiles } from "./useArena.js";
 import { arenaFileName, buildArenaWorkbook } from "./arenaWorkbook.js";
 import "./arena.css";
@@ -123,7 +124,7 @@ function Lane({ rider, prog, run, climb, onPick, selected, race, now, expectedS,
 function Questions({ arena, onAnswer }) {
   return (
     <div className="arena-questions">
-      {A.questionsFor(arena).map((q, qi) => (
+      {A.questionsFor(arena).filter((q) => !(arena.mode === "agentic" && q.id === "levers")).map((q, qi) => (
         <fieldset key={q.id} className={`arena-question ${arena.answers[q.id] ? "answered" : ""}`} data-testid={`arena-q-${q.id}`}>
           <legend><span>{qi + 1}</span>{q.title}</legend>
           {q.options.map((o) => (
@@ -228,18 +229,159 @@ function Scenarios({ arena, setArena }) {
   );
 }
 
-function Setup({ arena, setArena, onAnswer, library, prices, onStart, starting, error, engine }) {
-  const issues = A.arenaIssues(arena);
-  const riders = A.ridersOf(arena).length;
-  const runs = A.maxRuns(arena);
-  const finance = A.financingAllowed(arena);
+/** An agent's four picks as its flag: site, design, prices, financing. */
+function AgentFlag({ row, names }) {
+  const parts = [names.site[row.site], names.design[row.design], names.prices[row.prices], names.finance[row.finance]];
+  return <span className="agent-flag">{G.GALAXIES.map((g, i) => <i key={g.id} style={{ "--g": g.color }} title={`${g.name}: ${parts[i]}`}>{parts[i]}</i>)}</span>;
+}
+
+/** How riders are made: one per site and scenario, or the agents a screen picks. */
+function ModeSwitch({ arena, setArena }) {
+  const set = (mode) => setArena((a) => ({ ...a, mode }));
+  return (
+    <div className="arena-modes" role="radiogroup" aria-label="How the riders are made">
+      <button type="button" role="radio" aria-checked={arena.mode !== "agentic"} className={arena.mode !== "agentic" ? "on" : ""} onClick={() => set("riders")} data-testid="arena-mode-riders">
+        <Users size={16} /><span><strong>Sites × scenarios</strong><small>One rider for each site on each scenario. They may also change the financing on the way.</small></span>
+      </button>
+      <button type="button" role="radio" aria-checked={arena.mode === "agentic"} className={arena.mode === "agentic" ? "on" : ""} onClick={() => set("agentic")} data-testid="arena-mode-agentic">
+        <Sparkles size={16} /><span><strong>Agentic bidding</strong><small>Every combination of a site, a design, prices and financing is an agent. All are screened in about a minute; the {G.AGENTS} most likely to reach the target tariff race.</small></span>
+      </button>
+    </div>
+  );
+}
+
+/** Agentic bidding's setup: the four groups of choices, the screen, and the agents it picked. */
+function Agentic({ arena, setArena, screen }) {
+  const g = G.galaxyChoices(arena);
+  const pool = G.agentPool(arena).length;
+  const target = G.targetOf(arena);
+  const cal = G.calibrationOf(arena);
+  const sc = arena.agentic?.screen;
+  const names = { site: Object.fromEntries(g.site.map((x) => [x.id, x.name])), design: Object.fromEntries(g.design.map((x) => [x.id, x.name])), prices: Object.fromEntries(g.prices.map((x) => [x.id, `${x.name} prices`])), finance: Object.fromEntries(g.finance.map((x) => [x.id, `${x.name} finance`])) };
+  const toggle = (group, id, was) => setArena((a) => ({ ...a, agentic: { ...a.agentic, picks: { ...a.agentic.picks, [group]: { ...a.agentic.picks[group], [id]: !was } } } }));
+  const picked = sc ? sc.rows.filter((r) => r.picked) : [];
+  const rest = sc ? sc.rows.filter((r) => !r.picked) : [];
+  const issues = G.agenticIssues(arena);
+  const runs = G.screenRuns(arena, null);
+  return (
+    <div className="agentic" data-testid="agentic">
+      <div className="agentic-galaxies">
+        {G.GALAXIES.map((gal) => (
+          <fieldset key={gal.id} style={{ "--g": gal.color }} data-testid={`agentic-galaxy-${gal.id}`}>
+            <legend><i />{gal.name}</legend>
+            <p>{gal.what}</p>
+            {g[gal.id].map((c) => (
+              <label key={c.id} className={c.on ? "on" : ""}>
+                <input type="checkbox" checked={c.on} onChange={() => toggle(gal.id, c.id, c.on)} data-testid={`agentic-pick-${gal.id}-${c.id}`} />
+                <span><strong>{c.name}</strong><small>{c.detail}</small></span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      <p className="agentic-count"><strong data-testid="agentic-pool">{pool}</strong> agents: {g.site.filter((x) => x.on).length} sites × {g.design.filter((x) => x.on).length} designs × {g.prices.filter((x) => x.on).length} sets of prices × {g.finance.filter((x) => x.on).length} sets of financing. One pick from each group is one agent: one bid to try. The target is <strong>{rs(target)}</strong>/kWh, the bottom of the cheapest band above.</p>
+      <div className="agentic-screenbar">
+        {screen.screening ? (
+          <>
+            <div className="agentic-progress" role="progressbar" aria-valuemin={0} aria-valuemax={screen.screening.total} aria-valuenow={screen.screening.done} data-testid="agentic-progress"><i style={{ width: `${Math.min(100, (screen.screening.done / Math.max(1, screen.screening.total)) * 100)}%` }} /></div>
+            <span>Screening {pool} agents with the instant model: {screen.screening.done} of {screen.screening.total} plants tried</span>
+            <button type="button" onClick={screen.cancel} data-testid="agentic-cancel"><Square size={13} /> Stop</button>
+          </>
+        ) : (
+          <>
+            <button type="button" className="primary" disabled={issues.length > 0 || pool === 0} onClick={screen.run} data-testid="agentic-screen"><ScanSearch size={15} /> {sc ? "Screen again" : `Screen the ${pool} agents`}</button>
+            <span>About {duration(runs * 0.062)} in this browser: {runs} plants tried with the instant model, no optimiser run.</span>
+          </>
+        )}
+      </div>
+      {issues.length > 0 && <ul className="arena-issues">{issues.map((x) => <li key={x}>{x}</li>)}</ul>}
+      {screen.error && <div className="alert" role="alert">{screen.error}</div>}
+      {sc && (
+        <>
+          {screen.stale && <div className="alert" role="status" data-testid="agentic-stale">The setup or the bid changed since this screen. Screen again before the race.</div>}
+          <p className="rtc-note" data-testid="agentic-summary">Screened {sc.rows.length} agents in {duration(sc.seconds)}. The {picked.length} with the best chance of {rs(sc.target)} go to the optimiser{picked.length ? `: from ${G.chanceWords(picked[0].chance)} down to ${G.chanceWords(picked[picked.length - 1].chance)}` : ""}.{rest.some((r) => r.estimate === null) ? ` ${rest.filter((r) => r.estimate === null).length} had no plant that meets the tender.` : ""}</p>
+          <div className="arena-table-wrap">
+            <table className="arena-table agentic-table" data-testid="agentic-picked">
+              <thead><tr><th>#</th><th>Agent: site, design, prices, financing</th><th className="num">Instant model</th><th className="num">Expected from HiGHS</th><th>Chance of {rs(sc.target)}</th></tr></thead>
+              <tbody>
+                {picked.map((r) => (
+                  <tr key={r.id} data-testid={`agentic-row-${r.rank}`}>
+                    <td>{r.rank}</td>
+                    <td><AgentFlag row={r} names={names} /></td>
+                    <td className="num">{rs(r.estimate)}</td>
+                    <td className="num">{rs(r.expected)}</td>
+                    <td><span className="agentic-chance"><i style={{ width: `${Math.round(r.chance * 100)}%` }} /><b>{G.chanceWords(r.chance)}</b></span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {rest.length > 0 && (
+            <details className="agentic-rest">
+              <summary>The other {rest.length} agents, not raced</summary>
+              <div className="arena-table-wrap">
+                <table className="arena-table agentic-table">
+                  <tbody>
+                    {rest.map((r) => (
+                      <tr key={r.id}><td>{r.rank}</td><td><AgentFlag row={r} names={names} /></td><td className="num">{r.estimate === null ? "no plant meets the tender" : rs(r.estimate)}</td><td className="num">{rs(r.expected)}</td><td>{G.chanceWords(r.chance)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )}
+        </>
+      )}
+      <p className="rtc-note" data-testid="agentic-calibration">The screen is an estimate, not a result. The instant model dispatches by rule and does not optimise; HiGHS has come out {rs(Math.abs(cal.bias))} {cal.bias >= 0 ? "above" : "below"} it, give or take {rs(cal.sigma)} ({cal.source === "race" ? `measured on ${cal.n} agents of your last race` : `TenderOS's measurement on ${cal.n} benchmark agents; your first race replaces it with your own`}). The chance is the probability that HiGHS's tariff is at or under the target on that basis. Only the race decides what an agent reaches.</p>
+    </div>
+  );
+}
+
+/** After an agentic race: what the screen said of each agent against what HiGHS found. */
+function ScreenCheck({ race, riders, progress }) {
+  const rows = riders.map((r) => ({ rider: r, actual: progress[r.id]?.steps?.find((st) => st.type === "required")?.tariff ?? null })).filter((x) => x.rider.screen);
+  const have = rows.filter((x) => Number.isFinite(x.actual));
+  if (!have.length) return null;
+  const cal = G.calibrationFrom(have.map((x) => ({ estimate: x.rider.screen.estimate, actual: x.actual })), race.calibration);
+  const reached = have.filter((x) => x.actual <= race.target + 1e-9).length;
+  return (
+    <Section index="9.3" title="The screen against the optimiser" note={`${reached} of ${have.length} agents sized so far need ${rs(race.target)} or less`}>
+      <div className="arena-table-wrap">
+        <table className="arena-table agentic-table" data-testid="agentic-check">
+          <thead><tr><th>#</th><th>Agent</th><th className="num">Instant model</th><th className="num">Chance given</th><th className="num">HiGHS needs</th><th className="num">Difference</th><th>At {rs(race.target)}</th></tr></thead>
+          <tbody>
+            {rows.map((x) => (
+              <tr key={x.rider.id}>
+                <td>{x.rider.screen.rank}</td><td>{x.rider.site.name} · {x.rider.scenario.name}</td>
+                <td className="num">{rs(x.rider.screen.estimate)}</td><td className="num">{G.chanceWords(x.rider.screen.chance)}</td>
+                <td className="num">{Number.isFinite(x.actual) ? rs(x.actual, 3) : "sizing…"}</td>
+                <td className="num">{Number.isFinite(x.actual) ? `${x.actual - x.rider.screen.estimate >= 0 ? "+" : "−"}${Math.abs(x.actual - x.rider.screen.estimate).toFixed(2)}` : ""}</td>
+                <td>{Number.isFinite(x.actual) ? (x.actual <= race.target + 1e-9 ? <span className="agentic-yes"><Check size={13} /> reached</span> : <span className="agentic-no">stops at {rs(x.actual)}</span>) : ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="rtc-note" data-testid="agentic-learned">On these {have.length} agents HiGHS came out {rs(Math.abs(cal.bias))} {cal.bias >= 0 ? "above" : "below"} the instant model, give or take {rs(cal.sigma)}. The next screen uses this in place of {rs(Math.abs(race.calibration.bias))} and {rs(race.calibration.sigma)}.</p>
+    </Section>
+  );
+}
+
+function Setup({ arena, setArena, onAnswer, library, prices, onStart, starting, error, engine, screen }) {
+  const agentic = arena.mode === "agentic";
+  const picked = agentic ? G.pickedRiders(arena) : [];
+  const issues = [...A.arenaIssues(arena), ...(agentic ? [...G.agenticIssues(arena), ...(!arena.agentic?.screen ? ["Screen the agents: the race takes the ones it picks"] : screen.stale ? ["Screen the agents again: the setup or the bid changed"] : [])] : [])];
+  const riders = agentic ? picked.length : A.ridersOf(arena).length;
+  const runs = agentic ? riders : A.maxRuns(arena);
+  const finance = A.financingAllowed(arena) && !agentic;
   const bandCount = A.bandsOf(arena.bands).length;
   const together = Math.min(riders, engine.parallel);
   const effort = A.effortWords(runs, arena.analystDaysPerRun);
-  const answered = A.QUESTIONS.every((q) => arena.answers[q.id]);
+  const answered = A.QUESTIONS.every((q) => arena.answers[q.id] || (agentic && q.id === "levers"));
   return (
     <>
-      <Section index="9.1" title="Four questions first" note="They decide what the agents may do and how the results read">
+      {!arena.noWind && <ModeSwitch arena={arena} setArena={setArena} />}
+      <Section index="9.1" title={agentic ? "Three questions first" : "Four questions first"} note="They decide what the agents may do and how the results read">
         <Questions arena={arena} onAnswer={onAnswer} />
         {arena.answers.hurdles === "own" && (
           <div className="arena-row" data-testid="arena-own-hurdles">
@@ -254,7 +396,7 @@ function Setup({ arena, setArena, onAnswer, library, prices, onStart, starting, 
           <Section index="9.2" title="Sites" note={arena.answers.profiles === "own" ? `Your sites' ${arena.noWind ? "solar profiles" : "solar and wind profiles"} from the library` : "TenderOS's three sites; names and CUFs can be changed"}>
             <Sites arena={arena} setArena={setArena} library={library} own={arena.answers.profiles === "own"} />
           </Section>
-          <Section index="9.3" title="Scenarios" note="Each rider takes one site and one scenario: its equipment prices and the lending terms it starts from">
+          <Section index="9.3" title="Scenarios" note={agentic ? "Each scenario gives the agents a set of prices and a set of financing terms; an agent may take its prices from one and its financing from another" : "Each rider takes one site and one scenario: its equipment prices and the lending terms it starts from"}>
             <Scenarios arena={arena} setArena={setArena} />
           </Section>
           <Section index="9.4" title="Tariff bands and limits" note="Riders meet the bands dearest first; the finish line is past the cheapest">
@@ -274,13 +416,18 @@ function Setup({ arena, setArena, onAnswer, library, prices, onStart, starting, 
             )}
             <p className="rtc-note">A band is reached when the plant earns {pct(A.hurdlesOf(arena).equityIrr, 1)} equity IRR with its lowest annual DSCR at {A.hurdlesOf(arena).minDscr.toFixed(2)} or more at a tariff inside it. {finance ? "A rider that cannot reach a band on its financing looks for the least stretch of debt, tenor and rate that gets it there, then HiGHS re-sizes the plant on that financing before the band counts." : "The agents keep each scenario's financing: a rider's single HiGHS plant reaches the bands its tariff allows."} Everything else (the tender's rules, the contracted MW, the PPA date, O&M, tax) is this tab's bid.</p>
           </Section>
+          {agentic && (
+            <Section index="9.5" title="Agents" note={`Every combination is screened; the ${G.AGENTS} most likely to reach the target go to the optimiser`}>
+              <Agentic arena={arena} setArena={setArena} screen={screen} />
+            </Section>
+          )}
         </>
       )}
 
-      <Section index={answered ? "9.5" : "9.2"} title="Start the race">
+      <Section index={answered ? (agentic ? "9.6" : "9.5") : "9.2"} title="Start the race">
         <div className="arena-startbox">
           <div className="arena-startstats">
-            <div><small>Riders</small><strong data-testid="arena-riders">{riders}</strong><em>{arena.sites.filter((s) => s.on !== false).length} sites × {arena.scenarios.filter((s) => s.on).length} scenarios</em></div>
+            <div><small>{agentic ? "Agents" : "Riders"}</small><strong data-testid="arena-riders">{riders}</strong><em>{agentic ? `the best of ${arena.agentic?.screen?.rows.length ?? G.agentPool(arena).length} screened` : `${arena.sites.filter((s) => s.on !== false).length} sites × ${arena.scenarios.filter((s) => s.on).length} scenarios`}</em></div>
             <div><small>HiGHS runs</small><strong data-testid="arena-max-runs">{finance ? `up to ${runs}` : runs}</strong><em>{finance ? `${riders} plants, up to one re-size per rider and band` : "one plant per rider"}</em></div>
             <div><small>On this engine</small><strong data-testid="arena-time-estimate">{finance ? `${duration(A.raceSeconds(riders, 1, engine))}–${duration(A.raceSeconds(riders, 1 + bandCount, engine))}` : `about ${duration(A.raceSeconds(riders, 1, engine))}`}</strong>
               <em data-testid="arena-parallel">{together >= riders ? `all ${riders} riders start together` : `${together} riders solve at a time`} on {engine.cpus} cores</em></div>
@@ -291,7 +438,7 @@ function Setup({ arena, setArena, onAnswer, library, prices, onStart, starting, 
           {issues.length > 0 && <ul className="arena-issues" data-testid="arena-issues">{issues.slice(0, 6).map((x) => <li key={x}>{x}</li>)}</ul>}
           {error && <div className="alert" role="alert">{error}</div>}
           <button type="button" className="primary arena-go" disabled={issues.length > 0 || starting || !prices} onClick={onStart} data-testid="arena-start">
-            {starting ? <Loader2 size={15} className="spin" /> : <Play size={15} />} {starting ? "Riders to the start line…" : !prices ? "Loading the market prices…" : `Start the race: ${riders} riders`}
+            {starting ? <Loader2 size={15} className="spin" /> : <Play size={15} />} {starting ? "Riders to the start line…" : !prices ? "Loading the market prices…" : `Start the race: ${riders} ${agentic ? "agents" : "riders"}`}
           </button>
         </div>
       </Section>
@@ -499,7 +646,8 @@ function Results({ race, riders, progress, onOpen, selectedCell, setSelectedCell
 // ---------------------------------------------------------------- the step
 
 export default function ArenaStep({ arenaRace, prices, onOpenPlan }) {
-  const { arena, setArena, race, riders, progress, error, starting, start, stop, clearRace, planBid, engine } = arenaRace;
+  const { arena, setArena, race, riders, progress, error, starting, start, stop, clearRace, planBid, engine, screening, screenError, screenAgents, cancelScreen, screenStale } = arenaRace;
+  const screen = { screening, error: screenError, run: screenAgents, cancel: cancelScreen, stale: screenStale };
   const [library, setLibrary] = useState(null);
   const [selectedRider, setSelectedRider] = useState(null);
   const [selectedCell, setSelectedCell] = useState(null);
@@ -540,6 +688,13 @@ export default function ArenaStep({ arenaRace, prices, onOpenPlan }) {
   }
 
   const done = race && (race.finishedAt || race.stoppedAt);
+  // a finished agentic race teaches the next screen: HiGHS's tariff against the instant model's, on its own agents
+  useEffect(() => {
+    if (!race || race.mode !== "agentic" || !race.finishedAt || arena.agentic?.learnedFrom === race.id) return;
+    const pairs = riders.map((r) => ({ estimate: r.screen?.estimate, actual: progress[r.id]?.steps?.find((st) => st.type === "required")?.tariff })).filter((x) => Number.isFinite(x.estimate) && Number.isFinite(x.actual));
+    if (pairs.length < riders.length) return;
+    setArena((a) => ({ ...a, agentic: { ...a.agentic, calibration: G.calibrationFrom(pairs, G.calibrationOf(a)), learnedFrom: race.id } }));
+  }, [race?.id, race?.finishedAt, progress, riders]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="arena" data-testid="arena">
       <div className="arena-intro">
@@ -549,7 +704,7 @@ export default function ArenaStep({ arenaRace, prices, onOpenPlan }) {
         </div>
       </div>
 
-      {!race && <Setup arena={arena} setArena={setArena} onAnswer={onAnswer} library={library} prices={prices} onStart={start} starting={starting} error={error} engine={engine} />}
+      {!race && <Setup arena={arena} setArena={setArena} onAnswer={onAnswer} library={library} prices={prices} onStart={start} starting={starting} error={error} engine={engine} screen={screen} />}
 
       {race && (
         <>
@@ -562,6 +717,7 @@ export default function ArenaStep({ arenaRace, prices, onOpenPlan }) {
             </div>
             {opening && <div className="alert ok" role="status"><Loader2 size={13} className="spin" /> Opening the plan…</div>}
           </Section>
+          {race.mode === "agentic" && <ScreenCheck race={race} riders={riders} progress={progress} />}
           {(done || Object.values(progress).some((p) => p.checkpoints?.some((c) => c.status === "reached"))) && (
             <Results race={race} riders={riders} progress={progress} onOpen={openPlan} selectedCell={selectedCell} setSelectedCell={setSelectedCell} />
           )}

@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as A from "./arenaModel.js";
 import { fdrexTerms } from "../bidTerms.js";
+import * as G from "./agentic.js";
 
 const POLL_MS = 2500;
 const BUDGET_MS = 350; // work out riders' progress for at most this long per poll (the page stays live)
@@ -130,7 +131,7 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
   const setRace = useCallback((fn) => setArenaState((a) => (a.race ? { ...a, race: fn(a.race) } : a)), []);
 
   const race = arena.race;
-  const riders = useMemo(() => (race ? A.ridersOf({ sites: race.sites, scenarios: race.scenarios }) : []), [race?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const riders = useMemo(() => (race ? A.ridersOf(race) : []), [race?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const terms = useMemo(() => (race ? termsOfRef.current(race.bid.fdrex, prices) : null), [race?.id, prices]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ctxOf = useCallback((r, t) => ({
@@ -169,7 +170,7 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
     const now = () => new Date().toISOString();
     try {
       const t = termsOfRef.current(r0.bid.fdrex, pricesRef.current);
-      const allRiders = A.ridersOf({ sites: r0.sites, scenarios: r0.scenarios });
+      const allRiders = A.ridersOf(r0);
       const byId = Object.fromEntries(allRiders.map((x) => [x.id, x]));
       // 1. the engine's view of the runs still under way
       const live = Object.entries(r0.runs).filter(([, run]) => run.id && !TERMINAL.has(run.status));
@@ -285,7 +286,7 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
   useEffect(() => {
     if (!race || racing || !terms) return undefined;
     let cancelled = false;
-    const list = A.ridersOf({ sites: race.sites, scenarios: race.scenarios });
+    const list = A.ridersOf(race);
     const ctx = ctxOf(race, terms);
     const out = {};
     let i = 0;
@@ -309,6 +310,9 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
     const a = arenaRef.current;
     const issues = A.arenaIssues(a);
     if (issues.length) { setError(issues[0]); return; }
+    const agentic = a.mode === "agentic";
+    const picked = agentic ? G.pickedRiders(a) : [];
+    if (agentic && (!picked.length || a.agentic.screen?.key !== G.screenKey(a, bid))) { setError("Screen the agents first: the setup changed since the last screen, or none has been made."); return; }
     if (!pricesRef.current) { setError("The market prices are still loading: try again in a moment."); return; }
     setStarting(true);
     setError("");
@@ -318,8 +322,10 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
     setProgress({});
     const r = {
       id: `race-${Date.now()}`, startedAt: new Date().toISOString(), finishedAt: null, stoppedAt: null,
-      bid: snapshotBid(bid), bands: { ...a.bands }, hurdles: { ...A.hurdlesOf(a) }, levers: a.answers.levers, reader: a.answers.reader,
+      bid: snapshotBid(bid), bands: { ...a.bands }, hurdles: { ...A.hurdlesOf(a) }, levers: agentic ? "design" : a.answers.levers, reader: a.answers.reader,
       sites: a.sites.filter((s) => s.on !== false), scenarios: a.scenarios.filter((s) => s.on), limits: { ...a.limits },
+      // an agentic race: its riders are the agents the screen picked, each with what the screen said of it
+      ...(agentic ? { mode: "agentic", riders: picked, target: G.targetOf(a), screened: a.agentic.screen.rows.length, calibration: G.calibrationOf(a) } : {}),
       analystDaysPerRun: a.analystDaysPerRun, runs: {}, events: [],
     };
     try {
@@ -329,7 +335,9 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
         const sub = await submit(r, rider, null, label);
         r.runs[`${rider.id}|design`] = { ...sub, status: "queued", fin: null, band: null, label, progress: {}, submittedAt: new Date().toISOString() };
       }
-      r.events = [{ rider: null, kind: "start", at: new Date().toISOString(), text: `${list.length} riders on the start line: ${r.sites.length} site${r.sites.length === 1 ? "" : "s"} × ${r.scenarios.length} scenario${r.scenarios.length === 1 ? "" : "s"}, each sizing its plant with HiGHS first.` }];
+      r.events = [{ rider: null, kind: "start", at: new Date().toISOString(), text: agentic
+        ? `${list.length} agents on the start line: the ${list.length} of ${r.screened} combinations with the best chance of ₹${r.target.toFixed(2)}. One HiGHS run each.`
+        : `${list.length} riders on the start line: ${r.sites.length} site${r.sites.length === 1 ? "" : "s"} × ${r.scenarios.length} scenario${r.scenarios.length === 1 ? "" : "s"}, each sizing its plant with HiGHS first.` }];
       setArenaState((x) => ({ ...x, race: r }));
     } catch (err) {
       // what was submitted is dropped on the engine
@@ -340,6 +348,54 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
       setStarting(false);
     }
   }, [bid, submit]);
+
+  // ---- agentic bidding: the screen of every agent with the instant model (screen.worker.js)
+  const [screening, setScreening] = useState(null); // { done, total } while a screen runs
+  const [screenError, setScreenError] = useState("");
+  const screenWorker = useRef(null);
+  const cancelScreen = useCallback(() => {
+    screenWorker.current?.terminate();
+    screenWorker.current = null;
+    setScreening(null);
+  }, []);
+  useEffect(() => () => screenWorker.current?.terminate(), []);
+  /** Screen every agent the choices make and keep the ranked rows on the arena. */
+  const screenAgents = useCallback(async () => {
+    const a = arenaRef.current;
+    const issues = [...A.arenaIssues(a), ...G.agenticIssues(a)];
+    if (issues.length) { setScreenError(issues[0]); return; }
+    if (!pricesRef.current) { setScreenError("The market prices are still loading: try again in a moment."); return; }
+    cancelScreen();
+    setScreenError("");
+    const snap = snapshotBid(bid);
+    const key = G.screenKey(a, bid);
+    setScreening({ done: 0, total: G.screenRuns(a, snap) });
+    try {
+      // the library profiles of the sites in play (a typical shape needs none)
+      const profiles = {};
+      for (const g of G.galaxyChoices(a).site.filter((x) => x.on)) profiles[g.id] = await riderProfiles({ site: g.site });
+      const id = `screen-${Date.now()}`;
+      const worker = new Worker(new URL("./screen.worker.js", import.meta.url), { type: "module" });
+      screenWorker.current = worker;
+      worker.onmessage = (ev) => {
+        const m = ev.data;
+        if (m.id !== id || screenWorker.current !== worker) return;
+        if (m.type === "progress") setScreening({ done: m.done, total: m.total });
+        else if (m.type === "done") {
+          const cal = G.calibrationOf(arenaRef.current);
+          const target = G.targetOf(arenaRef.current);
+          setArenaState((x) => ({ ...x, agentic: { ...x.agentic, screen: { key, at: new Date().toISOString(), seconds: m.seconds, target, calibration: cal, rows: G.rankAgents(m.rows, target, cal) } } }));
+          cancelScreen();
+        } else if (m.type === "error") { setScreenError(`The screen failed: ${m.error}`); cancelScreen(); }
+      };
+      worker.onerror = (e) => { setScreenError(`The screen failed: ${e.message || "the worker stopped"}`); cancelScreen(); };
+      worker.postMessage({ id, bid: snap, prices: pricesRef.current, arena: { ...a, race: null }, profiles });
+    } catch (err) {
+      setScreenError(`The screen could not start: ${err.message}`);
+      cancelScreen();
+    }
+  }, [bid, cancelScreen]);
+  const screenStale = arena.mode === "agentic" && Boolean(arena.agentic?.screen) && arena.agentic.screen.key !== G.screenKey(arena, bid);
 
   /** Stop the race: queued runs are dropped on the engine; what is back stays. */
   const stop = useCallback(async () => {
@@ -370,5 +426,5 @@ export default function useArena({ bid, prices, termsOf = fdrexTerms, storageKey
     return A.riderState(r.bid, t, rider.site, rider.scenario, r.hurdles, await riderProfiles(rider), plan.fin);
   }, []);
 
-  return { arena, setArena, race, riders, progress, terms, error, starting, racing, start, stop, clearRace, planBid, engine };
+  return { arena, setArena, race, riders, progress, terms, error, starting, racing, start, stop, clearRace, planBid, engine, screening, screenError, screenAgents, cancelScreen, screenStale };
 }
